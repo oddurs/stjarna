@@ -198,7 +198,7 @@ def _summarize_draws(
         method=method,
         ess=float(ess),
         acceptance_rate=float(acceptance_rate),
-        n_draws=int(len(weights)),
+        n_draws=len(weights),
         quantiles=quantiles,
         param_names=param_names,
         correlation_matrix=corr,
@@ -242,10 +242,17 @@ def _sample_marginalized_is(
     cov = (vt.T * np.where(keep, 1.0 / np.where(keep, sv**2, 1.0), 0.0)) @ vt
 
     mu3 = np.array([result.period, result.eccentricity, result.t_periastron], dtype=float)
-    cov3 = cov[:3, :3] + np.diag([1e-12, 1e-12, 1e-12])
-    chol3 = np.linalg.cholesky(cov3)
-    inv_cov3 = np.linalg.inv(cov3)
-    log_det_cov3 = float(np.linalg.slogdet(cov3)[1])
+    base_cov3 = 0.5 * (cov[:3, :3] + cov[:3, :3].T)
+    chol3: np.ndarray | None = None
+    for eps in (1e-12, 1e-10, 1e-8, 1e-6, 1e-4):
+        try:
+            chol3 = np.linalg.cholesky(base_cov3 + np.diag([eps, eps, eps]))
+            break
+        except np.linalg.LinAlgError:
+            continue
+    if chol3 is None:
+        raise RuntimeError("covariance submatrix is not positive definite")
+    log_det_cov3 = 2.0 * float(np.sum(np.log(np.diag(chol3))))
 
     df_t = 5.0
     g_draws = rng.standard_normal((n_samples, 3))
@@ -257,7 +264,8 @@ def _sample_marginalized_is(
         raise RuntimeError("too few valid Student-t proposals in importance sampler")
 
     diff = props - mu3[None, :]
-    quad = np.sum((diff @ inv_cov3) * diff, axis=1)
+    z_mahal = np.linalg.solve(chol3, diff.T)
+    quad = np.sum(z_mahal**2, axis=0)
     log_q = (
         gammaln(0.5 * (df_t + 3.0))
         - gammaln(0.5 * df_t)

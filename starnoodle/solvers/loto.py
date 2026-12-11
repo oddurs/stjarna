@@ -90,10 +90,7 @@ def loto_stability(
     key_cols = [0, 1, 3 + n_base, 4 + n_base, 5 + n_base, 6 + n_base]
     scores = np.max(np.abs(dtheta[:, key_cols]) / se_a[key_cols], axis=1) + 0.5 * h / (1.0 - h)
 
-    if top_k_folds is None or n <= top_k_folds:
-        fold_indices = np.arange(n)
-    else:
-        fold_indices = np.argsort(scores)[-top_k_folds:]
+    fold_indices = np.arange(n) if top_k_folds is None or n <= top_k_folds else np.argsort(scores)[-top_k_folds:]
 
     p_ref = result.period
     e_ref = result.eccentricity
@@ -107,18 +104,17 @@ def loto_stability(
     bounds3 = ([p_lo, 0.0, -np.inf], [p_hi, 0.99, np.inf])
     p0_3 = np.array([p_ref, np.clip(e_ref, 0.0, 0.989), result.t_periastron], dtype=float)
 
-    if is_joint:
-        assert df_rv is not None
+    if isinstance(result, JointOrbitResult) and df_rv is not None and len(df_rv) > 0:
         t_rv_days = df_rv["t"].values.astype(float) * DAYS_PER_YEAR
         v_obs = df_rv["rv"].values.astype(float)
         v_err = df_rv["rv_err"].values.astype(float)
         sig_v = np.hypot(v_err, result.rv_jitter_kms)
         lo13 = [p_lo, 0.0, -np.inf, -np.inf, -np.inf, 1e-4, -np.inf, -np.inf, 1e-6, 0.0, -np.inf, -np.inf, -np.inf]
         hi13 = [p_hi, 0.99, np.inf, np.inf, np.inf, np.inf, np.inf, np.inf, np.inf, np.pi, np.inf, np.inf, np.inf]
-        p0_13 = np.array(
+        p0_13 = np.asarray(
             [
                 p_ref,
-                np.clip(e_ref, 0.0, 0.989),
+                float(np.clip(e_ref, 0.0, 0.989)),
                 result.t_periastron,
                 float(coef0[0]),
                 float(coef0[1]),
@@ -126,9 +122,9 @@ def loto_stability(
                 result.pmra,
                 result.pmdec,
                 a0_ref,
-                np.radians(result.inclination),
-                np.radians(result.arg_periastron),
-                np.radians(result.pos_ascending_node),
+                float(np.radians(result.inclination)),
+                float(np.radians(result.arg_periastron)),
+                float(np.radians(result.pos_ascending_node)),
                 result.gamma_kms,
             ],
             dtype=float,
@@ -154,13 +150,21 @@ def loto_stability(
         if is_joint:
             sig_a_i = sigma[mask]
 
-            def _res13(params: np.ndarray) -> np.ndarray:
+            def _res13(
+                params: np.ndarray,
+                _t: np.ndarray = t_i,
+                _b: np.ndarray = b_i,
+                _s: np.ndarray = s_i,
+                _c: np.ndarray = c_i,
+                _w: np.ndarray = w_i,
+                _sa: np.ndarray = sig_a_i,
+            ) -> np.ndarray:
                 per, ecc, tp, da, dd, plx, pma, pmd, a0, inc_r, wr, or_, gam = params
                 aa, bb, ff, gg = thiele_innes(a0, np.degrees(inc_r), np.degrees(wr), np.degrees(or_))
-                xx, yy = kepler_xy(t_i, per, ecc, tp)
-                w_mod = b_i @ np.array([da, dd, plx, pma, pmd]) + (bb * xx + gg * yy) * s_i + (aa * xx + ff * yy) * c_i
+                xx, yy = kepler_xy(_t, per, ecc, tp)
+                w_mod = _b @ np.array([da, dd, plx, pma, pmd]) + (bb * xx + gg * yy) * _s + (aa * xx + ff * yy) * _c
                 v_mod = radial_velocity_model(t_rv_days, per, ecc, tp, plx, a0, np.degrees(inc_r), np.degrees(wr), gam)
-                return np.concatenate([(w_i - w_mod) / sig_a_i, (v_obs - v_mod) / sig_v])
+                return np.concatenate([(_w - w_mod) / _sa, (v_obs - v_mod) / sig_v])
 
             sol = least_squares(_res13, p0_13, bounds=(lo13, hi13), x_scale="jac", ftol=1e-4, xtol=1e-4, max_nfev=20)
             p_k, e_k, a0_k = float(sol.x[0]), float(sol.x[1]), float(sol.x[8])
@@ -202,5 +206,5 @@ def loto_stability(
         "max_de_sigma": float(max_de_sig),
         "max_da0_sigma": float(max_da0_sig),
         "max_sigma": float(max(max_dp_sig, max_de_sig, max_da0_sig)),
-        "n_folds": int(len(fold_indices)),
+        "n_folds": len(fold_indices),
     }

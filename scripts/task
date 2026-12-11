@@ -14,6 +14,13 @@ elif command -v ruff >/dev/null 2>&1; then
   RUFF="$(command -v ruff)"
 fi
 
+MYPY=""
+if [ -x "${ROOT}/.venv/bin/mypy" ]; then
+  MYPY="${ROOT}/.venv/bin/mypy"
+elif command -v mypy >/dev/null 2>&1; then
+  MYPY="$(command -v mypy)"
+fi
+
 cmd="${1:-check}"
 shift || true
 
@@ -35,6 +42,9 @@ case "$cmd" in
     "$PY" -m compileall -q "$ROOT/starnoodle" "$ROOT/tests"
     if [ -n "$RUFF" ]; then
       "$RUFF" check "$ROOT/starnoodle" "$ROOT/tests"
+    fi
+    if [ -n "$MYPY" ]; then
+      "$MYPY" "$ROOT/starnoodle"
     fi
     ;;
   test:fast)

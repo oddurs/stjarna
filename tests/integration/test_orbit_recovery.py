@@ -66,18 +66,18 @@ class TestSyntheticOrbitRecovery(unittest.TestCase):
         self.assertLess(abs(res.mass_function - fm_true) / res.mass_function_error, sigma_limit)
 
     def test_near_circular_orbit(self):
-        true = dict(
-            period=310.0,
-            eccentricity=0.02,
-            t_periastron=85.0,
-            semi_major_axis=2.2,
-            inclination=52.0,
-            arg_periastron=110.0,
-            pos_ascending_node=73.0,
-            parallax=6.5,
-            pmra=-18.0,
-            pmdec=9.5,
-        )
+        true = {
+            "period": 310.0,
+            "eccentricity": 0.02,
+            "t_periastron": 85.0,
+            "semi_major_axis": 2.2,
+            "inclination": 52.0,
+            "arg_periastron": 110.0,
+            "pos_ascending_node": 73.0,
+            "parallax": 6.5,
+            "pmra": -18.0,
+            "pmdec": 9.5,
+        }
         df = make_synthetic_dataset(seed=101, true=true, n_transits=85)
         res = fit_orbit(df, max_period=1200.0)
         self.assertIsInstance(res, OrbitResult)
@@ -88,89 +88,89 @@ class TestSyntheticOrbitRecovery(unittest.TestCase):
         self.assertLess(res.tuwe_orbit, res.tuwe_single)
 
     def test_high_eccentricity_orbit(self):
-        true = dict(
-            period=640.0,
-            eccentricity=0.92,
-            t_periastron=140.0,
-            semi_major_axis=5.5,
-            inclination=68.0,
-            arg_periastron=235.0,
-            pos_ascending_node=112.0,
-            parallax=4.2,
-            pmra=11.0,
-            pmdec=-27.0,
-        )
+        true = {
+            "period": 640.0,
+            "eccentricity": 0.92,
+            "t_periastron": 140.0,
+            "semi_major_axis": 5.5,
+            "inclination": 68.0,
+            "arg_periastron": 235.0,
+            "pos_ascending_node": 112.0,
+            "parallax": 4.2,
+            "pmra": 11.0,
+            "pmdec": -27.0,
+        }
         df = make_synthetic_dataset(seed=202, true=true, n_transits=95)
         res = fit_orbit(df, max_period=2000.0)
         self._assert_elements_recovered(res, true)
         self.assertAlmostEqual(res.eccentricity, 0.92, delta=0.02)
 
     def test_short_period_orbit(self):
-        true = dict(
-            period=45.3,
-            eccentricity=0.25,
-            t_periastron=12.4,
-            semi_major_axis=1.6,
-            inclination=48.0,
-            arg_periastron=75.0,
-            pos_ascending_node=130.0,
-            parallax=9.0,
-            pmra=-40.0,
-            pmdec=22.0,
-        )
+        true = {
+            "period": 45.3,
+            "eccentricity": 0.25,
+            "t_periastron": 12.4,
+            "semi_major_axis": 1.6,
+            "inclination": 48.0,
+            "arg_periastron": 75.0,
+            "pos_ascending_node": 130.0,
+            "parallax": 9.0,
+            "pmra": -40.0,
+            "pmdec": 22.0,
+        }
         df = make_synthetic_dataset(seed=303, true=true, n_transits=90)
         res = fit_orbit(df, max_period=1500.0)
         self._assert_elements_recovered(res, true)
         self.assertAlmostEqual(res.period, 45.3, delta=0.05)
 
     def test_very_short_period_orbit(self):
-        true = dict(
-            period=21.7,
-            eccentricity=0.08,
-            t_periastron=5.2,
-            semi_major_axis=1.4,
-            inclination=58.0,
-            arg_periastron=195.0,
-            pos_ascending_node=42.0,
-            parallax=7.5,
-            pmra=15.0,
-            pmdec=-12.0,
-        )
+        true = {
+            "period": 21.7,
+            "eccentricity": 0.08,
+            "t_periastron": 5.2,
+            "semi_major_axis": 1.4,
+            "inclination": 58.0,
+            "arg_periastron": 195.0,
+            "pos_ascending_node": 42.0,
+            "parallax": 7.5,
+            "pmra": 15.0,
+            "pmdec": -12.0,
+        }
         df = make_synthetic_dataset(seed=304, true=true, n_transits=95)
         res = fit_orbit(df, max_period=500.0, min_period=10.0)
         self._assert_elements_recovered(res, true)
 
     def test_long_period_exceeding_1p5x_baseline(self):
-        true = dict(
-            period=3200.0,
-            eccentricity=0.55,
-            t_periastron=400.0,
-            semi_major_axis=18.0,
-            inclination=115.0,
-            arg_periastron=90.0,
-            pos_ascending_node=60.0,
-            parallax=2.5,
-            pmra=-20.0,
-            pmdec=-10.0,
-        )
+        true = {
+            "period": 3200.0,
+            "eccentricity": 0.55,
+            "t_periastron": 400.0,
+            "semi_major_axis": 18.0,
+            "inclination": 115.0,
+            "arg_periastron": 90.0,
+            "pos_ascending_node": 60.0,
+            "parallax": 2.5,
+            "pmra": -20.0,
+            "pmdec": -10.0,
+        }
         df = make_synthetic_dataset(seed=404, true=true, n_transits=80, baseline_years=5.0)
         res = fit_orbit(df)
         self._assert_elements_recovered(res, true)
         self.assertAlmostEqual(res.period, 3200.0, delta=80.0)
 
     def test_ccd_glitches_and_outlier_transits(self):
-        true = dict(
-            period=480.0,
-            eccentricity=0.40,
-            t_periastron=210.0,
-            semi_major_axis=2.8,
-            inclination=72.0,
-            arg_periastron=155.0,
-            pos_ascending_node=95.0,
-            parallax=10.0,
-            pmra=-25.0,
-            pmdec=16.0,
-        )
+        true = {
+            "period": 480.0,
+            "eccentricity": 0.40,
+            "t_periastron": 210.0,
+            "semi_major_axis": 2.8,
+            "inclination": 72.0,
+            "arg_periastron": 155.0,
+            "pos_ascending_node": 95.0,
+            "parallax": 10.0,
+            "pmra": -25.0,
+            "pmdec": 16.0,
+        }
         df = make_synthetic_dataset(
             seed=505,
             true=true,
@@ -187,18 +187,18 @@ class TestSyntheticOrbitRecovery(unittest.TestCase):
 
     def test_node_near_0_180_branch_cut(self):
         for node_true in (0.15, 179.85):
-            true = dict(
-                period=390.0,
-                eccentricity=0.45,
-                t_periastron=130.0,
-                semi_major_axis=2.5,
-                inclination=60.0,
-                arg_periastron=210.0,
-                pos_ascending_node=node_true,
-                parallax=8.0,
-                pmra=12.0,
-                pmdec=-19.0,
-            )
+            true = {
+                "period": 390.0,
+                "eccentricity": 0.45,
+                "t_periastron": 130.0,
+                "semi_major_axis": 2.5,
+                "inclination": 60.0,
+                "arg_periastron": 210.0,
+                "pos_ascending_node": node_true,
+                "parallax": 8.0,
+                "pmra": 12.0,
+                "pmdec": -19.0,
+            }
             df = make_synthetic_dataset(seed=606 if node_true < 1.0 else 607, true=true, n_transits=80)
             res = fit_orbit(df, max_period=1500.0)
             self._assert_elements_recovered(res, true)
@@ -265,18 +265,18 @@ class TestVettingNullsAndMultiOrbit(unittest.TestCase):
         self.assertTrue(any("dbic_vs_jerk" in r for r in reasons))
 
     def test_true_orbit_passes_vetting(self):
-        true = dict(
-            period=410.0,
-            eccentricity=0.42,
-            t_periastron=120.0,
-            semi_major_axis=2.2,
-            inclination=65.0,
-            arg_periastron=135.0,
-            pos_ascending_node=50.0,
-            parallax=7.0,
-            pmra=-15.0,
-            pmdec=20.0,
-        )
+        true = {
+            "period": 410.0,
+            "eccentricity": 0.42,
+            "t_periastron": 120.0,
+            "semi_major_axis": 2.2,
+            "inclination": 65.0,
+            "arg_periastron": 135.0,
+            "pos_ascending_node": 50.0,
+            "parallax": 7.0,
+            "pmra": -15.0,
+            "pmdec": 20.0,
+        }
         df = make_synthetic_dataset(seed=804, true=true, n_transits=80)
         res = fit_orbit(df, max_period=1500.0)
         passed, reasons = vet_orbit(res, VettingCriteria())
@@ -289,18 +289,18 @@ class TestVettingNullsAndMultiOrbit(unittest.TestCase):
         self.assertLess(res.max_phase_gap, 0.3)
 
     def test_orbit_with_acceleration_recovers_triple_and_not_clean_binary(self):
-        true = dict(
-            period=380.0,
-            eccentricity=0.25,
-            t_periastron=90.0,
-            semi_major_axis=1.2,
-            inclination=58.0,
-            arg_periastron=115.0,
-            pos_ascending_node=65.0,
-            parallax=6.0,
-            pmra=-18.0,
-            pmdec=12.0,
-        )
+        true = {
+            "period": 380.0,
+            "eccentricity": 0.25,
+            "t_periastron": 90.0,
+            "semi_major_axis": 1.2,
+            "inclination": 58.0,
+            "arg_periastron": 115.0,
+            "pos_ascending_node": 65.0,
+            "parallax": 6.0,
+            "pmra": -18.0,
+            "pmdec": 12.0,
+        }
         df = make_synthetic_dataset(seed=881, true=true, n_transits=85)
         acc_ra_true, acc_dec_true = 0.45, -0.35
         t = df["t"].values
@@ -322,18 +322,18 @@ class TestVettingNullsAndMultiOrbit(unittest.TestCase):
         self.assertLess(orb14_g4.dbic_vs_orbit12, 0.0)
 
     def test_screen_residual_orbit_two_orbit_vs_single_orbit(self):
-        true1 = dict(
-            period=620.0,
-            eccentricity=0.25,
-            t_periastron=120.0,
-            semi_major_axis=1.2,
-            inclination=55.0,
-            arg_periastron=90.0,
-            pos_ascending_node=40.0,
-            parallax=8.0,
-            pmra=-20.0,
-            pmdec=15.0,
-        )
+        true1 = {
+            "period": 620.0,
+            "eccentricity": 0.25,
+            "t_periastron": 120.0,
+            "semi_major_axis": 1.2,
+            "inclination": 55.0,
+            "arg_periastron": 90.0,
+            "pos_ascending_node": 40.0,
+            "parallax": 8.0,
+            "pmra": -20.0,
+            "pmdec": 15.0,
+        }
         df = make_synthetic_dataset(seed=1103, true=true1, n_transits=95, ccd_err_mas=0.05)
         ti2 = thiele_innes(0.22, 65.0, 200.0, 110.0)
         mat2 = design(df, 115.0, 0.10, 30.0)
@@ -356,18 +356,18 @@ class TestVettingNullsAndMultiOrbit(unittest.TestCase):
 
 class TestRVJointAndSB1Integration(unittest.TestCase):
     def test_joint_fit_breaks_180_deg_node_ambiguity(self):
-        true = dict(
-            period=460.0,
-            eccentricity=0.48,
-            t_periastron=110.0,
-            semi_major_axis=4.5,
-            inclination=64.0,
-            arg_periastron=125.0,
-            pos_ascending_node=235.0,
-            parallax=3.5,
-            pmra=-14.0,
-            pmdec=18.0,
-        )
+        true = {
+            "period": 460.0,
+            "eccentricity": 0.48,
+            "t_periastron": 110.0,
+            "semi_major_axis": 4.5,
+            "inclination": 64.0,
+            "arg_periastron": 125.0,
+            "pos_ascending_node": 235.0,
+            "parallax": 3.5,
+            "pmra": -14.0,
+            "pmdec": 18.0,
+        }
         gamma_true = -42.5
         df_astro = make_synthetic_dataset(seed=901, true=true, n_transits=80)
 
@@ -403,18 +403,18 @@ class TestRVJointAndSB1Integration(unittest.TestCase):
             fit_joint_orbit(df_astro, df_rv.iloc[:0])
 
     def test_rv_assisted_search_recovers_weak_astrometry_orbit(self):
-        true = dict(
-            period=310.0,
-            eccentricity=0.82,
-            t_periastron=85.0,
-            semi_major_axis=0.04,
-            inclination=64.0,
-            arg_periastron=125.0,
-            pos_ascending_node=235.0,
-            parallax=0.15,
-            pmra=-10.0,
-            pmdec=8.0,
-        )
+        true = {
+            "period": 310.0,
+            "eccentricity": 0.82,
+            "t_periastron": 85.0,
+            "semi_major_axis": 0.04,
+            "inclination": 64.0,
+            "arg_periastron": 125.0,
+            "pos_ascending_node": 235.0,
+            "parallax": 0.15,
+            "pmra": -10.0,
+            "pmdec": 8.0,
+        }
         gamma_true = 18.5
         df_astro = make_synthetic_dataset(seed=951, true=true, n_transits=65, ccd_err_mas=0.12)
 
@@ -496,18 +496,18 @@ class TestRVJointAndSB1Integration(unittest.TestCase):
         self.assertGreater(bh3_rv["rv_dbic_vs_const"], 80.0)
 
     def test_fit_astrometry_for_sb1_low_snr_and_dilution(self):
-        true = dict(
-            period=340.0,
-            eccentricity=0.35,
-            t_periastron=75.0,
-            semi_major_axis=0.15,
-            inclination=62.0,
-            arg_periastron=130.0,
-            pos_ascending_node=55.0,
-            parallax=2.0,
-            pmra=-12.0,
-            pmdec=9.0,
-        )
+        true = {
+            "period": 340.0,
+            "eccentricity": 0.35,
+            "t_periastron": 75.0,
+            "semi_major_axis": 0.15,
+            "inclination": 62.0,
+            "arg_periastron": 130.0,
+            "pos_ascending_node": 55.0,
+            "parallax": 2.0,
+            "pmra": -12.0,
+            "pmdec": 9.0,
+        }
         df = make_synthetic_dataset(seed=1102, true=true, n_transits=85, ccd_err_mas=0.06)
         res = fit_astrometry_for_sb1(df, true["period"], true["eccentricity"], true["t_periastron"], m1=1.0)
         self.assertIsInstance(res, SB1AstrometryResult)

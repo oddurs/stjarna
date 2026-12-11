@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+import re
 import sys
 from collections.abc import Callable, Sequence
 from concurrent.futures import ThreadPoolExecutor
@@ -13,7 +14,9 @@ from urllib.request import Request
 import numpy as np
 import pandas as pd
 
-from starnoodle.sources.http import GaiaServiceError, http_fetch
+from starnoodle.sources.http import GaiaServiceError, finite_float, http_fetch
+
+_SQL_IDENT_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 
 TAP_URL = "https://gea.esac.esa.int/tap-server/tap/sync"
 
@@ -192,7 +195,12 @@ def tap_query(
     params = urlencode({"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": adql})
     req = Request(f"{tap_url}?{params}", headers={"User-Agent": "starnoodle/0.1"})
     payload = http_fetch(req, timeout=timeout, retries=retries, backoff=backoff, label="Gaia TAP query")
-    return pd.read_csv(io.BytesIO(payload))
+    if not payload.strip():
+        return pd.DataFrame()
+    try:
+        return pd.read_csv(io.BytesIO(payload))
+    except pd.errors.EmptyDataError:
+        return pd.DataFrame()
 
 
 _ORIG_TAP_QUERY = tap_query
@@ -220,11 +228,20 @@ def fetch_published_orbit(
 ) -> pd.Series:
     """Fetch published Gaia DR4 orbital elements and metadata for a source from TAP."""
     sid = int(source_id)
+    if sid <= 0:
+        raise ValueError(f"source_id must be a positive integer, got {source_id!r}")
+    if not _SQL_IDENT_RE.fullmatch(table):
+        raise ValueError(f"Invalid Gaia TAP table identifier: {table!r}")
     if columns is None:
         selected = [col for elem in ORBIT_ELEMENTS for col in (elem, f"{elem}_error")]
         selected.extend(ORBIT_METADATA_COLUMNS)
     else:
         selected = list(columns)
+        if not selected:
+            raise ValueError("columns must not be empty")
+        for col in selected:
+            if not _SQL_IDENT_RE.fullmatch(col):
+                raise ValueError(f"Invalid Gaia TAP column identifier: {col!r}")
     col_sql = ",".join(selected)
     adql = f"SELECT {col_sql} FROM gaiadr4.{table} WHERE source_id={sid} {where}".strip()
     df = _active_tap_query()(adql, timeout=timeout, retries=retries)
@@ -1350,20 +1367,11 @@ def fetch_stellar_parameters(
         for row in merged.to_dict(orient="records"):
             by_id[int(row["source_id"])] = row
 
-    def _clean(val: object) -> float | None:
-        if val is None:
-            return None
-        try:
-            num = float(val)
-        except (TypeError, ValueError):
-            return None
-        return num if np.isfinite(num) else None
-
     out: dict[int, dict[str, float | None]] = {}
     for sid in unique_ids:
         raw = by_id.get(sid, {})
         entry: dict[str, float | None] = {
-            col: _clean(raw.get(col)) for col in STELLAR_PARAMETER_COLUMNS if col not in {"m1", "m1_err"}
+            col: finite_float(raw.get(col)) for col in STELLAR_PARAMETER_COLUMNS if col not in {"m1", "m1_err"}
         }
         m_flame = entry["mass_flame"]
         m_gsp = entry["mass_gspphot"]

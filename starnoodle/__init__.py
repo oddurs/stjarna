@@ -61,9 +61,10 @@ from starnoodle.verify import (
 )
 
 __all__ = [
+    "ELEMENTS",
+    "SOLAR_TO_JUPITER_MASS",
     "DaemonConfig",
     "DiscoveryCatalog",
-    "ELEMENTS",
     "HuntCandidate",
     "JointOrbitResult",
     "OrbitResult",
@@ -71,7 +72,6 @@ __all__ = [
     "PosteriorSummary",
     "RVOrbitResult",
     "SB1AstrometryResult",
-    "SOLAR_TO_JUPITER_MASS",
     "VerificationCheck",
     "VerificationReport",
     "VettingCriteria",

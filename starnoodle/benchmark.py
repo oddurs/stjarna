@@ -84,7 +84,7 @@ def _run_null_trial(job: dict[str, Any]) -> dict[str, Any]:
                 passed = True
                 reasons = ()
         return {"null_class": null_class, "passed": bool(passed), "reasons": list(reasons)}
-    except Exception:
+    except (ValueError, RuntimeError, np.linalg.LinAlgError):
         return {"null_class": null_class, "passed": False, "reasons": ["fit_failed"]}
 
 
@@ -118,7 +118,7 @@ def _run_injection_trial(job: dict[str, Any]) -> dict[str, Any]:
         p_ok = abs(res.period - period) / period < 0.15
         a0_ok = abs(res.semi_major_axis - a0_true) / max(a0_true, 1e-6) < 0.30
         recovered = bool(passed and p_ok and a0_ok)
-    except Exception:
+    except (ValueError, RuntimeError, np.linalg.LinAlgError):
         recovered = False
 
     return {"period": period, "ecc": ecc, "snr": snr, "recovered": recovered}
@@ -337,6 +337,8 @@ def run_calibration(
     if out_path is not None:
         dest = Path(out_path)
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+        tmp = dest.with_suffix(dest.suffix + ".tmp")
+        tmp.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+        tmp.replace(dest)
 
     return payload

@@ -11,8 +11,7 @@ from urllib.request import Request
 import numpy as np
 import pandas as pd
 
-from starnoodle.sources.http import GaiaServiceError, http_fetch
-from starnoodle.sources.priority import _finite_float
+from starnoodle.sources.http import GaiaServiceError, finite_float, http_fetch
 
 SIMBAD_TAP_URL = "https://simbad.harvard.edu/simbad/sim-tap/sync"
 SIMBAD_TAP_MIRRORS: tuple[str, ...] = (
@@ -54,7 +53,12 @@ def _simbad_tap_query(
         )
         try:
             payload = http_fetch(req, timeout=timeout, retries=retries, backoff=1.5, label="SIMBAD TAP query")
-            return pd.read_csv(io.BytesIO(payload))
+            if not payload.strip():
+                return pd.DataFrame()
+            try:
+                return pd.read_csv(io.BytesIO(payload))
+            except pd.errors.EmptyDataError:
+                return pd.DataFrame()
         except GaiaServiceError as exc:
             last_err = exc
     assert last_err is not None
@@ -91,23 +95,35 @@ def crossmatch_simbad_batch(
     Returns ``{source_id: {"main_id": str | None, "otype": str | None, "sp_type": str | None,
     "known_binary": bool}}``.
     """
+    if not (np.isfinite(radius_arcsec) and radius_arcsec > 0.0):
+        raise ValueError(f"radius_arcsec must be finite and positive, got {radius_arcsec!r}")
+
+    def _valid_coords(raw_ra: object, raw_dec: object) -> tuple[float | None, float | None]:
+        ra_v = finite_float(raw_ra)
+        dec_v = finite_float(raw_dec)
+        if ra_v is None or dec_v is None:
+            return (None, None)
+        if not (0.0 <= ra_v <= 360.0 and -90.0 <= dec_v <= 90.0):
+            return (None, None)
+        return (ra_v, dec_v)
+
     coords: dict[int, tuple[float | None, float | None]] = {}
     if isinstance(targets, pd.DataFrame):
         for row in targets.to_dict(orient="records"):
             sid = int(row["source_id"])
-            coords[sid] = (_finite_float(row.get("ra")), _finite_float(row.get("dec")))
+            coords[sid] = _valid_coords(row.get("ra"), row.get("dec"))
     else:
         for item in targets:
             if isinstance(item, (int, np.integer, str)):
                 coords[int(item)] = (None, None)
             elif isinstance(item, Mapping):
-                sid = int(item["source_id"])
-                coords[sid] = (_finite_float(item.get("ra")), _finite_float(item.get("dec")))
+                sid = int(str(item["source_id"]))
+                coords[sid] = _valid_coords(item.get("ra"), item.get("dec"))
             elif isinstance(item, tuple) and len(item) >= 3:
-                coords[int(item[0])] = (_finite_float(item[1]), _finite_float(item[2]))
+                coords[int(item[0])] = _valid_coords(item[1], item[2])
             else:
-                sid = int(getattr(item, "source_id"))
-                coords[sid] = (_finite_float(getattr(item, "ra", None)), _finite_float(getattr(item, "dec", None)))
+                sid = int(item.source_id)
+                coords[sid] = _valid_coords(getattr(item, "ra", None), getattr(item, "dec", None))
 
     if not coords:
         return {}
@@ -168,7 +184,8 @@ def crossmatch_simbad_batch(
             cone_dec = pd.to_numeric(df_cone["dec"], errors="coerce").to_numpy(dtype=float)
             for sid, ra, dec in unmatched:
                 cos_d = np.cos(np.radians(dec))
-                sep_deg = np.hypot((cone_ra - ra) * cos_d, cone_dec - dec)
+                dra = ((cone_ra - ra + 180.0) % 360.0) - 180.0
+                sep_deg = np.hypot(dra * cos_d, cone_dec - dec)
                 best_idx = int(np.nanargmin(sep_deg)) if np.any(np.isfinite(sep_deg)) else -1
                 if best_idx >= 0 and sep_deg[best_idx] <= rad_deg:
                     row = df_cone.iloc[best_idx]

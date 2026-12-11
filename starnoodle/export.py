@@ -19,6 +19,14 @@ from starnoodle.sources.provenance import build_provenance_record, format_bibtex
 SIGMA_PLX_SYS_MAS = float(SYSTEMATICS_SUMMARY["parallax_sys_sigma_mas"])
 
 
+def _atomic_write_text(path: Path, text: str) -> None:
+    """Write text atomically via a sibling temp file and os.replace."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f".{path.name}.tmp")
+    tmp.write_text(text, encoding="utf-8")
+    tmp.replace(path)
+
+
 def _fmt_asym_tex(
     row: dict[str, Any],
     key: str,
@@ -101,10 +109,7 @@ def render_aastex_table(discoveries: list[dict[str, Any]]) -> str:
         dj_s = f"${float(dj):.1f}$" if dj is not None and np.isfinite(float(dj)) else "\\nodata"
         tier = _tex_escape(str(r.get("tier") or "-"))
         s_id = r.get("simbad_id")
-        if s_id and r.get("simbad_known_binary"):
-            lit = _tex_escape(str(s_id))
-        else:
-            lit = "New"
+        lit = _tex_escape(str(s_id)) if s_id and r.get("simbad_known_binary") else "New"
         lines.append(
             f"{des_tex} & {sid} & {cls} & {p_s} & {e_s} & {a0_s} & {i_s} & {k1_s} & {fm_s} & {m2_s} & {dj_s} & {tier} & {lit} \\\\"
         )
@@ -438,8 +443,9 @@ def export_paper_bundle(
 
     v_counts = {"PASS": 0, "WARN": 0, "FAIL": 0}
     for r in discoveries:
-        vst = (r.get("verification") or {}).get("overall_status")
-        if vst in v_counts:
+        ver_obj = r.get("verification")
+        vst = ver_obj.get("overall_status") if isinstance(ver_obj, dict) else None
+        if isinstance(vst, str) and vst in v_counts:
             v_counts[vst] += 1
 
     prov = build_provenance_record(
@@ -459,7 +465,7 @@ def export_paper_bundle(
             },
         }
     )
-    prov_path.write_text(json.dumps(prov, indent=2), encoding="utf-8")
+    _atomic_write_text(prov_path, json.dumps(prov, indent=2))
 
     return {
         "latex": str(tex_path),
@@ -627,13 +633,17 @@ def render_rnaas_manuscript(
                 if not isinstance(entry, dict):
                     continue
                 des = _tex_escape(str(entry.get("designation") or sid_k))
-                arxiv_d = entry.get("arxiv") if isinstance(entry.get("arxiv"), dict) else {}
+                raw_arxiv = entry.get("arxiv")
+                arxiv_d: dict[str, Any] = raw_arxiv if isinstance(raw_arxiv, dict) else {}
                 arxiv_n = arxiv_d.get("n_matches", entry.get("arxiv_matches"))
-                tic_d = entry.get("tic") if isinstance(entry.get("tic"), dict) else {}
-                tic_near = tic_d.get("nearest") if isinstance(tic_d.get("nearest"), dict) else {}
+                raw_tic = entry.get("tic")
+                tic_d: dict[str, Any] = raw_tic if isinstance(raw_tic, dict) else {}
+                raw_near = tic_d.get("nearest")
+                tic_near: dict[str, Any] = raw_near if isinstance(raw_near, dict) else {}
                 tic_id = tic_near.get("TIC") or entry.get("tic_id")
                 tmag = tic_near.get("Tmag")
-                rv_d = entry.get("gaia_epoch_rv") if isinstance(entry.get("gaia_epoch_rv"), dict) else {}
+                raw_rv = entry.get("gaia_epoch_rv")
+                rv_d: dict[str, Any] = raw_rv if isinstance(raw_rv, dict) else {}
                 parts = []
                 if arxiv_n is not None:
                     parts.append(f"{int(arxiv_n)} arXiv matches")
@@ -850,10 +860,10 @@ def export_submission_bundle(
         "n_excluded": len(excluded),
         "excluded": excluded,
     }
-    excluded_path.write_text(json.dumps(excluded_payload, indent=2), encoding="utf-8")
+    _atomic_write_text(excluded_path, json.dumps(excluded_payload, indent=2))
 
     zenodo_payload = build_zenodo_metadata(publishable, excluded, author_name=author_name)
-    zenodo_path.write_text(json.dumps(zenodo_payload, indent=2), encoding="utf-8")
+    _atomic_write_text(zenodo_path, json.dumps(zenodo_payload, indent=2))
 
     # Compute SHA-256 checksums for every artifact in the submission bundle.
     artifact_files = sorted(
@@ -864,7 +874,7 @@ def export_submission_bundle(
     for af in artifact_files:
         digest = hashlib.sha256(af.read_bytes()).hexdigest()
         sum_lines.append(f"{digest}  {af.name}")
-    checksums_path.write_text("\n".join(sum_lines) + "\n", encoding="utf-8")
+    _atomic_write_text(checksums_path, "\n".join(sum_lines) + "\n")
 
     return {
         "out_dir": str(dest),

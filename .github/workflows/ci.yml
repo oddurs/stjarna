@@ -24,7 +24,7 @@ jobs:
         run: |
           python -m venv .venv
           .venv/bin/pip install --upgrade pip
-          .venv/bin/pip install -e . ruff
+          .venv/bin/pip install -e . ruff mypy types-requests
           echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
 
       - name: Set up Node.js 20

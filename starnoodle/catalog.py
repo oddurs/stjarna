@@ -11,6 +11,7 @@ from concurrent.futures import ProcessPoolExecutor
 from contextlib import contextmanager
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -130,7 +131,7 @@ def _utc_after(seconds: float) -> str:
     return (datetime.now(UTC) + timedelta(seconds=seconds)).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def _result_from_dict(mode: str, data: dict[str, object]) -> OrbitResult:
+def _result_from_dict(mode: str, data: dict[str, Any]) -> OrbitResult:
     """Reconstruct OrbitResult / JointOrbitResult / OrbitWithAccelResult from stored JSON."""
     cls: type[OrbitResult]
     if mode == "joint":
@@ -141,7 +142,7 @@ def _result_from_dict(mode: str, data: dict[str, object]) -> OrbitResult:
         cls = OrbitResult
     valid_fields = set(cls.__dataclass_fields__)
     kwargs = {k: v for k, v in data.items() if k in valid_fields}
-    return cls(**kwargs)  # type: ignore[arg-type]
+    return cls(**kwargs)
 
 
 def _file_sig(path_str: str | None) -> str:
@@ -166,14 +167,14 @@ def _data_signature(
     return f"{_file_sig(astro_path)}|{rv_part}|tri={int(check_triples)}|loto={int(run_loto)}|v3"
 
 
-def _float_or_none(val: object) -> float | None:
+def _float_or_none(val: Any) -> float | None:
     if val is None or pd.isna(val):
         return None
     f = float(val)
     return f if np.isfinite(f) else None
 
 
-def _fit_one_job(job: dict[str, object]) -> dict[str, object]:
+def _fit_one_job(job: dict[str, Any]) -> dict[str, Any]:
     """Pickleable worker function for parallel ProcessPoolExecutor screening."""
     sid = int(job["source_id"])
     astro_path = job["astro_path"]
@@ -200,7 +201,7 @@ def _fit_one_job(job: dict[str, object]) -> dict[str, object]:
     sb1_ecc = job.get("sb1_eccentricity")
     sb1_tp = job.get("sb1_t_periastron")
     sb1_k1 = job.get("sb1_k1")
-    criteria: VettingCriteria = job["criteria"]  # type: ignore[assignment]
+    criteria: VettingCriteria = job["criteria"]
     sig = str(job["data_signature"])
 
     t0 = time.perf_counter()
@@ -274,7 +275,7 @@ def _fit_one_job(job: dict[str, object]) -> dict[str, object]:
                     mode = "triple"
                     passed = True
                     reasons = ()
-            except Exception:
+            except (ValueError, RuntimeError, np.linalg.LinAlgError):
                 pass
 
         # Mode C: If known SB1 orbital elements are present, also run SB1-seeded linear astrometry.
@@ -294,7 +295,7 @@ def _fit_one_job(job: dict[str, object]) -> dict[str, object]:
                 sb1_metadata_json = json.dumps(sb1_res.to_dict())
                 dilution_ratio = sb1_res.dilution_ratio
                 m2_dyn_msun = sb1_res.m2_dyn_msun
-            except Exception:
+            except (ValueError, RuntimeError, np.linalg.LinAlgError):
                 pass
 
         rv_confirmed = isinstance(res, JointOrbitResult) and res.rv_dbic_vs_const >= criteria.rv_confirm_dbic
@@ -339,16 +340,16 @@ def _fit_one_job(job: dict[str, object]) -> dict[str, object]:
             try:
                 _, dbic_2nd = screen_residual_orbit(df_astro, res)
                 residual_2nd_dbic = float(dbic_2nd)
-            except Exception:
+            except (ValueError, RuntimeError, np.linalg.LinAlgError):
                 pass
 
-        res_dict = res.to_dict()
+        res_out: dict[str, Any] = dict(res.to_dict())
         if m1 is not None:
-            res_dict["m1"] = float(m1)
+            res_out["m1"] = float(m1)
         if m2 is not None:
-            res_dict["m2"] = float(m2)
-            res_dict["m2_error"] = float(m2_err) if m2_err is not None else None
-        res_dict["elapsed_s"] = time.perf_counter() - t0
+            res_out["m2"] = float(m2)
+            res_out["m2_error"] = float(m2_err) if m2_err is not None else None
+        res_out["elapsed_s"] = time.perf_counter() - t0
 
         return {
             "source_id": sid,
@@ -364,7 +365,7 @@ def _fit_one_job(job: dict[str, object]) -> dict[str, object]:
             "dilution_ratio": dilution_ratio,
             "m2_dyn_msun": m2_dyn_msun,
             "residual_2nd_dbic": residual_2nd_dbic,
-            "result_json": json.dumps(res_dict),
+            "result_json": json.dumps(res_out),
             "reasons_json": json.dumps(list(reasons)),
             "data_signature": sig,
             "failed": False,
@@ -391,7 +392,7 @@ def _fit_one_job(job: dict[str, object]) -> dict[str, object]:
         }
 
 
-def _sample_one_posterior(job: dict[str, object]) -> tuple[int, str]:
+def _sample_one_posterior(job: dict[str, Any]) -> tuple[int, str]:
     """Pickleable worker for parallel posterior sampling."""
     sid = int(job["source_id"])
     df_astro = load_epoch_astrometry(str(job["astro_path"]))
@@ -960,7 +961,7 @@ class DiscoveryCatalog:
                 )
         return matched
 
-    def attach_stellar_params(self, source: str | Path | dict[object, dict[str, object]]) -> int:
+    def attach_stellar_params(self, source: str | Path | dict[Any, dict[str, Any]]) -> int:
         """Attach host stellar parameters (from fetch_stellar_parameters or cached JSON) to targets."""
         if isinstance(source, (str, Path)):
             raw = json.loads(Path(source).read_text(encoding="utf-8"))
@@ -1058,11 +1059,11 @@ class DiscoveryCatalog:
         catalogs_path: str | Path | None = None,
         multiwavelength_path: str | Path | None = None,
         live: bool = False,
-    ) -> dict[str, object]:
+    ) -> dict[str, Any]:
         """Run the 8-pillar verification engine on all passed discoveries and persist verification_json."""
-        neighbor_map: dict[str, dict[str, object]] = {}
-        nss_map: dict[str, dict[str, object]] = {}
-        mw_map: dict[str, dict[str, object]] = {}
+        neighbor_map: dict[str, dict[str, Any]] = {}
+        nss_map: dict[str, dict[str, Any]] = {}
+        mw_map: dict[str, dict[str, Any]] = {}
 
         if catalogs_path is not None and Path(catalogs_path).exists():
             raw_cat = json.loads(Path(catalogs_path).read_text(encoding="utf-8"))
@@ -1127,7 +1128,7 @@ class DiscoveryCatalog:
                     nss_live = fetch_full_nss_status(missing_nss)
                     for sid_k, entry in nss_live.items():
                         nss_map[str(sid_k)] = entry
-            except Exception:
+            except (GaiaServiceError, OSError, ValueError, RuntimeError):
                 pass
             try:
                 from starnoodle.sources.multiwavelength import fetch_multiwavelength_batch
@@ -1149,7 +1150,7 @@ class DiscoveryCatalog:
                     mw_live = fetch_multiwavelength_batch(missing_mw)
                     for sid_k, entry in mw_live.items():
                         mw_map[str(sid_k)] = entry
-            except Exception:
+            except (GaiaServiceError, OSError, ValueError, RuntimeError):
                 pass
 
         counts = {"PASS": 0, "WARN": 0, "FAIL": 0}
@@ -1237,7 +1238,7 @@ class DiscoveryCatalog:
                 key=lambda r: (
                     _TIER_ORDER.get(str(r.get("tier") or ""), 9),
                     v_order.get(str((r.get("verification") or {}).get("overall_status") or ""), 3),
-                    -float(r.get("dbic_vs_jerk") if r.get("dbic_vs_jerk") is not None else (r.get("dbic") or -1e9)),
+                    -float(r["dbic_vs_jerk"] if r.get("dbic_vs_jerk") is not None else (r.get("dbic") or -1e9)),
                     int(r["source_id"]),
                 )
             )
@@ -1311,7 +1312,7 @@ class DiscoveryCatalog:
             "custom_name": updated["custom_name"],
         }
 
-    def summary(self) -> dict[str, object]:
+    def summary(self) -> dict[str, Any]:
         """Return per-niche and total operational status counts from SQLite."""
         with self._connect() as conn:
             rows = conn.execute(
@@ -1349,7 +1350,7 @@ class DiscoveryCatalog:
             "unavail": 0,
         }
         for r in rows:
-            item = {
+            item: dict[str, Any] = {
                 "niche": str(r["niche"]),
                 "total": int(r["total"]),
                 "astro": int(r["astro"]),
@@ -1367,7 +1368,7 @@ class DiscoveryCatalog:
                 totals[k] += int(item[k])
         return {"db": str(self.db_path), "niches": niches, "totals": totals}
 
-    def query_results(self, *, niche: str | None = None, passed_only: bool = False) -> list[dict[str, object]]:
+    def query_results(self, *, niche: str | None = None, passed_only: bool = False) -> list[dict[str, Any]]:
         """Return joined target + fit rows from SQLite sorted by tier and significance."""
         clauses = ["1=1"]
         params: list[object] = []
@@ -1392,10 +1393,10 @@ class DiscoveryCatalog:
                 params,
             ).fetchall()
 
-        out: list[dict[str, object]] = []
+        out: list[dict[str, Any]] = []
         for r in rows:
             res_data = json.loads(r["result_json"]) if r["result_json"] else {}
-            entry: dict[str, object] = {
+            entry: dict[str, Any] = {
                 "source_id": int(r["source_id"]),
                 "designation": r["designation"],
                 "custom_name": r["custom_name"],
@@ -1446,7 +1447,7 @@ class DiscoveryCatalog:
         *,
         plots_dir: str | Path | None = None,
         title: str = "Starnoodle Gaia DR4 Consolidated Discovery Dossier",
-    ) -> dict[str, object]:
+    ) -> dict[str, Any]:
         """Export ranked markdown and JSON discovery dossiers (and optional diagnostic SVGs) from SQLite."""
         all_rows = self.query_results()
         passed = [r for r in all_rows if r["passed"]]
@@ -1493,7 +1494,7 @@ class DiscoveryCatalog:
             ).fetchall()
         queued = {str(r["niche"]): int(r["n"]) for r in queued_rows}
 
-        payload: dict[str, object] = {
+        payload: dict[str, Any] = {
             "summary": {
                 "screened": len(all_rows),
                 "passed": len(passed),
@@ -1508,7 +1509,9 @@ class DiscoveryCatalog:
         if json_path is not None:
             jp = Path(json_path)
             jp.parent.mkdir(parents=True, exist_ok=True)
-            jp.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+            jp_tmp = jp.with_name(f".{jp.name}.tmp")
+            jp_tmp.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+            jp_tmp.replace(jp)
 
         if md_path is not None:
             mp = Path(md_path)
@@ -1677,7 +1680,7 @@ class DiscoveryCatalog:
         return out
 
 
-def format_catalog_status(summary: dict[str, object]) -> str:
+def format_catalog_status(summary: dict[str, Any]) -> str:
     """Format a crisp per-niche operator dashboard from DiscoveryCatalog.summary()."""
     lines = [
         f"Catalog: {summary['db']}",
@@ -1685,13 +1688,13 @@ def format_catalog_status(summary: dict[str, object]) -> str:
         f"{'GOLD':>4s} {'VER':>4s} {'PROV':>4s} {'REJ':>4s} {'queue':>5s} {'unavl':>5s}",
         "-" * 74,
     ]
-    for item in summary["niches"]:  # type: ignore[union-attr]
+    for item in summary["niches"]:
         lines.append(
             f"{item['niche']:16s} {item['total']:5d} {item['astro']:5d} {item['rv']:4d} {item['screened']:5d} "
             f"{item['GOLD']:4d} {item['VERIFIED']:4d} {item['PROVISIONAL']:4d} {item['REJECTED']:4d} "
             f"{item['queued']:5d} {item['unavail']:5d}"
         )
-    tot = summary["totals"]  # type: ignore[index]
+    tot = summary["totals"]
     lines.append("-" * 74)
     lines.append(
         f"{'TOTAL':16s} {tot['total']:5d} {tot['astro']:5d} {tot['rv']:4d} {tot['screened']:5d} "

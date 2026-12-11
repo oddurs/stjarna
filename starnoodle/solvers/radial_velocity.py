@@ -327,11 +327,11 @@ def fit_rv_orbit(
 
     baseline_kept = float(t_days.max() - t_days.min())
     best_alt = float("inf")
-    for cand in trial_params:
-        p_alt = float(cand[0])
+    for cand_arr in trial_params:
+        p_alt = float(cand_arr[0])
         if abs(1.0 / p_alt - 1.0 / per) * baseline_kept <= 0.5:
             continue
-        ll_alt = _profile_neg2ll(_rv_design(t_days, p_alt, float(cand[1]), float(cand[2])), v_obs, v_err)
+        ll_alt = _profile_neg2ll(_rv_design(t_days, p_alt, float(cand_arr[1]), float(cand_arr[2])), v_obs, v_err)
         if ll_alt < best_alt:
             best_alt = ll_alt
     alias_dbic = float("inf") if not np.isfinite(best_alt) else float(max(0.0, best_alt - ll_best))
@@ -514,9 +514,13 @@ def fit_joint_orbit(
             sig_a = np.hypot(err, j_a)
             sig_v = np.hypot(v_err, j_v)
 
-            def residuals(params: np.ndarray) -> np.ndarray:
+            def residuals(
+                params: np.ndarray,
+                _sa: np.ndarray = sig_a,
+                _sv: np.ndarray = sig_v,
+            ) -> np.ndarray:
                 w_mod, v_mod = _model_eval(params, base, sin_th, cos_th, t_days)
-                return np.concatenate([(w - w_mod) / sig_a, (v_obs - v_mod) / sig_v])
+                return np.concatenate([(w - w_mod) / _sa, (v_obs - v_mod) / _sv])
 
             sol_cur = least_squares(residuals, p_cur, bounds=(lo, hi), x_scale="jac")
             p_cur = sol_cur.x
@@ -560,7 +564,7 @@ def fit_joint_orbit(
             n_rv = len(v_obs)
             p, jitter, rv_jitter, sol = _refine_joint(p, jitter, 0.0)
 
-    _, sv, vt = np.linalg.svd(sol.jac, full_matrices=False)
+    _, sv, vt = np.linalg.svd(sol.jac, full_matrices=False)  # type: ignore[attr-defined]
     keep = sv > 1e-10 * sv[0]
     inv_sv2 = np.where(keep, 1.0 / np.where(keep, sv**2, 1.0), 0.0)
     cov = (vt.T * inv_sv2) @ vt
@@ -641,7 +645,7 @@ def fit_joint_orbit(
         single_star_rms_mas=single_star_rms_mas,
         n_transits=n_transits,
         n_ccd_kept=int(dt["n_ccd"].sum()),
-        n_ccd_total=int(len(df_astro)),
+        n_ccd_total=len(df_astro),
         tuwe_single=tuwe_single,
         tuwe_orbit=tuwe_orbit,
         dbic=dbic,

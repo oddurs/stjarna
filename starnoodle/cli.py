@@ -7,6 +7,7 @@ import json
 import sys
 import time
 from pathlib import Path
+from typing import Any
 
 import pandas as pd
 
@@ -40,7 +41,7 @@ DEFAULT_TARGETS = ("gaia4", "bh3")
 _BENCHMARK_BY_SID = {b.source_id: b for b in BENCHMARKS.values() if b.key != "bh3-combined"}
 
 
-def _resolve_target(spec: str) -> dict[str, object]:
+def _resolve_target(spec: str) -> dict[str, Any]:
     if spec in BENCHMARKS:
         b = BENCHMARKS[spec]
         return {
@@ -437,7 +438,9 @@ def main(argv: list[str] | None = None) -> int:
             summary["harvest"] = cat.harvest(limit=args.limit, use_rv=True)
         if args.screen:
             t0 = time.perf_counter()
-            screen_res = cat.screen(workers=args.workers, use_rv=True, check_triples=True, run_loto=True)
+            screen_res: dict[str, Any] = dict(
+                cat.screen(workers=args.workers, use_rv=True, check_triples=True, run_loto=True)
+            )
             screen_res["elapsed_s"] = round(time.perf_counter() - t0, 3)
             summary["screen"] = screen_res
         if args.verify_nss:

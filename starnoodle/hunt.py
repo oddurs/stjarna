@@ -271,12 +271,14 @@ def vet_orbit(result: OrbitResult, criteria: VettingCriteria | None = None) -> t
     rel_p_err = result.period_error / result.period if result.period > 0.0 else float("inf")
     if not np.isfinite(rel_p_err) or rel_p_err > c.max_period_rel_err:
         reasons.append(f"sigma_P/P={rel_p_err:.2f}>{c.max_period_rel_err:g}")
-    if isinstance(result, JointOrbitResult):
-        if not np.isfinite(result.rv_dbic_vs_const) or result.rv_dbic_vs_const < c.min_rv_dbic:
-            reasons.append(f"rv_dbic={result.rv_dbic_vs_const:.1f}<{c.min_rv_dbic:g}")
-    if isinstance(result, OrbitWithAccelResult):
-        if not np.isfinite(result.dbic_vs_orbit12) or result.dbic_vs_orbit12 < c.min_dbic_vs_orbit12:
-            reasons.append(f"dbic_14v12={result.dbic_vs_orbit12:.1f}<{c.min_dbic_vs_orbit12:g}")
+    if isinstance(result, JointOrbitResult) and (
+        not np.isfinite(result.rv_dbic_vs_const) or result.rv_dbic_vs_const < c.min_rv_dbic
+    ):
+        reasons.append(f"rv_dbic={result.rv_dbic_vs_const:.1f}<{c.min_rv_dbic:g}")
+    if isinstance(result, OrbitWithAccelResult) and (
+        not np.isfinite(result.dbic_vs_orbit12) or result.dbic_vs_orbit12 < c.min_dbic_vs_orbit12
+    ):
+        reasons.append(f"dbic_14v12={result.dbic_vs_orbit12:.1f}<{c.min_dbic_vs_orbit12:g}")
 
     return len(reasons) == 0, tuple(reasons)
 
@@ -398,19 +400,19 @@ def hunt_directory(
                     res = res14
                     passed = True
                     reasons = ()
-            except Exception:
+            except (ValueError, RuntimeError, np.linalg.LinAlgError):
                 pass
 
         rv_confirmed = isinstance(res, JointOrbitResult) and res.rv_dbic_vs_const >= crit.rv_confirm_dbic
         m1_val = meta.get("m1")
-        m1 = float(m1_val) if m1_val is not None else m1_default
+        m1 = float(m1_val) if isinstance(m1_val, (int, float)) else m1_default
         m2 = None
         m2_err = None
         if m1 is not None and np.isfinite(res.mass_function) and res.mass_function >= 0.0:
             m2, m2_err = res.companion_mass(m1)
 
         ipd_val = meta.get("ipd_gof_harmonic_amplitude")
-        ipd_harmonic = float(ipd_val) if ipd_val is not None else None
+        ipd_harmonic = float(ipd_val) if isinstance(ipd_val, (int, float)) else None
         if passed:
             if isinstance(res, OrbitWithAccelResult):
                 classification = "hierarchical_triple"
