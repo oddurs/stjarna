@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2026-12-11T13:46:51Z",
+  "generated_at_utc": "2026-12-11T21:21:24Z",
   "seed": 42,
-  "elapsed_s": 123.78,
+  "elapsed_s": 127.15,
   "sigma_al_mas": 0.0282,
   "far": {
     "n_null": 40,
@@ -424,7 +424,7 @@
       "dbic_vs_jerk": 226.56893092522415,
       "mass_function": 2.8460813798420046e-06,
       "mass_function_error": 4.031234182109803e-07,
-      "elapsed_s": 1.087,
+      "elapsed_s": 1.25,
       "max_pull_sigma": 0.416,
       "pulls": {
         "period": -0.335,
@@ -439,7 +439,7 @@
         "pmdec": -0.1
       },
       "verification_status": "PASS",
-      "verification_n_pass": 7,
+      "verification_n_pass": 9,
       "verification_n_warn": 0,
       "verification_n_fail": 0
     },
@@ -460,7 +460,7 @@
       "dbic_vs_jerk": 526.6695056973451,
       "mass_function": 33.086163911800185,
       "mass_function_error": 0.7023002201422793,
-      "elapsed_s": 0.734,
+      "elapsed_s": 0.748,
       "max_pull_sigma": 0.43,
       "pulls": {
         "period": 0.204,
@@ -475,7 +475,7 @@
         "pmdec": -0.211
       },
       "verification_status": "WARN",
-      "verification_n_pass": 6,
+      "verification_n_pass": 8,
       "verification_n_warn": 1,
       "verification_n_fail": 0
     },
@@ -496,7 +496,7 @@
       "dbic_vs_jerk": 421.10637292490605,
       "mass_function": 8.840579126946485,
       "mass_function_error": 0.8855533643984531,
-      "elapsed_s": 0.79,
+      "elapsed_s": 0.765,
       "max_pull_sigma": 0.335,
       "pulls": {
         "period": 0.298,
@@ -511,7 +511,7 @@
         "pmdec": -0.335
       },
       "verification_status": "WARN",
-      "verification_n_pass": 6,
+      "verification_n_pass": 8,
       "verification_n_warn": 1,
       "verification_n_fail": 0
     },
@@ -532,7 +532,7 @@
       "dbic_vs_jerk": 376.4839131554352,
       "mass_function": 7.1744161015552255,
       "mass_function_error": 1.1294102318328787,
-      "elapsed_s": 0.842,
+      "elapsed_s": 1.096,
       "max_pull_sigma": 0.535,
       "pulls": {
         "period": -0.237,
@@ -547,7 +547,7 @@
         "pmdec": -0.021
       },
       "verification_status": "PASS",
-      "verification_n_pass": 7,
+      "verification_n_pass": 9,
       "verification_n_warn": 0,
       "verification_n_fail": 0
     },
@@ -568,7 +568,7 @@
       "dbic_vs_jerk": 242.83042182673952,
       "mass_function": 6.937635675036689,
       "mass_function_error": 0.7011527195993752,
-      "elapsed_s": 0.994,
+      "elapsed_s": 1.066,
       "max_pull_sigma": 0.285,
       "pulls": {
         "period": -0.024,
@@ -583,7 +583,7 @@
         "pmdec": 0.285
       },
       "verification_status": "PASS",
-      "verification_n_pass": 7,
+      "verification_n_pass": 9,
       "verification_n_warn": 0,
       "verification_n_fail": 0
     },
@@ -604,7 +604,7 @@
       "dbic_vs_jerk": 577.4875237878367,
       "mass_function": 9.45559634435246,
       "mass_function_error": 0.6927045185728299,
-      "elapsed_s": 1.451,
+      "elapsed_s": 1.625,
       "max_pull_sigma": 0.559,
       "pulls": {
         "period": -0.559,
@@ -619,7 +619,7 @@
         "pmdec": 0.384
       },
       "verification_status": "WARN",
-      "verification_n_pass": 6,
+      "verification_n_pass": 8,
       "verification_n_warn": 1,
       "verification_n_fail": 0
     },
@@ -640,7 +640,7 @@
       "dbic_vs_jerk": 104.30575447145722,
       "mass_function": 9.763318760647886e-07,
       "mass_function_error": 7.744711005619523e-08,
-      "elapsed_s": 0.751,
+      "elapsed_s": 0.784,
       "max_pull_sigma": 0.848,
       "pulls": {
         "period": 0.848,
@@ -655,14 +655,14 @@
         "pmdec": 0.632
       },
       "verification_status": "PASS",
-      "verification_n_pass": 7,
+      "verification_n_pass": 9,
       "verification_n_warn": 0,
       "verification_n_fail": 0
     }
   ],
   "adversarial": {
-    "n_adversarial": 4,
-    "n_rejected": 4,
+    "n_adversarial": 6,
+    "n_rejected": 6,
     "fp_pass_rate": 0.0,
     "cases": [
       {
@@ -676,7 +676,7 @@
           "scan_angle_psf",
           "residual_diagnostics"
         ],
-        "n_pass": 5,
+        "n_pass": 7,
         "n_warn": 0,
         "n_fail": 2
       },
@@ -690,7 +690,7 @@
         "failed_pillars": [
           "scan_law_alias"
         ],
-        "n_pass": 6,
+        "n_pass": 8,
         "n_warn": 0,
         "n_fail": 1
       },
@@ -705,7 +705,7 @@
           "scan_angle_psf",
           "oos_cv"
         ],
-        "n_pass": 4,
+        "n_pass": 6,
         "n_warn": 1,
         "n_fail": 2
       },
@@ -720,9 +720,37 @@
           "scan_angle_psf",
           "residual_diagnostics"
         ],
-        "n_pass": 5,
+        "n_pass": 7,
         "n_warn": 0,
         "n_fail": 2
+      },
+      {
+        "name": "one_year_parallax_alias",
+        "description": "1-year parallactic-orbit degeneracy (P=365.25 d, face-on)",
+        "fitted_period_d": 367.25,
+        "fitted_a0_mas": 0.237,
+        "overall_status": "FAIL",
+        "rejected": true,
+        "failed_pillars": [
+          "cmd_and_degeneracy"
+        ],
+        "n_pass": 7,
+        "n_warn": 1,
+        "n_fail": 1
+      },
+      {
+        "name": "one_sided_scan_angle",
+        "description": "One-sided scan-angle coverage (R_2psi >= 0.85)",
+        "fitted_period_d": 219.24,
+        "fitted_a0_mas": 0.395,
+        "overall_status": "FAIL",
+        "rejected": true,
+        "failed_pillars": [
+          "scan_angle_psf"
+        ],
+        "n_pass": 8,
+        "n_warn": 0,
+        "n_fail": 1
       }
     ],
     "n_real_benchmarks": 7,

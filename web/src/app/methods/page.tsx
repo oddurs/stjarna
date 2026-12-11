@@ -330,7 +330,7 @@ export default function MethodsPage() {
                   Adversarial False-Positive Stress Test
                 </h2>
                 <p className="text-xs text-slate-400">
-                  7-pillar verification engine tested against synthetic Gaia DR4
+                  10-pillar verification engine tested against synthetic Gaia DR4
                   failure modes versus real Gaia DR4 NSS benchmark orbits.
                 </p>
               </div>

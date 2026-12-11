@@ -286,7 +286,7 @@
       },
       "verification": {
         "overall_status": "PASS",
-        "n_pass": 8,
+        "n_pass": 10,
         "n_warn": 0,
         "n_fail": 0,
         "checks": [
@@ -308,15 +308,16 @@
           },
           {
             "name": "scan_angle_psf",
-            "label": "Scan-Angle PSF Ellipticity Test",
+            "label": "Scan-Angle PSF Ellipticity & Coverage",
             "status": "PASS",
             "value": 17671.08,
-            "threshold": "dBIC >= 15, dchi2_res <= 15",
-            "detail": "dBIC(orb vs cos2psi)=+17671.1, dchi2_res=3.1, R2_orb=0.02, ipd_harm=0.008",
+            "threshold": "dBIC >= 15, dchi2_res <= 15, R2psi < 0.85",
+            "detail": "dBIC(orb vs cos2psi)=+17671.1, dchi2_res=3.1, R2_orb=0.02, R2psi=0.210, ipd_harm=0.008",
             "metrics": {
               "dbic_vs_scan2": 17671.082,
               "dchi2_res_scan2": 3.057,
               "r2_orb_scan2": 0.0204,
+              "rayleigh_r2psi": 0.2102,
               "ipd_harmonic": 0.0079
             }
           },
@@ -401,6 +402,32 @@
               "xray_detected": false,
               "is_eclipsing_binary": false,
               "sb9_matched": false
+            }
+          },
+          {
+            "name": "rv_astro_consistency",
+            "label": "RV & SB1 Orbit Consistency",
+            "status": "PASS",
+            "value": 0.073,
+            "threshold": "|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+            "detail": "RV(n=62) dBIC=+279.7, rms/K1=0.07",
+            "metrics": {
+              "rv_dbic_vs_const": 279.66,
+              "rv_rms_over_k1": 0.0735,
+              "n_rv": 62
+            }
+          },
+          {
+            "name": "cmd_and_degeneracy",
+            "label": "CMD Binary-Lift & Parallax Degeneracy",
+            "status": "PASS",
+            "value": 0.25,
+            "threshold": "|corr| <= 0.85, sig_plx_ratio <= 5x, no 1yr degen",
+            "detail": "|corr(plx,a0)|=0.19; sig_plx_ratio=0.25x",
+            "metrics": {
+              "corr_plx_a0": 0.1868,
+              "plx_err_ratio": 0.247,
+              "one_year_frac": 0.1406
             }
           }
         ],
@@ -621,8 +648,7 @@
       "rv_jitter_kms": 0.0,
       "rv_rms_kms": 0.12634837312296077,
       "n_rv": 62,
-      "elapsed_s": 13.67339467513375,
-      "plot_path": "results/plots/2919620228391326464.svg"
+      "elapsed_s": 13.67339467513375
     },
     {
       "source_id": 5409048316153889792,
@@ -891,7 +917,7 @@
       },
       "verification": {
         "overall_status": "PASS",
-        "n_pass": 8,
+        "n_pass": 10,
         "n_warn": 0,
         "n_fail": 0,
         "checks": [
@@ -913,15 +939,16 @@
           },
           {
             "name": "scan_angle_psf",
-            "label": "Scan-Angle PSF Ellipticity Test",
+            "label": "Scan-Angle PSF Ellipticity & Coverage",
             "status": "PASS",
             "value": 5226.83,
-            "threshold": "dBIC >= 15, dchi2_res <= 15",
-            "detail": "dBIC(orb vs cos2psi)=+5226.8, dchi2_res=1.5, R2_orb=0.00",
+            "threshold": "dBIC >= 15, dchi2_res <= 15, R2psi < 0.85",
+            "detail": "dBIC(orb vs cos2psi)=+5226.8, dchi2_res=1.5, R2_orb=0.00, R2psi=0.117",
             "metrics": {
               "dbic_vs_scan2": 5226.831,
               "dchi2_res_scan2": 1.486,
               "r2_orb_scan2": 0.0018,
+              "rayleigh_r2psi": 0.1171,
               "ipd_harmonic": null
             }
           },
@@ -1006,6 +1033,35 @@
               "xray_detected": false,
               "is_eclipsing_binary": false,
               "sb9_matched": false
+            }
+          },
+          {
+            "name": "rv_astro_consistency",
+            "label": "RV & SB1 Orbit Consistency",
+            "status": "PASS",
+            "value": 0.079,
+            "threshold": "|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+            "detail": "RV(n=27) dBIC=+43.8, rms/K1=0.08",
+            "metrics": {
+              "rv_dbic_vs_const": 43.78,
+              "rv_rms_over_k1": 0.0787,
+              "n_rv": 27
+            }
+          },
+          {
+            "name": "cmd_and_degeneracy",
+            "label": "CMD Binary-Lift & Parallax Degeneracy",
+            "status": "PASS",
+            "value": 0.42,
+            "threshold": "|corr| <= 0.85, sig_plx_ratio <= 5x, no 1yr degen",
+            "detail": "dM_G=-0.85 mag; |corr(plx,a0)|=0.04; sig_plx_ratio=0.42x",
+            "metrics": {
+              "cmd_delta_mg": -0.852,
+              "cmd_bp_rp0": 0.697,
+              "cmd_mg0": 3.235,
+              "corr_plx_a0": 0.0387,
+              "plx_err_ratio": 0.42,
+              "one_year_frac": 0.411
             }
           }
         ],
@@ -1265,8 +1321,7 @@
       "m1": 1.195179,
       "m2": 0.6658714780956854,
       "m2_error": 0.04366256353475005,
-      "elapsed_s": 3.1408656048588455,
-      "plot_path": "results/plots/5409048316153889792.svg"
+      "elapsed_s": 3.1408656048588455
     },
     {
       "source_id": 2923950964174723584,
@@ -1535,7 +1590,7 @@
       },
       "verification": {
         "overall_status": "WARN",
-        "n_pass": 6,
+        "n_pass": 8,
         "n_warn": 2,
         "n_fail": 0,
         "checks": [
@@ -1557,15 +1612,16 @@
           },
           {
             "name": "scan_angle_psf",
-            "label": "Scan-Angle PSF Ellipticity Test",
+            "label": "Scan-Angle PSF Ellipticity & Coverage",
             "status": "PASS",
             "value": 20495.31,
-            "threshold": "dBIC >= 15, dchi2_res <= 15",
-            "detail": "dBIC(orb vs cos2psi)=+20495.3, dchi2_res=4.1, R2_orb=0.00, ipd_harm=0.030",
+            "threshold": "dBIC >= 15, dchi2_res <= 15, R2psi < 0.85",
+            "detail": "dBIC(orb vs cos2psi)=+20495.3, dchi2_res=4.1, R2_orb=0.00, R2psi=0.367, ipd_harm=0.030",
             "metrics": {
               "dbic_vs_scan2": 20495.313,
               "dchi2_res_scan2": 4.113,
               "r2_orb_scan2": 0.0022,
+              "rayleigh_r2psi": 0.367,
               "ipd_harmonic": 0.0304
             }
           },
@@ -1664,6 +1720,31 @@
               "xray_detected": true,
               "is_eclipsing_binary": false,
               "sb9_matched": true
+            }
+          },
+          {
+            "name": "rv_astro_consistency",
+            "label": "RV & SB1 Orbit Consistency",
+            "status": "PASS",
+            "value": 0.0314,
+            "threshold": "|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+            "detail": "SB1 dP/P=0.01%, |de|=0.031",
+            "metrics": {
+              "sb1_dp_rel": 0.00011,
+              "sb1_de": 0.0314
+            }
+          },
+          {
+            "name": "cmd_and_degeneracy",
+            "label": "CMD Binary-Lift & Parallax Degeneracy",
+            "status": "PASS",
+            "value": 0.28,
+            "threshold": "|corr| <= 0.85, sig_plx_ratio <= 5x, no 1yr degen",
+            "detail": "|corr(plx,a0)|=0.02; sig_plx_ratio=0.28x",
+            "metrics": {
+              "corr_plx_a0": 0.0201,
+              "plx_err_ratio": 0.28,
+              "one_year_frac": 0.6146
             }
           }
         ],
@@ -1918,8 +1999,7 @@
       "m1": 3.479645,
       "m2": 1.0865795508454643,
       "m2_error": 0.010010141287963754,
-      "elapsed_s": 4.178440410178155,
-      "plot_path": "results/plots/2923950964174723584.svg"
+      "elapsed_s": 4.178440410178155
     },
     {
       "source_id": 3552871134222794880,
@@ -2187,10 +2267,10 @@
         ]
       },
       "verification": {
-        "overall_status": "WARN",
-        "n_pass": 5,
+        "overall_status": "FAIL",
+        "n_pass": 6,
         "n_warn": 3,
-        "n_fail": 0,
+        "n_fail": 1,
         "checks": [
           {
             "name": "scan_law_alias",
@@ -2210,15 +2290,16 @@
           },
           {
             "name": "scan_angle_psf",
-            "label": "Scan-Angle PSF Ellipticity Test",
+            "label": "Scan-Angle PSF Ellipticity & Coverage",
             "status": "WARN",
             "value": 5371.6,
-            "threshold": "dBIC >= 15, dchi2_res <= 15",
-            "detail": "dBIC(orb vs cos2psi)=+5371.6, dchi2_res=0.6, R2_orb=0.41, ipd_harm=0.046",
+            "threshold": "dBIC >= 15, dchi2_res <= 15, R2psi < 0.85",
+            "detail": "dBIC(orb vs cos2psi)=+5371.6, dchi2_res=0.6, R2_orb=0.41, R2psi=0.497, ipd_harm=0.046",
             "metrics": {
               "dbic_vs_scan2": 5371.604,
               "dchi2_res_scan2": 0.559,
               "r2_orb_scan2": 0.4053,
+              "rayleigh_r2psi": 0.4967,
               "ipd_harmonic": 0.0457
             }
           },
@@ -2317,6 +2398,34 @@
               "xray_detected": false,
               "is_eclipsing_binary": false,
               "sb9_matched": false
+            }
+          },
+          {
+            "name": "rv_astro_consistency",
+            "label": "RV & SB1 Orbit Consistency",
+            "status": "FAIL",
+            "value": 0.7504,
+            "threshold": "|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+            "detail": "SB1 dP/P=2.99%, |de|=0.750",
+            "metrics": {
+              "sb1_dp_rel": 0.02995,
+              "sb1_de": 0.7504
+            }
+          },
+          {
+            "name": "cmd_and_degeneracy",
+            "label": "CMD Binary-Lift & Parallax Degeneracy",
+            "status": "PASS",
+            "value": 0.51,
+            "threshold": "|corr| <= 0.85, sig_plx_ratio <= 5x, no 1yr degen",
+            "detail": "dM_G=+0.61 mag; |corr(plx,a0)|=0.58; sig_plx_ratio=0.51x",
+            "metrics": {
+              "cmd_delta_mg": 0.608,
+              "cmd_bp_rp0": 0.688,
+              "cmd_mg0": 4.655,
+              "corr_plx_a0": 0.5766,
+              "plx_err_ratio": 0.505,
+              "one_year_frac": 0.1227
             }
           }
         ],
@@ -2556,8 +2665,7 @@
       "m1": 0.99256426,
       "m2": 0.5896576401657074,
       "m2_error": 0.02480681259985005,
-      "elapsed_s": 5.6331727569922805,
-      "plot_path": "results/plots/3552871134222794880.svg"
+      "elapsed_s": 5.6331727569922805
     },
     {
       "source_id": 2282249624284239232,
@@ -2857,7 +2965,7 @@
       },
       "verification": {
         "overall_status": "PASS",
-        "n_pass": 8,
+        "n_pass": 10,
         "n_warn": 0,
         "n_fail": 0,
         "checks": [
@@ -2879,15 +2987,16 @@
           },
           {
             "name": "scan_angle_psf",
-            "label": "Scan-Angle PSF Ellipticity Test",
+            "label": "Scan-Angle PSF Ellipticity & Coverage",
             "status": "PASS",
             "value": 20158.75,
-            "threshold": "dBIC >= 15, dchi2_res <= 15",
-            "detail": "dBIC(orb vs cos2psi)=+20158.7, dchi2_res=0.4, R2_orb=0.01, ipd_harm=0.032",
+            "threshold": "dBIC >= 15, dchi2_res <= 15, R2psi < 0.85",
+            "detail": "dBIC(orb vs cos2psi)=+20158.7, dchi2_res=0.4, R2_orb=0.01, R2psi=0.195, ipd_harm=0.032",
             "metrics": {
               "dbic_vs_scan2": 20158.745,
               "dchi2_res_scan2": 0.43,
               "r2_orb_scan2": 0.0108,
+              "rayleigh_r2psi": 0.1949,
               "ipd_harmonic": 0.0319
             }
           },
@@ -2986,6 +3095,34 @@
               "xray_detected": false,
               "is_eclipsing_binary": false,
               "sb9_matched": false
+            }
+          },
+          {
+            "name": "rv_astro_consistency",
+            "label": "RV & SB1 Orbit Consistency",
+            "status": "PASS",
+            "value": 0.0829,
+            "threshold": "|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+            "detail": "SB1 dP/P=1.04%, |de|=0.083",
+            "metrics": {
+              "sb1_dp_rel": 0.01042,
+              "sb1_de": 0.0829
+            }
+          },
+          {
+            "name": "cmd_and_degeneracy",
+            "label": "CMD Binary-Lift & Parallax Degeneracy",
+            "status": "PASS",
+            "value": 0.21,
+            "threshold": "|corr| <= 0.85, sig_plx_ratio <= 5x, no 1yr degen",
+            "detail": "dM_G=-0.54 mag; |corr(plx,a0)|=0.14; sig_plx_ratio=0.21x",
+            "metrics": {
+              "cmd_delta_mg": -0.537,
+              "cmd_bp_rp0": 0.846,
+              "cmd_mg0": 4.194,
+              "corr_plx_a0": 0.1449,
+              "plx_err_ratio": 0.21,
+              "one_year_frac": 0.1847
             }
           }
         ],
@@ -3231,8 +3368,7 @@
       "m1": 1.0306952,
       "m2": 0.5294112227203533,
       "m2_error": 0.006730748302525302,
-      "elapsed_s": 3.102753050858155,
-      "plot_path": "results/plots/2282249624284239232.svg"
+      "elapsed_s": 3.102753050858155
     },
     {
       "source_id": 1906892022602372480,
@@ -3501,7 +3637,7 @@
       },
       "verification": {
         "overall_status": "WARN",
-        "n_pass": 6,
+        "n_pass": 8,
         "n_warn": 2,
         "n_fail": 0,
         "checks": [
@@ -3523,15 +3659,16 @@
           },
           {
             "name": "scan_angle_psf",
-            "label": "Scan-Angle PSF Ellipticity Test",
+            "label": "Scan-Angle PSF Ellipticity & Coverage",
             "status": "WARN",
             "value": 1379.9,
-            "threshold": "dBIC >= 15, dchi2_res <= 15",
-            "detail": "dBIC(orb vs cos2psi)=+1379.9, dchi2_res=11.1, R2_orb=0.02",
+            "threshold": "dBIC >= 15, dchi2_res <= 15, R2psi < 0.85",
+            "detail": "dBIC(orb vs cos2psi)=+1379.9, dchi2_res=11.1, R2_orb=0.02, R2psi=0.292",
             "metrics": {
               "dbic_vs_scan2": 1379.902,
               "dchi2_res_scan2": 11.099,
               "r2_orb_scan2": 0.0154,
+              "rayleigh_r2psi": 0.2919,
               "ipd_harmonic": null
             }
           },
@@ -3616,6 +3753,31 @@
               "xray_detected": false,
               "is_eclipsing_binary": false,
               "sb9_matched": false
+            }
+          },
+          {
+            "name": "rv_astro_consistency",
+            "label": "RV & SB1 Orbit Consistency",
+            "status": "PASS",
+            "value": "N/A",
+            "threshold": "|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+            "detail": "Astrometry-only orbit; no RV or SB1 cross-check available",
+            "metrics": {}
+          },
+          {
+            "name": "cmd_and_degeneracy",
+            "label": "CMD Binary-Lift & Parallax Degeneracy",
+            "status": "PASS",
+            "value": 0.66,
+            "threshold": "|corr| <= 0.85, sig_plx_ratio <= 5x, no 1yr degen",
+            "detail": "dM_G=-0.66 mag; |corr(plx,a0)|=0.16; sig_plx_ratio=0.66x",
+            "metrics": {
+              "cmd_delta_mg": -0.664,
+              "cmd_bp_rp0": 0.515,
+              "cmd_mg0": 2.65,
+              "corr_plx_a0": 0.1643,
+              "plx_err_ratio": 0.66,
+              "one_year_frac": 0.3833
             }
           }
         ],
@@ -3856,8 +4018,7 @@
       "m1": 1.4540932,
       "m2": 0.12333181468828956,
       "m2_error": 0.0038649529677833878,
-      "elapsed_s": 6.297144612064585,
-      "plot_path": "results/plots/1906892022602372480.svg"
+      "elapsed_s": 6.297144612064585
     },
     {
       "source_id": 5033362304072191872,
@@ -4156,10 +4317,10 @@
         ]
       },
       "verification": {
-        "overall_status": "WARN",
-        "n_pass": 5,
+        "overall_status": "FAIL",
+        "n_pass": 6,
         "n_warn": 3,
-        "n_fail": 0,
+        "n_fail": 1,
         "checks": [
           {
             "name": "scan_law_alias",
@@ -4179,15 +4340,16 @@
           },
           {
             "name": "scan_angle_psf",
-            "label": "Scan-Angle PSF Ellipticity Test",
+            "label": "Scan-Angle PSF Ellipticity & Coverage",
             "status": "WARN",
             "value": 2131.33,
-            "threshold": "dBIC >= 15, dchi2_res <= 15",
-            "detail": "dBIC(orb vs cos2psi)=+2131.3, dchi2_res=0.1, R2_orb=0.43, ipd_harm=0.047",
+            "threshold": "dBIC >= 15, dchi2_res <= 15, R2psi < 0.85",
+            "detail": "dBIC(orb vs cos2psi)=+2131.3, dchi2_res=0.1, R2_orb=0.43, R2psi=0.280, ipd_harm=0.047",
             "metrics": {
               "dbic_vs_scan2": 2131.334,
               "dchi2_res_scan2": 0.136,
               "r2_orb_scan2": 0.4339,
+              "rayleigh_r2psi": 0.2797,
               "ipd_harmonic": 0.0474
             }
           },
@@ -4286,6 +4448,34 @@
               "xray_detected": false,
               "is_eclipsing_binary": false,
               "sb9_matched": false
+            }
+          },
+          {
+            "name": "rv_astro_consistency",
+            "label": "RV & SB1 Orbit Consistency",
+            "status": "FAIL",
+            "value": 0.6758,
+            "threshold": "|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+            "detail": "SB1 dP/P=0.19%, |de|=0.676",
+            "metrics": {
+              "sb1_dp_rel": 0.00193,
+              "sb1_de": 0.6758
+            }
+          },
+          {
+            "name": "cmd_and_degeneracy",
+            "label": "CMD Binary-Lift & Parallax Degeneracy",
+            "status": "PASS",
+            "value": 0.69,
+            "threshold": "|corr| <= 0.85, sig_plx_ratio <= 5x, no 1yr degen",
+            "detail": "dM_G=+0.12 mag; |corr(plx,a0)|=0.44; sig_plx_ratio=0.69x",
+            "metrics": {
+              "cmd_delta_mg": 0.117,
+              "cmd_bp_rp0": 0.739,
+              "cmd_mg0": 4.386,
+              "corr_plx_a0": 0.444,
+              "plx_err_ratio": 0.694,
+              "one_year_frac": 0.0786
             }
           }
         ],
@@ -4531,8 +4721,7 @@
       "m1": 0.8954912,
       "m2": 0.4476793628142696,
       "m2_error": 0.014617108544917578,
-      "elapsed_s": 6.40977722289972,
-      "plot_path": "results/plots/5033362304072191872.svg"
+      "elapsed_s": 6.40977722289972
     },
     {
       "source_id": 2106240558825758336,
@@ -4801,7 +4990,7 @@
       },
       "verification": {
         "overall_status": "WARN",
-        "n_pass": 7,
+        "n_pass": 9,
         "n_warn": 1,
         "n_fail": 0,
         "checks": [
@@ -4823,15 +5012,16 @@
           },
           {
             "name": "scan_angle_psf",
-            "label": "Scan-Angle PSF Ellipticity Test",
+            "label": "Scan-Angle PSF Ellipticity & Coverage",
             "status": "PASS",
             "value": 820.61,
-            "threshold": "dBIC >= 15, dchi2_res <= 15",
-            "detail": "dBIC(orb vs cos2psi)=+820.6, dchi2_res=1.9, R2_orb=0.01",
+            "threshold": "dBIC >= 15, dchi2_res <= 15, R2psi < 0.85",
+            "detail": "dBIC(orb vs cos2psi)=+820.6, dchi2_res=1.9, R2_orb=0.01, R2psi=0.042",
             "metrics": {
               "dbic_vs_scan2": 820.611,
               "dchi2_res_scan2": 1.873,
               "r2_orb_scan2": 0.0139,
+              "rayleigh_r2psi": 0.0417,
               "ipd_harmonic": null
             }
           },
@@ -4916,6 +5106,31 @@
               "xray_detected": false,
               "is_eclipsing_binary": false,
               "sb9_matched": false
+            }
+          },
+          {
+            "name": "rv_astro_consistency",
+            "label": "RV & SB1 Orbit Consistency",
+            "status": "PASS",
+            "value": "N/A",
+            "threshold": "|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+            "detail": "Astrometry-only orbit; no RV or SB1 cross-check available",
+            "metrics": {}
+          },
+          {
+            "name": "cmd_and_degeneracy",
+            "label": "CMD Binary-Lift & Parallax Degeneracy",
+            "status": "PASS",
+            "value": 0.37,
+            "threshold": "|corr| <= 0.85, sig_plx_ratio <= 5x, no 1yr degen",
+            "detail": "dM_G=-1.04 mag; |corr(plx,a0)|=0.06; sig_plx_ratio=0.37x",
+            "metrics": {
+              "cmd_delta_mg": -1.04,
+              "cmd_bp_rp0": 0.665,
+              "cmd_mg0": 2.912,
+              "corr_plx_a0": 0.0583,
+              "plx_err_ratio": 0.369,
+              "one_year_frac": 1.2658
             }
           }
         ],
@@ -5138,8 +5353,7 @@
       "m1": 1.1915101,
       "m2": 0.054487965753803366,
       "m2_error": 0.002658868443024971,
-      "elapsed_s": 3.9368112329393625,
-      "plot_path": "results/plots/2106240558825758336.svg"
+      "elapsed_s": 3.9368112329393625
     },
     {
       "source_id": 843829411442724864,
@@ -5408,7 +5622,7 @@
       },
       "verification": {
         "overall_status": "WARN",
-        "n_pass": 6,
+        "n_pass": 8,
         "n_warn": 2,
         "n_fail": 0,
         "checks": [
@@ -5430,15 +5644,16 @@
           },
           {
             "name": "scan_angle_psf",
-            "label": "Scan-Angle PSF Ellipticity Test",
+            "label": "Scan-Angle PSF Ellipticity & Coverage",
             "status": "WARN",
             "value": 8078.17,
-            "threshold": "dBIC >= 15, dchi2_res <= 15",
-            "detail": "dBIC(orb vs cos2psi)=+8078.2, dchi2_res=9.9, R2_orb=0.02, ipd_harm=0.127",
+            "threshold": "dBIC >= 15, dchi2_res <= 15, R2psi < 0.85",
+            "detail": "dBIC(orb vs cos2psi)=+8078.2, dchi2_res=9.9, R2_orb=0.02, R2psi=0.406, ipd_harm=0.127",
             "metrics": {
               "dbic_vs_scan2": 8078.167,
               "dchi2_res_scan2": 9.883,
               "r2_orb_scan2": 0.0191,
+              "rayleigh_r2psi": 0.4064,
               "ipd_harmonic": 0.1267
             }
           },
@@ -5537,6 +5752,37 @@
               "xray_detected": false,
               "is_eclipsing_binary": false,
               "sb9_matched": false
+            }
+          },
+          {
+            "name": "rv_astro_consistency",
+            "label": "RV & SB1 Orbit Consistency",
+            "status": "PASS",
+            "value": 0.0001,
+            "threshold": "|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+            "detail": "SB1 dP/P=0.00%, |de|=0.000; RV(n=64) dBIC=+478.5, rms/K1=0.02",
+            "metrics": {
+              "sb1_dp_rel": 1e-05,
+              "sb1_de": 0.0001,
+              "rv_dbic_vs_const": 478.47,
+              "rv_rms_over_k1": 0.0179,
+              "n_rv": 64
+            }
+          },
+          {
+            "name": "cmd_and_degeneracy",
+            "label": "CMD Binary-Lift & Parallax Degeneracy",
+            "status": "PASS",
+            "value": 0.38,
+            "threshold": "|corr| <= 0.85, sig_plx_ratio <= 5x, no 1yr degen",
+            "detail": "dM_G=-0.66 mag; |corr(plx,a0)|=0.12; sig_plx_ratio=0.38x",
+            "metrics": {
+              "cmd_delta_mg": -0.659,
+              "cmd_bp_rp0": 0.657,
+              "cmd_mg0": 3.259,
+              "corr_plx_a0": 0.1208,
+              "plx_err_ratio": 0.382,
+              "one_year_frac": 0.912
             }
           }
         ],
@@ -5797,8 +6043,7 @@
       "m1": 1.1611391,
       "m2": 1.3761372535783651,
       "m2_error": 0.007516328386486806,
-      "elapsed_s": 29.951722039142624,
-      "plot_path": "results/plots/843829411442724864.svg"
+      "elapsed_s": 29.951722039142624
     },
     {
       "source_id": 5406865785567348480,
@@ -6067,7 +6312,7 @@
       },
       "verification": {
         "overall_status": "PASS",
-        "n_pass": 8,
+        "n_pass": 10,
         "n_warn": 0,
         "n_fail": 0,
         "checks": [
@@ -6089,15 +6334,16 @@
           },
           {
             "name": "scan_angle_psf",
-            "label": "Scan-Angle PSF Ellipticity Test",
+            "label": "Scan-Angle PSF Ellipticity & Coverage",
             "status": "PASS",
             "value": 7833.33,
-            "threshold": "dBIC >= 15, dchi2_res <= 15",
-            "detail": "dBIC(orb vs cos2psi)=+7833.3, dchi2_res=1.3, R2_orb=0.01",
+            "threshold": "dBIC >= 15, dchi2_res <= 15, R2psi < 0.85",
+            "detail": "dBIC(orb vs cos2psi)=+7833.3, dchi2_res=1.3, R2_orb=0.01, R2psi=0.164",
             "metrics": {
               "dbic_vs_scan2": 7833.334,
               "dchi2_res_scan2": 1.271,
               "r2_orb_scan2": 0.0094,
+              "rayleigh_r2psi": 0.1635,
               "ipd_harmonic": null
             }
           },
@@ -6182,6 +6428,35 @@
               "xray_detected": false,
               "is_eclipsing_binary": false,
               "sb9_matched": false
+            }
+          },
+          {
+            "name": "rv_astro_consistency",
+            "label": "RV & SB1 Orbit Consistency",
+            "status": "PASS",
+            "value": 0.304,
+            "threshold": "|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+            "detail": "RV(n=30) dBIC=+13.7, rms/K1=0.30",
+            "metrics": {
+              "rv_dbic_vs_const": 13.71,
+              "rv_rms_over_k1": 0.3039,
+              "n_rv": 30
+            }
+          },
+          {
+            "name": "cmd_and_degeneracy",
+            "label": "CMD Binary-Lift & Parallax Degeneracy",
+            "status": "PASS",
+            "value": 0.36,
+            "threshold": "|corr| <= 0.85, sig_plx_ratio <= 5x, no 1yr degen",
+            "detail": "dM_G=+0.32 mag; |corr(plx,a0)|=0.05; sig_plx_ratio=0.36x",
+            "metrics": {
+              "cmd_delta_mg": 0.323,
+              "cmd_bp_rp0": 0.808,
+              "cmd_mg0": 4.891,
+              "corr_plx_a0": 0.0519,
+              "plx_err_ratio": 0.364,
+              "one_year_frac": 0.4507
             }
           }
         ],
@@ -6429,8 +6704,7 @@
       "m1": 0.9730987,
       "m2": 0.21751645422417076,
       "m2_error": 0.024855777452523983,
-      "elapsed_s": 3.248194567160681,
-      "plot_path": "results/plots/5406865785567348480.svg"
+      "elapsed_s": 3.248194567160681
     },
     {
       "source_id": 4911326821311168768,
@@ -6699,7 +6973,7 @@
       },
       "verification": {
         "overall_status": "PASS",
-        "n_pass": 8,
+        "n_pass": 10,
         "n_warn": 0,
         "n_fail": 0,
         "checks": [
@@ -6721,15 +6995,16 @@
           },
           {
             "name": "scan_angle_psf",
-            "label": "Scan-Angle PSF Ellipticity Test",
+            "label": "Scan-Angle PSF Ellipticity & Coverage",
             "status": "PASS",
             "value": 236845.92,
-            "threshold": "dBIC >= 15, dchi2_res <= 15",
-            "detail": "dBIC(orb vs cos2psi)=+236845.9, dchi2_res=5.4, R2_orb=0.02, ipd_harm=0.010",
+            "threshold": "dBIC >= 15, dchi2_res <= 15, R2psi < 0.85",
+            "detail": "dBIC(orb vs cos2psi)=+236845.9, dchi2_res=5.4, R2_orb=0.02, R2psi=0.091, ipd_harm=0.010",
             "metrics": {
               "dbic_vs_scan2": 236845.918,
               "dchi2_res_scan2": 5.433,
               "r2_orb_scan2": 0.0191,
+              "rayleigh_r2psi": 0.0906,
               "ipd_harmonic": 0.0104
             }
           },
@@ -6814,6 +7089,35 @@
               "xray_detected": false,
               "is_eclipsing_binary": false,
               "sb9_matched": false
+            }
+          },
+          {
+            "name": "rv_astro_consistency",
+            "label": "RV & SB1 Orbit Consistency",
+            "status": "PASS",
+            "value": 0.067,
+            "threshold": "|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+            "detail": "RV(n=35) dBIC=+66.9, rms/K1=0.07",
+            "metrics": {
+              "rv_dbic_vs_const": 66.92,
+              "rv_rms_over_k1": 0.0672,
+              "n_rv": 35
+            }
+          },
+          {
+            "name": "cmd_and_degeneracy",
+            "label": "CMD Binary-Lift & Parallax Degeneracy",
+            "status": "PASS",
+            "value": 0.07,
+            "threshold": "|corr| <= 0.85, sig_plx_ratio <= 5x, no 1yr degen",
+            "detail": "dM_G=-0.69 mag; |corr(plx,a0)|=0.17; sig_plx_ratio=0.07x",
+            "metrics": {
+              "cmd_delta_mg": -0.69,
+              "cmd_bp_rp0": 0.735,
+              "cmd_mg0": 3.562,
+              "corr_plx_a0": 0.1704,
+              "plx_err_ratio": 0.067,
+              "one_year_frac": 6.4583
             }
           }
         ],
@@ -7048,8 +7352,7 @@
       "m1": 1.2505679,
       "m2": 0.4363467345610436,
       "m2_error": 0.022421312399845135,
-      "elapsed_s": 2.9135566879995167,
-      "plot_path": "results/plots/4911326821311168768.svg"
+      "elapsed_s": 2.9135566879995167
     },
     {
       "source_id": 1949386600828819968,
@@ -7318,7 +7621,7 @@
       },
       "verification": {
         "overall_status": "WARN",
-        "n_pass": 6,
+        "n_pass": 8,
         "n_warn": 2,
         "n_fail": 0,
         "checks": [
@@ -7340,15 +7643,16 @@
           },
           {
             "name": "scan_angle_psf",
-            "label": "Scan-Angle PSF Ellipticity Test",
+            "label": "Scan-Angle PSF Ellipticity & Coverage",
             "status": "WARN",
             "value": 19647.04,
-            "threshold": "dBIC >= 15, dchi2_res <= 15",
-            "detail": "dBIC(orb vs cos2psi)=+19647.0, dchi2_res=1.2, R2_orb=0.56, ipd_harm=0.089",
+            "threshold": "dBIC >= 15, dchi2_res <= 15, R2psi < 0.85",
+            "detail": "dBIC(orb vs cos2psi)=+19647.0, dchi2_res=1.2, R2_orb=0.56, R2psi=0.428, ipd_harm=0.089",
             "metrics": {
               "dbic_vs_scan2": 19647.044,
               "dchi2_res_scan2": 1.163,
               "r2_orb_scan2": 0.5559,
+              "rayleigh_r2psi": 0.4284,
               "ipd_harmonic": 0.0885
             }
           },
@@ -7447,6 +7751,34 @@
               "xray_detected": false,
               "is_eclipsing_binary": false,
               "sb9_matched": false
+            }
+          },
+          {
+            "name": "rv_astro_consistency",
+            "label": "RV & SB1 Orbit Consistency",
+            "status": "PASS",
+            "value": 0.1435,
+            "threshold": "|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+            "detail": "SB1 dP/P=0.96%, |de|=0.143",
+            "metrics": {
+              "sb1_dp_rel": 0.00961,
+              "sb1_de": 0.1435
+            }
+          },
+          {
+            "name": "cmd_and_degeneracy",
+            "label": "CMD Binary-Lift & Parallax Degeneracy",
+            "status": "PASS",
+            "value": 0.32,
+            "threshold": "|corr| <= 0.85, sig_plx_ratio <= 5x, no 1yr degen",
+            "detail": "dM_G=-0.44 mag; |corr(plx,a0)|=0.54; sig_plx_ratio=0.32x",
+            "metrics": {
+              "cmd_delta_mg": -0.439,
+              "cmd_bp_rp0": 0.984,
+              "cmd_mg0": 4.938,
+              "corr_plx_a0": 0.5379,
+              "plx_err_ratio": 0.318,
+              "one_year_frac": 0.0542
             }
           }
         ],
@@ -7686,8 +8018,7 @@
       "m1": 0.90935075,
       "m2": 0.744746428514043,
       "m2_error": 0.007024156553902946,
-      "elapsed_s": 7.7270973201375455,
-      "plot_path": "results/plots/1949386600828819968.svg"
+      "elapsed_s": 7.7270973201375455
     },
     {
       "source_id": 1864682733293254016,
@@ -7956,7 +8287,7 @@
       },
       "verification": {
         "overall_status": "PASS",
-        "n_pass": 8,
+        "n_pass": 10,
         "n_warn": 0,
         "n_fail": 0,
         "checks": [
@@ -7978,15 +8309,16 @@
           },
           {
             "name": "scan_angle_psf",
-            "label": "Scan-Angle PSF Ellipticity Test",
+            "label": "Scan-Angle PSF Ellipticity & Coverage",
             "status": "PASS",
             "value": 20380.47,
-            "threshold": "dBIC >= 15, dchi2_res <= 15",
-            "detail": "dBIC(orb vs cos2psi)=+20380.5, dchi2_res=1.0, R2_orb=0.10, ipd_harm=0.058",
+            "threshold": "dBIC >= 15, dchi2_res <= 15, R2psi < 0.85",
+            "detail": "dBIC(orb vs cos2psi)=+20380.5, dchi2_res=1.0, R2_orb=0.10, R2psi=0.483, ipd_harm=0.058",
             "metrics": {
               "dbic_vs_scan2": 20380.472,
               "dchi2_res_scan2": 0.974,
               "r2_orb_scan2": 0.0958,
+              "rayleigh_r2psi": 0.483,
               "ipd_harmonic": 0.0585
             }
           },
@@ -8085,6 +8417,34 @@
               "xray_detected": false,
               "is_eclipsing_binary": false,
               "sb9_matched": false
+            }
+          },
+          {
+            "name": "rv_astro_consistency",
+            "label": "RV & SB1 Orbit Consistency",
+            "status": "PASS",
+            "value": 0.0311,
+            "threshold": "|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+            "detail": "SB1 dP/P=0.22%, |de|=0.031",
+            "metrics": {
+              "sb1_dp_rel": 0.00222,
+              "sb1_de": 0.0311
+            }
+          },
+          {
+            "name": "cmd_and_degeneracy",
+            "label": "CMD Binary-Lift & Parallax Degeneracy",
+            "status": "PASS",
+            "value": 0.26,
+            "threshold": "|corr| <= 0.85, sig_plx_ratio <= 5x, no 1yr degen",
+            "detail": "dM_G=-0.19 mag; |corr(plx,a0)|=0.00; sig_plx_ratio=0.26x",
+            "metrics": {
+              "cmd_delta_mg": -0.195,
+              "cmd_bp_rp0": 0.888,
+              "cmd_mg0": 4.734,
+              "corr_plx_a0": 0.0008,
+              "plx_err_ratio": 0.264,
+              "one_year_frac": 0.4212
             }
           }
         ],
@@ -8324,8 +8684,7 @@
       "m1": 0.9530951,
       "m2": 0.8146771172479181,
       "m2_error": 0.0113504573834464,
-      "elapsed_s": 11.733838628977537,
-      "plot_path": "results/plots/1864682733293254016.svg"
+      "elapsed_s": 11.733838628977537
     },
     {
       "source_id": 1293857493467063168,
@@ -8594,7 +8953,7 @@
       },
       "verification": {
         "overall_status": "WARN",
-        "n_pass": 6,
+        "n_pass": 8,
         "n_warn": 2,
         "n_fail": 0,
         "checks": [
@@ -8616,15 +8975,16 @@
           },
           {
             "name": "scan_angle_psf",
-            "label": "Scan-Angle PSF Ellipticity Test",
+            "label": "Scan-Angle PSF Ellipticity & Coverage",
             "status": "PASS",
             "value": 7268.02,
-            "threshold": "dBIC >= 15, dchi2_res <= 15",
-            "detail": "dBIC(orb vs cos2psi)=+7268.0, dchi2_res=2.5, R2_orb=0.01, ipd_harm=0.087",
+            "threshold": "dBIC >= 15, dchi2_res <= 15, R2psi < 0.85",
+            "detail": "dBIC(orb vs cos2psi)=+7268.0, dchi2_res=2.5, R2_orb=0.01, R2psi=0.280, ipd_harm=0.087",
             "metrics": {
               "dbic_vs_scan2": 7268.018,
               "dchi2_res_scan2": 2.532,
               "r2_orb_scan2": 0.009,
+              "rayleigh_r2psi": 0.2803,
               "ipd_harmonic": 0.0874
             }
           },
@@ -8723,6 +9083,31 @@
               "xray_detected": false,
               "is_eclipsing_binary": false,
               "sb9_matched": false
+            }
+          },
+          {
+            "name": "rv_astro_consistency",
+            "label": "RV & SB1 Orbit Consistency",
+            "status": "PASS",
+            "value": 0.0188,
+            "threshold": "|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+            "detail": "SB1 dP/P=0.24%, |de|=0.019",
+            "metrics": {
+              "sb1_dp_rel": 0.0024,
+              "sb1_de": 0.0188
+            }
+          },
+          {
+            "name": "cmd_and_degeneracy",
+            "label": "CMD Binary-Lift & Parallax Degeneracy",
+            "status": "PASS",
+            "value": 0.39,
+            "threshold": "|corr| <= 0.85, sig_plx_ratio <= 5x, no 1yr degen",
+            "detail": "|corr(plx,a0)|=0.11; sig_plx_ratio=0.39x",
+            "metrics": {
+              "corr_plx_a0": 0.1068,
+              "plx_err_ratio": 0.395,
+              "one_year_frac": 0.4849
             }
           }
         ],
@@ -8969,8 +9354,7 @@
       "m1": 1.3724984,
       "m2": 1.3552691713451137,
       "m2_error": 0.07591775267830547,
-      "elapsed_s": 6.373212804086506,
-      "plot_path": "results/plots/1293857493467063168.svg"
+      "elapsed_s": 6.373212804086506
     },
     {
       "source_id": 1422607311486149760,
@@ -9207,9 +9591,9 @@
         ]
       },
       "verification": {
-        "overall_status": "WARN",
-        "n_pass": 7,
-        "n_warn": 1,
+        "overall_status": "PASS",
+        "n_pass": 10,
+        "n_warn": 0,
         "n_fail": 0,
         "checks": [
           {
@@ -9230,15 +9614,16 @@
           },
           {
             "name": "scan_angle_psf",
-            "label": "Scan-Angle PSF Ellipticity Test",
+            "label": "Scan-Angle PSF Ellipticity & Coverage",
             "status": "PASS",
             "value": 2659.36,
-            "threshold": "dBIC >= 15, dchi2_res <= 15",
-            "detail": "dBIC(orb vs cos2psi)=+2659.4, dchi2_res=1.4, R2_orb=0.01, ipd_harm=0.079",
+            "threshold": "dBIC >= 15, dchi2_res <= 15, R2psi < 0.85",
+            "detail": "dBIC(orb vs cos2psi)=+2659.4, dchi2_res=1.4, R2_orb=0.01, R2psi=0.051, ipd_harm=0.079",
             "metrics": {
               "dbic_vs_scan2": 2659.363,
               "dchi2_res_scan2": 1.418,
               "r2_orb_scan2": 0.013,
+              "rayleigh_r2psi": 0.0515,
               "ipd_harmonic": 0.0794
             }
           },
@@ -9282,14 +9667,14 @@
           {
             "name": "neighbor_and_nss",
             "label": "Gaia Neighbor Blend & NSS Status",
-            "status": "WARN",
-            "value": "UNKNOWN",
+            "status": "PASS",
+            "value": "NONE",
             "threshold": "No neighbor <2\" (dG<4) or <1\"",
-            "detail": "Neighbor cone search not yet cached; NSS=UNMODELED",
+            "detail": "0 Gaia neighbors within 10\"; NSS=UNMODELED",
             "metrics": {
-              "blend_risk": "UNKNOWN",
+              "blend_risk": "NONE",
               "publication_status": "UNMODELED",
-              "n_neighbors": null,
+              "n_neighbors": 0,
               "nearest_sep_arcsec": null,
               "nearest_delta_g": null
             }
@@ -9324,14 +9709,54 @@
               "is_eclipsing_binary": false,
               "sb9_matched": false
             }
+          },
+          {
+            "name": "rv_astro_consistency",
+            "label": "RV & SB1 Orbit Consistency",
+            "status": "PASS",
+            "value": "N/A",
+            "threshold": "|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+            "detail": "Astrometry-only orbit; no RV or SB1 cross-check available",
+            "metrics": {}
+          },
+          {
+            "name": "cmd_and_degeneracy",
+            "label": "CMD Binary-Lift & Parallax Degeneracy",
+            "status": "PASS",
+            "value": 0.49,
+            "threshold": "|corr| <= 0.85, sig_plx_ratio <= 5x, no 1yr degen",
+            "detail": "dM_G=-0.34 mag; |corr(plx,a0)|=0.03; sig_plx_ratio=0.49x",
+            "metrics": {
+              "cmd_delta_mg": -0.342,
+              "cmd_bp_rp0": 0.675,
+              "cmd_mg0": 3.651,
+              "corr_plx_a0": 0.0279,
+              "plx_err_ratio": 0.488,
+              "one_year_frac": 0.7548
+            }
           }
         ],
         "dark_exclusion": null,
-        "neighbor_blend": null,
+        "neighbor_blend": {
+          "target_g": 10.8313,
+          "radius_arcsec": 10.0,
+          "n_neighbors": 0,
+          "nearest_sep_arcsec": null,
+          "nearest_delta_g": null,
+          "nearest_neighbor_source_id": null,
+          "nearest_neighbor_g": null,
+          "blend_risk": "NONE",
+          "neighbors": []
+        },
         "nss_status": {
           "nss_tables": [],
           "nss_solution_types": [],
-          "publication_status": "UNMODELED"
+          "publication_status": "UNMODELED",
+          "in_nss_two_body": false,
+          "in_nss_accel": false,
+          "in_nss_non_linear_spectro": false,
+          "in_nss_vim_fl": false,
+          "in_bh_two_body": false
         },
         "multiwavelength": {
           "source_id": 1422607311486149760,
@@ -9527,8 +9952,7 @@
       "n_cycles": 21.052482356528166,
       "significance": 29.766438798262055,
       "alias_dbic": 148.00932008279477,
-      "elapsed_s": 3.5907979630865157,
-      "plot_path": "results/plots/1422607311486149760.svg"
+      "elapsed_s": 3.5907979630865157
     },
     {
       "source_id": 6569742852554137088,
@@ -9828,7 +10252,7 @@
       },
       "verification": {
         "overall_status": "FAIL",
-        "n_pass": 6,
+        "n_pass": 8,
         "n_warn": 1,
         "n_fail": 1,
         "checks": [
@@ -9850,15 +10274,16 @@
           },
           {
             "name": "scan_angle_psf",
-            "label": "Scan-Angle PSF Ellipticity Test",
+            "label": "Scan-Angle PSF Ellipticity & Coverage",
             "status": "PASS",
             "value": 1746.74,
-            "threshold": "dBIC >= 15, dchi2_res <= 15",
-            "detail": "dBIC(orb vs cos2psi)=+1746.7, dchi2_res=0.6, R2_orb=0.07, ipd_harm=0.017",
+            "threshold": "dBIC >= 15, dchi2_res <= 15, R2psi < 0.85",
+            "detail": "dBIC(orb vs cos2psi)=+1746.7, dchi2_res=0.6, R2_orb=0.07, R2psi=0.174, ipd_harm=0.017",
             "metrics": {
               "dbic_vs_scan2": 1746.743,
               "dchi2_res_scan2": 0.552,
               "r2_orb_scan2": 0.0658,
+              "rayleigh_r2psi": 0.1743,
               "ipd_harmonic": 0.0171
             }
           },
@@ -9957,6 +10382,34 @@
               "xray_detected": false,
               "is_eclipsing_binary": false,
               "sb9_matched": false
+            }
+          },
+          {
+            "name": "rv_astro_consistency",
+            "label": "RV & SB1 Orbit Consistency",
+            "status": "PASS",
+            "value": 0.104,
+            "threshold": "|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+            "detail": "SB1 dP/P=0.20%, |de|=0.104",
+            "metrics": {
+              "sb1_dp_rel": 0.00198,
+              "sb1_de": 0.104
+            }
+          },
+          {
+            "name": "cmd_and_degeneracy",
+            "label": "CMD Binary-Lift & Parallax Degeneracy",
+            "status": "PASS",
+            "value": 0.48,
+            "threshold": "|corr| <= 0.85, sig_plx_ratio <= 5x, no 1yr degen",
+            "detail": "dM_G=-0.17 mag; |corr(plx,a0)|=0.07; sig_plx_ratio=0.48x",
+            "metrics": {
+              "cmd_delta_mg": -0.169,
+              "cmd_bp_rp0": 0.667,
+              "cmd_mg0": 3.792,
+              "corr_plx_a0": 0.0749,
+              "plx_err_ratio": 0.48,
+              "one_year_frac": 0.8184
             }
           }
         ],
@@ -10202,8 +10655,7 @@
       "m1": 1.0285964,
       "m2": 0.9441210066274807,
       "m2_error": 0.04613607471043153,
-      "elapsed_s": 5.325461592990905,
-      "plot_path": "results/plots/6569742852554137088.svg"
+      "elapsed_s": 5.325461592990905
     },
     {
       "source_id": 3316078695157768448,
@@ -10472,7 +10924,7 @@
       },
       "verification": {
         "overall_status": "PASS",
-        "n_pass": 8,
+        "n_pass": 10,
         "n_warn": 0,
         "n_fail": 0,
         "checks": [
@@ -10494,15 +10946,16 @@
           },
           {
             "name": "scan_angle_psf",
-            "label": "Scan-Angle PSF Ellipticity Test",
+            "label": "Scan-Angle PSF Ellipticity & Coverage",
             "status": "PASS",
             "value": 27897.29,
-            "threshold": "dBIC >= 15, dchi2_res <= 15",
-            "detail": "dBIC(orb vs cos2psi)=+27897.3, dchi2_res=1.4, R2_orb=0.04, ipd_harm=0.036",
+            "threshold": "dBIC >= 15, dchi2_res <= 15, R2psi < 0.85",
+            "detail": "dBIC(orb vs cos2psi)=+27897.3, dchi2_res=1.4, R2_orb=0.04, R2psi=0.285, ipd_harm=0.036",
             "metrics": {
               "dbic_vs_scan2": 27897.289,
               "dchi2_res_scan2": 1.375,
               "r2_orb_scan2": 0.0406,
+              "rayleigh_r2psi": 0.2853,
               "ipd_harmonic": 0.0358
             }
           },
@@ -10601,6 +11054,31 @@
               "xray_detected": false,
               "is_eclipsing_binary": false,
               "sb9_matched": false
+            }
+          },
+          {
+            "name": "rv_astro_consistency",
+            "label": "RV & SB1 Orbit Consistency",
+            "status": "PASS",
+            "value": 0.0075,
+            "threshold": "|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+            "detail": "SB1 dP/P=0.21%, |de|=0.007",
+            "metrics": {
+              "sb1_dp_rel": 0.00205,
+              "sb1_de": 0.0075
+            }
+          },
+          {
+            "name": "cmd_and_degeneracy",
+            "label": "CMD Binary-Lift & Parallax Degeneracy",
+            "status": "PASS",
+            "value": 0.12,
+            "threshold": "|corr| <= 0.85, sig_plx_ratio <= 5x, no 1yr degen",
+            "detail": "|corr(plx,a0)|=0.04; sig_plx_ratio=0.12x",
+            "metrics": {
+              "corr_plx_a0": 0.0395,
+              "plx_err_ratio": 0.124,
+              "one_year_frac": 2.8368
             }
           }
         ],
@@ -10841,8 +11319,7 @@
       "m1": 1.2324175,
       "m2": 2.2173762130200876,
       "m2_error": 0.05465128561067503,
-      "elapsed_s": 1.7906873051542789,
-      "plot_path": "results/plots/3316078695157768448.svg"
+      "elapsed_s": 1.7906873051542789
     },
     {
       "source_id": 620063608185118464,
@@ -11079,10 +11556,10 @@
         ]
       },
       "verification": {
-        "overall_status": "WARN",
-        "n_pass": 5,
-        "n_warn": 3,
-        "n_fail": 0,
+        "overall_status": "FAIL",
+        "n_pass": 7,
+        "n_warn": 2,
+        "n_fail": 1,
         "checks": [
           {
             "name": "scan_law_alias",
@@ -11102,15 +11579,16 @@
           },
           {
             "name": "scan_angle_psf",
-            "label": "Scan-Angle PSF Ellipticity Test",
+            "label": "Scan-Angle PSF Ellipticity & Coverage",
             "status": "PASS",
             "value": 2625.2,
-            "threshold": "dBIC >= 15, dchi2_res <= 15",
-            "detail": "dBIC(orb vs cos2psi)=+2625.2, dchi2_res=0.0, R2_orb=0.09, ipd_harm=0.070",
+            "threshold": "dBIC >= 15, dchi2_res <= 15, R2psi < 0.85",
+            "detail": "dBIC(orb vs cos2psi)=+2625.2, dchi2_res=0.0, R2_orb=0.09, R2psi=0.335, ipd_harm=0.070",
             "metrics": {
               "dbic_vs_scan2": 2625.196,
               "dchi2_res_scan2": 0.013,
               "r2_orb_scan2": 0.0941,
+              "rayleigh_r2psi": 0.3348,
               "ipd_harmonic": 0.0698
             }
           },
@@ -11154,14 +11632,14 @@
           {
             "name": "neighbor_and_nss",
             "label": "Gaia Neighbor Blend & NSS Status",
-            "status": "WARN",
-            "value": "UNKNOWN",
+            "status": "PASS",
+            "value": "NONE",
             "threshold": "No neighbor <2\" (dG<4) or <1\"",
-            "detail": "Neighbor cone search not yet cached; NSS=UNMODELED",
+            "detail": "0 Gaia neighbors within 10\"; NSS=UNMODELED",
             "metrics": {
-              "blend_risk": "UNKNOWN",
+              "blend_risk": "NONE",
               "publication_status": "UNMODELED",
-              "n_neighbors": null,
+              "n_neighbors": 0,
               "nearest_sep_arcsec": null,
               "nearest_delta_g": null
             }
@@ -11196,14 +11674,51 @@
               "is_eclipsing_binary": false,
               "sb9_matched": false
             }
+          },
+          {
+            "name": "rv_astro_consistency",
+            "label": "RV & SB1 Orbit Consistency",
+            "status": "PASS",
+            "value": "N/A",
+            "threshold": "|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+            "detail": "Astrometry-only orbit; no RV or SB1 cross-check available",
+            "metrics": {}
+          },
+          {
+            "name": "cmd_and_degeneracy",
+            "label": "CMD Binary-Lift & Parallax Degeneracy",
+            "status": "FAIL",
+            "value": 4.26,
+            "threshold": "|corr| <= 0.85, sig_plx_ratio <= 5x, no 1yr degen",
+            "detail": "|corr(plx,a0)|=0.49; sig_plx_ratio=4.26x; 1yr_dist=0.09% (sig_i=134.1deg)",
+            "metrics": {
+              "corr_plx_a0": 0.4854,
+              "plx_err_ratio": 4.26,
+              "one_year_frac": 0.0009
+            }
           }
         ],
         "dark_exclusion": null,
-        "neighbor_blend": null,
+        "neighbor_blend": {
+          "target_g": 8.7921,
+          "radius_arcsec": 10.0,
+          "n_neighbors": 0,
+          "nearest_sep_arcsec": null,
+          "nearest_delta_g": null,
+          "nearest_neighbor_source_id": null,
+          "nearest_neighbor_g": null,
+          "blend_risk": "NONE",
+          "neighbors": []
+        },
         "nss_status": {
           "nss_tables": [],
           "nss_solution_types": [],
-          "publication_status": "UNMODELED"
+          "publication_status": "UNMODELED",
+          "in_nss_two_body": false,
+          "in_nss_accel": false,
+          "in_nss_non_linear_spectro": false,
+          "in_nss_vim_fl": false,
+          "in_bh_two_body": false
         },
         "multiwavelength": {
           "source_id": 620063608185118464,
@@ -11398,8 +11913,7 @@
       "n_cycles": 5.135349286942926,
       "significance": 5.776781086235567,
       "alias_dbic": 117.05422627786268,
-      "elapsed_s": 2.62939970404841,
-      "plot_path": "results/plots/620063608185118464.svg"
+      "elapsed_s": 2.62939970404841
     },
     {
       "source_id": 180245178822473344,
@@ -11667,9 +12181,9 @@
         ]
       },
       "verification": {
-        "overall_status": "PASS",
-        "n_pass": 8,
-        "n_warn": 0,
+        "overall_status": "WARN",
+        "n_pass": 9,
+        "n_warn": 1,
         "n_fail": 0,
         "checks": [
           {
@@ -11690,15 +12204,16 @@
           },
           {
             "name": "scan_angle_psf",
-            "label": "Scan-Angle PSF Ellipticity Test",
+            "label": "Scan-Angle PSF Ellipticity & Coverage",
             "status": "PASS",
             "value": 304.14,
-            "threshold": "dBIC >= 15, dchi2_res <= 15",
-            "detail": "dBIC(orb vs cos2psi)=+304.1, dchi2_res=0.1, R2_orb=0.16, ipd_harm=0.093",
+            "threshold": "dBIC >= 15, dchi2_res <= 15, R2psi < 0.85",
+            "detail": "dBIC(orb vs cos2psi)=+304.1, dchi2_res=0.1, R2_orb=0.16, R2psi=0.486, ipd_harm=0.093",
             "metrics": {
               "dbic_vs_scan2": 304.136,
               "dchi2_res_scan2": 0.135,
               "r2_orb_scan2": 0.1589,
+              "rayleigh_r2psi": 0.4856,
               "ipd_harmonic": 0.0927
             }
           },
@@ -11797,6 +12312,34 @@
               "xray_detected": false,
               "is_eclipsing_binary": false,
               "sb9_matched": false
+            }
+          },
+          {
+            "name": "rv_astro_consistency",
+            "label": "RV & SB1 Orbit Consistency",
+            "status": "WARN",
+            "value": 0.2316,
+            "threshold": "|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+            "detail": "SB1 dP/P=0.07%, |de|=0.232",
+            "metrics": {
+              "sb1_dp_rel": 0.00066,
+              "sb1_de": 0.2316
+            }
+          },
+          {
+            "name": "cmd_and_degeneracy",
+            "label": "CMD Binary-Lift & Parallax Degeneracy",
+            "status": "PASS",
+            "value": 0.75,
+            "threshold": "|corr| <= 0.85, sig_plx_ratio <= 5x, no 1yr degen",
+            "detail": "dM_G=-0.56 mag; |corr(plx,a0)|=0.17; sig_plx_ratio=0.75x",
+            "metrics": {
+              "cmd_delta_mg": -0.564,
+              "cmd_bp_rp0": 0.84,
+              "cmd_mg0": 4.143,
+              "corr_plx_a0": 0.171,
+              "plx_err_ratio": 0.749,
+              "one_year_frac": 0.6361
             }
           }
         ],
@@ -12044,8 +12587,7 @@
       "m1": 1.0615447,
       "m2": 0.35682381825956266,
       "m2_error": 0.01850894482327433,
-      "elapsed_s": 2.166206947993487,
-      "plot_path": "results/plots/180245178822473344.svg"
+      "elapsed_s": 2.166206947993487
     },
     {
       "source_id": 2259369440143024128,
@@ -12345,7 +12887,7 @@
       },
       "verification": {
         "overall_status": "PASS",
-        "n_pass": 8,
+        "n_pass": 10,
         "n_warn": 0,
         "n_fail": 0,
         "checks": [
@@ -12367,15 +12909,16 @@
           },
           {
             "name": "scan_angle_psf",
-            "label": "Scan-Angle PSF Ellipticity Test",
+            "label": "Scan-Angle PSF Ellipticity & Coverage",
             "status": "PASS",
             "value": 606.87,
-            "threshold": "dBIC >= 15, dchi2_res <= 15",
-            "detail": "dBIC(orb vs cos2psi)=+606.9, dchi2_res=1.8, R2_orb=0.08, ipd_harm=0.052",
+            "threshold": "dBIC >= 15, dchi2_res <= 15, R2psi < 0.85",
+            "detail": "dBIC(orb vs cos2psi)=+606.9, dchi2_res=1.8, R2_orb=0.08, R2psi=0.078, ipd_harm=0.052",
             "metrics": {
               "dbic_vs_scan2": 606.871,
               "dchi2_res_scan2": 1.813,
               "r2_orb_scan2": 0.0835,
+              "rayleigh_r2psi": 0.0775,
               "ipd_harmonic": 0.0516
             }
           },
@@ -12474,6 +13017,34 @@
               "xray_detected": false,
               "is_eclipsing_binary": false,
               "sb9_matched": false
+            }
+          },
+          {
+            "name": "rv_astro_consistency",
+            "label": "RV & SB1 Orbit Consistency",
+            "status": "PASS",
+            "value": 0.0988,
+            "threshold": "|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+            "detail": "SB1 dP/P=0.55%, |de|=0.099",
+            "metrics": {
+              "sb1_dp_rel": 0.00555,
+              "sb1_de": 0.0988
+            }
+          },
+          {
+            "name": "cmd_and_degeneracy",
+            "label": "CMD Binary-Lift & Parallax Degeneracy",
+            "status": "PASS",
+            "value": 0.87,
+            "threshold": "|corr| <= 0.85, sig_plx_ratio <= 5x, no 1yr degen",
+            "detail": "dM_G=-0.24 mag; |corr(plx,a0)|=0.30; sig_plx_ratio=0.87x",
+            "metrics": {
+              "cmd_delta_mg": -0.243,
+              "cmd_bp_rp0": 0.821,
+              "cmd_mg0": 4.38,
+              "corr_plx_a0": 0.2995,
+              "plx_err_ratio": 0.873,
+              "one_year_frac": 0.8551
             }
           }
         ],
@@ -12719,8 +13290,7 @@
       "m1": 1.0722116,
       "m2": 1.282367119065257,
       "m2_error": 0.14975442384052304,
-      "elapsed_s": 15.301085938932374,
-      "plot_path": "results/plots/2259369440143024128.svg"
+      "elapsed_s": 15.301085938932374
     },
     {
       "source_id": 1092115045554263296,
@@ -12958,7 +13528,7 @@
       },
       "verification": {
         "overall_status": "WARN",
-        "n_pass": 7,
+        "n_pass": 9,
         "n_warn": 1,
         "n_fail": 0,
         "checks": [
@@ -12980,15 +13550,16 @@
           },
           {
             "name": "scan_angle_psf",
-            "label": "Scan-Angle PSF Ellipticity Test",
+            "label": "Scan-Angle PSF Ellipticity & Coverage",
             "status": "PASS",
             "value": 75415.0,
-            "threshold": "dBIC >= 15, dchi2_res <= 15",
-            "detail": "dBIC(orb vs cos2psi)=+75415.0, dchi2_res=2.7, R2_orb=0.03",
+            "threshold": "dBIC >= 15, dchi2_res <= 15, R2psi < 0.85",
+            "detail": "dBIC(orb vs cos2psi)=+75415.0, dchi2_res=2.7, R2_orb=0.03, R2psi=0.499",
             "metrics": {
               "dbic_vs_scan2": 75415.0,
               "dchi2_res_scan2": 2.678,
               "r2_orb_scan2": 0.0291,
+              "rayleigh_r2psi": 0.499,
               "ipd_harmonic": null
             }
           },
@@ -13073,6 +13644,31 @@
               "xray_detected": false,
               "is_eclipsing_binary": false,
               "sb9_matched": false
+            }
+          },
+          {
+            "name": "rv_astro_consistency",
+            "label": "RV & SB1 Orbit Consistency",
+            "status": "PASS",
+            "value": "N/A",
+            "threshold": "|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+            "detail": "Astrometry-only orbit; no RV or SB1 cross-check available",
+            "metrics": {}
+          },
+          {
+            "name": "cmd_and_degeneracy",
+            "label": "CMD Binary-Lift & Parallax Degeneracy",
+            "status": "PASS",
+            "value": 0.17,
+            "threshold": "|corr| <= 0.85, sig_plx_ratio <= 5x, no 1yr degen",
+            "detail": "dM_G=-1.10 mag; |corr(plx,a0)|=0.06; sig_plx_ratio=0.17x",
+            "metrics": {
+              "cmd_delta_mg": -1.1,
+              "cmd_bp_rp0": 0.507,
+              "cmd_mg0": 2.178,
+              "corr_plx_a0": 0.0551,
+              "plx_err_ratio": 0.17,
+              "one_year_frac": 5.1013
             }
           }
         ],
@@ -13343,8 +13939,7 @@
       "m1": 1.6393397,
       "m2": 0.24406117967408741,
       "m2_error": 0.03195936558128787,
-      "elapsed_s": 3.8197466521523893,
-      "plot_path": "results/plots/1092115045554263296.svg"
+      "elapsed_s": 3.8197466521523893
     },
     {
       "source_id": 236674348946904192,
@@ -13644,7 +14239,7 @@
       },
       "verification": {
         "overall_status": "WARN",
-        "n_pass": 6,
+        "n_pass": 8,
         "n_warn": 2,
         "n_fail": 0,
         "checks": [
@@ -13666,15 +14261,16 @@
           },
           {
             "name": "scan_angle_psf",
-            "label": "Scan-Angle PSF Ellipticity Test",
+            "label": "Scan-Angle PSF Ellipticity & Coverage",
             "status": "WARN",
             "value": 163.3,
-            "threshold": "dBIC >= 15, dchi2_res <= 15",
-            "detail": "dBIC(orb vs cos2psi)=+163.3, dchi2_res=0.2, R2_orb=0.45, ipd_harm=0.043",
+            "threshold": "dBIC >= 15, dchi2_res <= 15, R2psi < 0.85",
+            "detail": "dBIC(orb vs cos2psi)=+163.3, dchi2_res=0.2, R2_orb=0.45, R2psi=0.545, ipd_harm=0.043",
             "metrics": {
               "dbic_vs_scan2": 163.298,
               "dchi2_res_scan2": 0.216,
               "r2_orb_scan2": 0.4483,
+              "rayleigh_r2psi": 0.5449,
               "ipd_harmonic": 0.0429
             }
           },
@@ -13773,6 +14369,31 @@
               "xray_detected": false,
               "is_eclipsing_binary": false,
               "sb9_matched": false
+            }
+          },
+          {
+            "name": "rv_astro_consistency",
+            "label": "RV & SB1 Orbit Consistency",
+            "status": "PASS",
+            "value": 0.1127,
+            "threshold": "|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+            "detail": "SB1 dP/P=0.15%, |de|=0.113",
+            "metrics": {
+              "sb1_dp_rel": 0.00153,
+              "sb1_de": 0.1127
+            }
+          },
+          {
+            "name": "cmd_and_degeneracy",
+            "label": "CMD Binary-Lift & Parallax Degeneracy",
+            "status": "PASS",
+            "value": 1.99,
+            "threshold": "|corr| <= 0.85, sig_plx_ratio <= 5x, no 1yr degen",
+            "detail": "|corr(plx,a0)|=0.42; sig_plx_ratio=1.99x",
+            "metrics": {
+              "corr_plx_a0": 0.4151,
+              "plx_err_ratio": 1.995,
+              "one_year_frac": 0.061
             }
           }
         ],
@@ -14039,8 +14660,7 @@
       "m1": 3.3703227,
       "m2": 0.7030675739249759,
       "m2_error": 0.10289134286873361,
-      "elapsed_s": 3.123155317036435,
-      "plot_path": "results/plots/236674348946904192.svg"
+      "elapsed_s": 3.123155317036435
     },
     {
       "source_id": 2085303692775557120,
@@ -14340,7 +14960,7 @@
       },
       "verification": {
         "overall_status": "PASS",
-        "n_pass": 8,
+        "n_pass": 10,
         "n_warn": 0,
         "n_fail": 0,
         "checks": [
@@ -14362,15 +14982,16 @@
           },
           {
             "name": "scan_angle_psf",
-            "label": "Scan-Angle PSF Ellipticity Test",
+            "label": "Scan-Angle PSF Ellipticity & Coverage",
             "status": "PASS",
             "value": 86.11,
-            "threshold": "dBIC >= 15, dchi2_res <= 15",
-            "detail": "dBIC(orb vs cos2psi)=+86.1, dchi2_res=0.8, R2_orb=0.34, ipd_harm=0.080",
+            "threshold": "dBIC >= 15, dchi2_res <= 15, R2psi < 0.85",
+            "detail": "dBIC(orb vs cos2psi)=+86.1, dchi2_res=0.8, R2_orb=0.34, R2psi=0.070, ipd_harm=0.080",
             "metrics": {
               "dbic_vs_scan2": 86.112,
               "dchi2_res_scan2": 0.813,
               "r2_orb_scan2": 0.3412,
+              "rayleigh_r2psi": 0.07,
               "ipd_harmonic": 0.0796
             }
           },
@@ -14469,6 +15090,31 @@
               "xray_detected": false,
               "is_eclipsing_binary": false,
               "sb9_matched": false
+            }
+          },
+          {
+            "name": "rv_astro_consistency",
+            "label": "RV & SB1 Orbit Consistency",
+            "status": "PASS",
+            "value": 0.1082,
+            "threshold": "|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+            "detail": "SB1 dP/P=0.01%, |de|=0.108",
+            "metrics": {
+              "sb1_dp_rel": 0.00014,
+              "sb1_de": 0.1082
+            }
+          },
+          {
+            "name": "cmd_and_degeneracy",
+            "label": "CMD Binary-Lift & Parallax Degeneracy",
+            "status": "PASS",
+            "value": 0.74,
+            "threshold": "|corr| <= 0.85, sig_plx_ratio <= 5x, no 1yr degen",
+            "detail": "|corr(plx,a0)|=0.23; sig_plx_ratio=0.74x",
+            "metrics": {
+              "corr_plx_a0": 0.2307,
+              "plx_err_ratio": 0.741,
+              "one_year_frac": 0.8958
             }
           }
         ],
@@ -14723,8 +15369,7 @@
       "m1": 2.0182307,
       "m2": 0.6876010780088682,
       "m2_error": 0.06632918145694496,
-      "elapsed_s": 4.213376982836053,
-      "plot_path": "results/plots/2085303692775557120.svg"
+      "elapsed_s": 4.213376982836053
     },
     {
       "source_id": 4009121799224513280,
@@ -14993,8 +15638,8 @@
       },
       "verification": {
         "overall_status": "WARN",
-        "n_pass": 5,
-        "n_warn": 3,
+        "n_pass": 6,
+        "n_warn": 4,
         "n_fail": 0,
         "checks": [
           {
@@ -15015,15 +15660,16 @@
           },
           {
             "name": "scan_angle_psf",
-            "label": "Scan-Angle PSF Ellipticity Test",
+            "label": "Scan-Angle PSF Ellipticity & Coverage",
             "status": "PASS",
             "value": 4201.23,
-            "threshold": "dBIC >= 15, dchi2_res <= 15",
-            "detail": "dBIC(orb vs cos2psi)=+4201.2, dchi2_res=0.5, R2_orb=0.10",
+            "threshold": "dBIC >= 15, dchi2_res <= 15, R2psi < 0.85",
+            "detail": "dBIC(orb vs cos2psi)=+4201.2, dchi2_res=0.5, R2_orb=0.10, R2psi=0.231",
             "metrics": {
               "dbic_vs_scan2": 4201.235,
               "dchi2_res_scan2": 0.466,
               "r2_orb_scan2": 0.096,
+              "rayleigh_r2psi": 0.2307,
               "ipd_harmonic": null
             }
           },
@@ -15108,6 +15754,35 @@
               "xray_detected": false,
               "is_eclipsing_binary": false,
               "sb9_matched": false
+            }
+          },
+          {
+            "name": "rv_astro_consistency",
+            "label": "RV & SB1 Orbit Consistency",
+            "status": "WARN",
+            "value": 0.801,
+            "threshold": "|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+            "detail": "RV(n=22) dBIC=+25.1, rms/K1=0.80",
+            "metrics": {
+              "rv_dbic_vs_const": 25.14,
+              "rv_rms_over_k1": 0.801,
+              "n_rv": 22
+            }
+          },
+          {
+            "name": "cmd_and_degeneracy",
+            "label": "CMD Binary-Lift & Parallax Degeneracy",
+            "status": "PASS",
+            "value": 0.52,
+            "threshold": "|corr| <= 0.85, sig_plx_ratio <= 5x, no 1yr degen",
+            "detail": "dM_G=+0.03 mag; |corr(plx,a0)|=0.27; sig_plx_ratio=0.52x",
+            "metrics": {
+              "cmd_delta_mg": 0.033,
+              "cmd_bp_rp0": 1.024,
+              "cmd_mg0": 5.579,
+              "corr_plx_a0": 0.2685,
+              "plx_err_ratio": 0.52,
+              "one_year_frac": 7.8892
             }
           }
         ],
@@ -15335,8 +16010,7 @@
       "rv_jitter_kms": 0.0,
       "rv_rms_kms": 4.732127871105229,
       "n_rv": 22,
-      "elapsed_s": 1.4437024961225688,
-      "plot_path": "results/plots/4009121799224513280.svg"
+      "elapsed_s": 1.4437024961225688
     },
     {
       "source_id": 5308601194447335296,
@@ -15605,7 +16279,7 @@
       },
       "verification": {
         "overall_status": "WARN",
-        "n_pass": 7,
+        "n_pass": 9,
         "n_warn": 1,
         "n_fail": 0,
         "checks": [
@@ -15627,15 +16301,16 @@
           },
           {
             "name": "scan_angle_psf",
-            "label": "Scan-Angle PSF Ellipticity Test",
+            "label": "Scan-Angle PSF Ellipticity & Coverage",
             "status": "PASS",
             "value": 38377.97,
-            "threshold": "dBIC >= 15, dchi2_res <= 15",
-            "detail": "dBIC(orb vs cos2psi)=+38378.0, dchi2_res=1.2, R2_orb=0.01, ipd_harm=0.058",
+            "threshold": "dBIC >= 15, dchi2_res <= 15, R2psi < 0.85",
+            "detail": "dBIC(orb vs cos2psi)=+38378.0, dchi2_res=1.2, R2_orb=0.01, R2psi=0.093, ipd_harm=0.058",
             "metrics": {
               "dbic_vs_scan2": 38377.966,
               "dchi2_res_scan2": 1.208,
               "r2_orb_scan2": 0.0101,
+              "rayleigh_r2psi": 0.0929,
               "ipd_harmonic": 0.0577
             }
           },
@@ -15734,6 +16409,34 @@
               "xray_detected": true,
               "is_eclipsing_binary": false,
               "sb9_matched": false
+            }
+          },
+          {
+            "name": "rv_astro_consistency",
+            "label": "RV & SB1 Orbit Consistency",
+            "status": "PASS",
+            "value": 0.0875,
+            "threshold": "|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+            "detail": "SB1 dP/P=1.24%, |de|=0.087",
+            "metrics": {
+              "sb1_dp_rel": 0.01241,
+              "sb1_de": 0.0875
+            }
+          },
+          {
+            "name": "cmd_and_degeneracy",
+            "label": "CMD Binary-Lift & Parallax Degeneracy",
+            "status": "PASS",
+            "value": 0.15,
+            "threshold": "|corr| <= 0.85, sig_plx_ratio <= 5x, no 1yr degen",
+            "detail": "dM_G=-0.76 mag; |corr(plx,a0)|=0.10; sig_plx_ratio=0.15x",
+            "metrics": {
+              "cmd_delta_mg": -0.764,
+              "cmd_bp_rp0": 0.709,
+              "cmd_mg0": 3.373,
+              "corr_plx_a0": 0.0995,
+              "plx_err_ratio": 0.15,
+              "one_year_frac": 1.4314
             }
           }
         ],
@@ -15983,8 +16686,7 @@
       "m1": 1.1585163,
       "m2": 0.6647229198336589,
       "m2_error": 0.0059494549683172596,
-      "elapsed_s": 1.076610271120444,
-      "plot_path": "results/plots/5308601194447335296.svg"
+      "elapsed_s": 1.076610271120444
     },
     {
       "source_id": 5257513176953227648,
@@ -16253,7 +16955,7 @@
       },
       "verification": {
         "overall_status": "PASS",
-        "n_pass": 8,
+        "n_pass": 10,
         "n_warn": 0,
         "n_fail": 0,
         "checks": [
@@ -16275,15 +16977,16 @@
           },
           {
             "name": "scan_angle_psf",
-            "label": "Scan-Angle PSF Ellipticity Test",
+            "label": "Scan-Angle PSF Ellipticity & Coverage",
             "status": "PASS",
             "value": 52559.97,
-            "threshold": "dBIC >= 15, dchi2_res <= 15",
-            "detail": "dBIC(orb vs cos2psi)=+52560.0, dchi2_res=0.3, R2_orb=0.04, ipd_harm=0.082",
+            "threshold": "dBIC >= 15, dchi2_res <= 15, R2psi < 0.85",
+            "detail": "dBIC(orb vs cos2psi)=+52560.0, dchi2_res=0.3, R2_orb=0.04, R2psi=0.119, ipd_harm=0.082",
             "metrics": {
               "dbic_vs_scan2": 52559.97,
               "dchi2_res_scan2": 0.251,
               "r2_orb_scan2": 0.0406,
+              "rayleigh_r2psi": 0.1193,
               "ipd_harmonic": 0.0816
             }
           },
@@ -16382,6 +17085,31 @@
               "xray_detected": false,
               "is_eclipsing_binary": false,
               "sb9_matched": false
+            }
+          },
+          {
+            "name": "rv_astro_consistency",
+            "label": "RV & SB1 Orbit Consistency",
+            "status": "PASS",
+            "value": 0.0013,
+            "threshold": "|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+            "detail": "SB1 dP/P=0.04%, |de|=0.001",
+            "metrics": {
+              "sb1_dp_rel": 0.00038,
+              "sb1_de": 0.0013
+            }
+          },
+          {
+            "name": "cmd_and_degeneracy",
+            "label": "CMD Binary-Lift & Parallax Degeneracy",
+            "status": "PASS",
+            "value": 0.13,
+            "threshold": "|corr| <= 0.85, sig_plx_ratio <= 5x, no 1yr degen",
+            "detail": "|corr(plx,a0)|=0.33; sig_plx_ratio=0.13x",
+            "metrics": {
+              "corr_plx_a0": 0.326,
+              "plx_err_ratio": 0.126,
+              "one_year_frac": 2.2057
             }
           }
         ],
@@ -16620,8 +17348,7 @@
       "m1": 1.8988179,
       "m2": 1.45455903307039,
       "m2_error": 0.01750161901531075,
-      "elapsed_s": 2.9523082729429007,
-      "plot_path": "results/plots/5257513176953227648.svg"
+      "elapsed_s": 2.9523082729429007
     },
     {
       "source_id": 4883510895115548928,
@@ -16890,8 +17617,8 @@
       },
       "verification": {
         "overall_status": "FAIL",
-        "n_pass": 4,
-        "n_warn": 3,
+        "n_pass": 5,
+        "n_warn": 4,
         "n_fail": 1,
         "checks": [
           {
@@ -16912,15 +17639,16 @@
           },
           {
             "name": "scan_angle_psf",
-            "label": "Scan-Angle PSF Ellipticity Test",
+            "label": "Scan-Angle PSF Ellipticity & Coverage",
             "status": "WARN",
             "value": 96736.35,
-            "threshold": "dBIC >= 15, dchi2_res <= 15",
-            "detail": "dBIC(orb vs cos2psi)=+96736.3, dchi2_res=13.9, R2_orb=0.01, ipd_harm=0.027",
+            "threshold": "dBIC >= 15, dchi2_res <= 15, R2psi < 0.85",
+            "detail": "dBIC(orb vs cos2psi)=+96736.3, dchi2_res=13.9, R2_orb=0.01, R2psi=0.227, ipd_harm=0.027",
             "metrics": {
               "dbic_vs_scan2": 96736.349,
               "dchi2_res_scan2": 13.891,
               "r2_orb_scan2": 0.0062,
+              "rayleigh_r2psi": 0.2267,
               "ipd_harmonic": 0.0267
             }
           },
@@ -17019,6 +17747,34 @@
               "xray_detected": true,
               "is_eclipsing_binary": true,
               "sb9_matched": false
+            }
+          },
+          {
+            "name": "rv_astro_consistency",
+            "label": "RV & SB1 Orbit Consistency",
+            "status": "WARN",
+            "value": 0.0257,
+            "threshold": "|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+            "detail": "SB1 dP/P=5.09%, |de|=0.026",
+            "metrics": {
+              "sb1_dp_rel": 0.05087,
+              "sb1_de": 0.0257
+            }
+          },
+          {
+            "name": "cmd_and_degeneracy",
+            "label": "CMD Binary-Lift & Parallax Degeneracy",
+            "status": "PASS",
+            "value": 0.11,
+            "threshold": "|corr| <= 0.85, sig_plx_ratio <= 5x, no 1yr degen",
+            "detail": "dM_G=-0.55 mag; |corr(plx,a0)|=0.20; sig_plx_ratio=0.11x",
+            "metrics": {
+              "cmd_delta_mg": -0.55,
+              "cmd_bp_rp0": 0.764,
+              "cmd_mg0": 3.828,
+              "corr_plx_a0": 0.2011,
+              "plx_err_ratio": 0.108,
+              "one_year_frac": 3.8618
             }
           }
         ],
@@ -17260,8 +18016,7 @@
       "m1": 0.979206,
       "m2": 0.4049098075883394,
       "m2_error": 0.0033859622915237805,
-      "elapsed_s": 1.1673631509765983,
-      "plot_path": "results/plots/4883510895115548928.svg"
+      "elapsed_s": 1.1673631509765983
     },
     {
       "source_id": 4478420918484111360,
@@ -17530,7 +18285,7 @@
       },
       "verification": {
         "overall_status": "PASS",
-        "n_pass": 8,
+        "n_pass": 10,
         "n_warn": 0,
         "n_fail": 0,
         "checks": [
@@ -17552,15 +18307,16 @@
           },
           {
             "name": "scan_angle_psf",
-            "label": "Scan-Angle PSF Ellipticity Test",
+            "label": "Scan-Angle PSF Ellipticity & Coverage",
             "status": "PASS",
             "value": 3011.22,
-            "threshold": "dBIC >= 15, dchi2_res <= 15",
-            "detail": "dBIC(orb vs cos2psi)=+3011.2, dchi2_res=0.1, R2_orb=0.04, ipd_harm=0.037",
+            "threshold": "dBIC >= 15, dchi2_res <= 15, R2psi < 0.85",
+            "detail": "dBIC(orb vs cos2psi)=+3011.2, dchi2_res=0.1, R2_orb=0.04, R2psi=0.181, ipd_harm=0.037",
             "metrics": {
               "dbic_vs_scan2": 3011.22,
               "dchi2_res_scan2": 0.068,
               "r2_orb_scan2": 0.0351,
+              "rayleigh_r2psi": 0.1814,
               "ipd_harmonic": 0.037
             }
           },
@@ -17659,6 +18415,31 @@
               "xray_detected": false,
               "is_eclipsing_binary": false,
               "sb9_matched": true
+            }
+          },
+          {
+            "name": "rv_astro_consistency",
+            "label": "RV & SB1 Orbit Consistency",
+            "status": "PASS",
+            "value": 0.0821,
+            "threshold": "|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+            "detail": "SB1 dP/P=0.14%, |de|=0.082",
+            "metrics": {
+              "sb1_dp_rel": 0.00144,
+              "sb1_de": 0.0821
+            }
+          },
+          {
+            "name": "cmd_and_degeneracy",
+            "label": "CMD Binary-Lift & Parallax Degeneracy",
+            "status": "PASS",
+            "value": 1.16,
+            "threshold": "|corr| <= 0.85, sig_plx_ratio <= 5x, no 1yr degen",
+            "detail": "|corr(plx,a0)|=0.66; sig_plx_ratio=1.16x",
+            "metrics": {
+              "corr_plx_a0": 0.6575,
+              "plx_err_ratio": 1.156,
+              "one_year_frac": 0.0558
             }
           }
         ],
@@ -17900,8 +18681,7 @@
       "m1": 2.85168,
       "m2": 1.5840378186109247,
       "m2_error": 0.04176718600260813,
-      "elapsed_s": 1.225642817094922,
-      "plot_path": "results/plots/4478420918484111360.svg"
+      "elapsed_s": 1.225642817094922
     },
     {
       "source_id": 2633584305645296768,
@@ -18139,7 +18919,7 @@
       },
       "verification": {
         "overall_status": "WARN",
-        "n_pass": 7,
+        "n_pass": 9,
         "n_warn": 1,
         "n_fail": 0,
         "checks": [
@@ -18161,15 +18941,16 @@
           },
           {
             "name": "scan_angle_psf",
-            "label": "Scan-Angle PSF Ellipticity Test",
+            "label": "Scan-Angle PSF Ellipticity & Coverage",
             "status": "PASS",
             "value": 3778.73,
-            "threshold": "dBIC >= 15, dchi2_res <= 15",
-            "detail": "dBIC(orb vs cos2psi)=+3778.7, dchi2_res=0.2, R2_orb=0.10",
+            "threshold": "dBIC >= 15, dchi2_res <= 15, R2psi < 0.85",
+            "detail": "dBIC(orb vs cos2psi)=+3778.7, dchi2_res=0.2, R2_orb=0.10, R2psi=0.604",
             "metrics": {
               "dbic_vs_scan2": 3778.728,
               "dchi2_res_scan2": 0.173,
               "r2_orb_scan2": 0.0999,
+              "rayleigh_r2psi": 0.6043,
               "ipd_harmonic": null
             }
           },
@@ -18254,6 +19035,31 @@
               "xray_detected": true,
               "is_eclipsing_binary": false,
               "sb9_matched": true
+            }
+          },
+          {
+            "name": "rv_astro_consistency",
+            "label": "RV & SB1 Orbit Consistency",
+            "status": "PASS",
+            "value": "N/A",
+            "threshold": "|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+            "detail": "Astrometry-only orbit; no RV or SB1 cross-check available",
+            "metrics": {}
+          },
+          {
+            "name": "cmd_and_degeneracy",
+            "label": "CMD Binary-Lift & Parallax Degeneracy",
+            "status": "PASS",
+            "value": 0.46,
+            "threshold": "|corr| <= 0.85, sig_plx_ratio <= 5x, no 1yr degen",
+            "detail": "dM_G=-0.53 mag; |corr(plx,a0)|=0.19; sig_plx_ratio=0.46x",
+            "metrics": {
+              "cmd_delta_mg": -0.531,
+              "cmd_bp_rp0": 0.52,
+              "cmd_mg0": 2.802,
+              "corr_plx_a0": 0.1942,
+              "plx_err_ratio": 0.455,
+              "one_year_frac": 0.9419
             }
           }
         ],
@@ -18471,8 +19277,7 @@
       "m1": 1.46287,
       "m2": 0.6702566244499232,
       "m2_error": 0.028526971405463824,
-      "elapsed_s": 0.9592554541304708,
-      "plot_path": "results/plots/2633584305645296768.svg"
+      "elapsed_s": 0.9592554541304708
     },
     {
       "source_id": 1977099276019785984,
@@ -18741,7 +19546,7 @@
       },
       "verification": {
         "overall_status": "FAIL",
-        "n_pass": 6,
+        "n_pass": 8,
         "n_warn": 1,
         "n_fail": 1,
         "checks": [
@@ -18763,15 +19568,16 @@
           },
           {
             "name": "scan_angle_psf",
-            "label": "Scan-Angle PSF Ellipticity Test",
+            "label": "Scan-Angle PSF Ellipticity & Coverage",
             "status": "PASS",
             "value": 725.2,
-            "threshold": "dBIC >= 15, dchi2_res <= 15",
-            "detail": "dBIC(orb vs cos2psi)=+725.2, dchi2_res=1.0, R2_orb=0.01, ipd_harm=0.027",
+            "threshold": "dBIC >= 15, dchi2_res <= 15, R2psi < 0.85",
+            "detail": "dBIC(orb vs cos2psi)=+725.2, dchi2_res=1.0, R2_orb=0.01, R2psi=0.110, ipd_harm=0.027",
             "metrics": {
               "dbic_vs_scan2": 725.203,
               "dchi2_res_scan2": 0.981,
               "r2_orb_scan2": 0.011,
+              "rayleigh_r2psi": 0.1095,
               "ipd_harmonic": 0.0272
             }
           },
@@ -18870,6 +19676,34 @@
               "xray_detected": false,
               "is_eclipsing_binary": false,
               "sb9_matched": false
+            }
+          },
+          {
+            "name": "rv_astro_consistency",
+            "label": "RV & SB1 Orbit Consistency",
+            "status": "PASS",
+            "value": 0.0623,
+            "threshold": "|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+            "detail": "SB1 dP/P=1.27%, |de|=0.062",
+            "metrics": {
+              "sb1_dp_rel": 0.01272,
+              "sb1_de": 0.0623
+            }
+          },
+          {
+            "name": "cmd_and_degeneracy",
+            "label": "CMD Binary-Lift & Parallax Degeneracy",
+            "status": "PASS",
+            "value": 1.04,
+            "threshold": "|corr| <= 0.85, sig_plx_ratio <= 5x, no 1yr degen",
+            "detail": "dM_G=-1.02 mag; |corr(plx,a0)|=0.04; sig_plx_ratio=1.04x",
+            "metrics": {
+              "cmd_delta_mg": -1.018,
+              "cmd_bp_rp0": 0.697,
+              "cmd_mg0": 3.069,
+              "corr_plx_a0": 0.0361,
+              "plx_err_ratio": 1.037,
+              "one_year_frac": 0.2732
             }
           }
         ],
@@ -19135,8 +19969,7 @@
       "m1": 1.1395851,
       "m2": 0.45959237614465187,
       "m2_error": 0.027137332491699664,
-      "elapsed_s": 1.2866714259143919,
-      "plot_path": "results/plots/1977099276019785984.svg"
+      "elapsed_s": 1.2866714259143919
     },
     {
       "source_id": 5518145394599285248,
@@ -19436,8 +20269,8 @@
       },
       "verification": {
         "overall_status": "FAIL",
-        "n_pass": 6,
-        "n_warn": 1,
+        "n_pass": 7,
+        "n_warn": 2,
         "n_fail": 1,
         "checks": [
           {
@@ -19458,15 +20291,16 @@
           },
           {
             "name": "scan_angle_psf",
-            "label": "Scan-Angle PSF Ellipticity Test",
+            "label": "Scan-Angle PSF Ellipticity & Coverage",
             "status": "PASS",
             "value": 627.75,
-            "threshold": "dBIC >= 15, dchi2_res <= 15",
-            "detail": "dBIC(orb vs cos2psi)=+627.8, dchi2_res=1.5, R2_orb=0.21, ipd_harm=0.008",
+            "threshold": "dBIC >= 15, dchi2_res <= 15, R2psi < 0.85",
+            "detail": "dBIC(orb vs cos2psi)=+627.8, dchi2_res=1.5, R2_orb=0.21, R2psi=0.113, ipd_harm=0.008",
             "metrics": {
               "dbic_vs_scan2": 627.752,
               "dchi2_res_scan2": 1.549,
               "r2_orb_scan2": 0.2132,
+              "rayleigh_r2psi": 0.1131,
               "ipd_harmonic": 0.0079
             }
           },
@@ -19565,6 +20399,31 @@
               "xray_detected": true,
               "is_eclipsing_binary": false,
               "sb9_matched": false
+            }
+          },
+          {
+            "name": "rv_astro_consistency",
+            "label": "RV & SB1 Orbit Consistency",
+            "status": "PASS",
+            "value": 0.104,
+            "threshold": "|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+            "detail": "SB1 dP/P=0.02%, |de|=0.104",
+            "metrics": {
+              "sb1_dp_rel": 0.00022,
+              "sb1_de": 0.104
+            }
+          },
+          {
+            "name": "cmd_and_degeneracy",
+            "label": "CMD Binary-Lift & Parallax Degeneracy",
+            "status": "WARN",
+            "value": 0.9,
+            "threshold": "|corr| <= 0.85, sig_plx_ratio <= 5x, no 1yr degen",
+            "detail": "|corr(plx,a0)|=0.82; sig_plx_ratio=0.90x",
+            "metrics": {
+              "corr_plx_a0": 0.8177,
+              "plx_err_ratio": 0.897,
+              "one_year_frac": 0.8517
             }
           }
         ],
@@ -19812,8 +20671,7 @@
       "m1": 1.2591931,
       "m2": 2.769047237382863,
       "m2_error": 0.4041613800478767,
-      "elapsed_s": 4.709650706965476,
-      "plot_path": "results/plots/5518145394599285248.svg"
+      "elapsed_s": 4.709650706965476
     }
   ],
   "rejected": [

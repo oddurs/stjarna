@@ -56,6 +56,10 @@
    <FIELD ID="sed_interpretation" arraysize="33" datatype="unicodeChar" name="sed_interpretation" ucd="src.class"/>
    <FIELD ID="xray_detected" datatype="long" name="xray_detected" ucd="meta.code"/>
    <FIELD ID="is_eb" datatype="long" name="is_eb" ucd="meta.code"/>
+   <FIELD ID="rayleigh_r2psi" datatype="double" name="rayleigh_r2psi" ucd="stat.fit.goodness"/>
+   <FIELD ID="cmd_delta_mg" datatype="double" name="cmd_delta_mg" ucd="phot.mag;arith.diff" unit="mag"/>
+   <FIELD ID="corr_plx_a0" datatype="double" name="corr_plx_a0" ucd="stat.correlation"/>
+   <FIELD ID="plx_err_ratio" datatype="double" name="plx_err_ratio" ucd="stat.error;arith.ratio"/>
    <DATA>
     <TABLEDATA>
      <TR>
@@ -97,7 +101,7 @@
       <TD>-8.996121879990866</TD>
       <TD>HD  48338</TD>
       <TD>PASS</TD>
-      <TD>8</TD>
+      <TD>10</TD>
       <TD>0</TD>
       <TD>0</TD>
       <TD>UNMODELED</TD>
@@ -107,6 +111,10 @@
       <TD>clean_photosphere</TD>
       <TD>0</TD>
       <TD>0</TD>
+      <TD>0.2102</TD>
+      <TD>NaN</TD>
+      <TD>0.1868</TD>
+      <TD>0.247</TD>
      </TR>
      <TR>
       <TD>5409048316153889792</TD>
@@ -147,7 +155,7 @@
       <TD>-14.518065010563461</TD>
       <TD>TYC 8176-619-1</TD>
       <TD>PASS</TD>
-      <TD>8</TD>
+      <TD>10</TD>
       <TD>0</TD>
       <TD>0</TD>
       <TD>UNMODELED</TD>
@@ -157,6 +165,10 @@
       <TD>clean_photosphere</TD>
       <TD>0</TD>
       <TD>0</TD>
+      <TD>0.1171</TD>
+      <TD>-0.852</TD>
+      <TD>0.0387</TD>
+      <TD>0.42</TD>
      </TR>
      <TR>
       <TD>2923950964174723584</TD>
@@ -197,7 +209,7 @@
       <TD>-12.027793997358145</TD>
       <TD>HD  47579</TD>
       <TD>WARN</TD>
-      <TD>6</TD>
+      <TD>8</TD>
       <TD>2</TD>
       <TD>0</TD>
       <TD>SB1_UPGRADED</TD>
@@ -207,6 +219,10 @@
       <TD>xray_active_binary</TD>
       <TD>1</TD>
       <TD>0</TD>
+      <TD>0.367</TD>
+      <TD>NaN</TD>
+      <TD>0.0201</TD>
+      <TD>0.28</TD>
      </TR>
      <TR>
       <TD>2282249624284239232</TD>
@@ -247,7 +263,7 @@
       <TD>-3.8427337358835736</TD>
       <TD/>
       <TD>PASS</TD>
-      <TD>8</TD>
+      <TD>10</TD>
       <TD>0</TD>
       <TD>0</TD>
       <TD>SB1_UPGRADED</TD>
@@ -257,6 +273,10 @@
       <TD>clean_photosphere</TD>
       <TD>0</TD>
       <TD>0</TD>
+      <TD>0.1949</TD>
+      <TD>-0.537</TD>
+      <TD>0.1449</TD>
+      <TD>0.21</TD>
      </TR>
      <TR>
       <TD>1906892022602372480</TD>
@@ -297,7 +317,7 @@
       <TD>2.355011133463293</TD>
       <TD>TYC 2746-2233-1</TD>
       <TD>WARN</TD>
-      <TD>6</TD>
+      <TD>8</TD>
       <TD>2</TD>
       <TD>0</TD>
       <TD>UNMODELED</TD>
@@ -307,6 +327,10 @@
       <TD>clean_photosphere</TD>
       <TD>0</TD>
       <TD>0</TD>
+      <TD>0.2919</TD>
+      <TD>-0.664</TD>
+      <TD>0.1643</TD>
+      <TD>0.66</TD>
      </TR>
      <TR>
       <TD>2106240558825758336</TD>
@@ -347,7 +371,7 @@
       <TD>27.151355345835945</TD>
       <TD>BD+45  2833</TD>
       <TD>WARN</TD>
-      <TD>7</TD>
+      <TD>9</TD>
       <TD>1</TD>
       <TD>0</TD>
       <TD>UNMODELED</TD>
@@ -357,6 +381,10 @@
       <TD>clean_photosphere</TD>
       <TD>0</TD>
       <TD>0</TD>
+      <TD>0.0417</TD>
+      <TD>-1.04</TD>
+      <TD>0.0583</TD>
+      <TD>0.369</TD>
      </TR>
      <TR>
       <TD>843829411442724864</TD>
@@ -397,7 +425,7 @@
       <TD>-11.697557324606997</TD>
       <TD>TYC 3827-349-1</TD>
       <TD>WARN</TD>
-      <TD>6</TD>
+      <TD>8</TD>
       <TD>2</TD>
       <TD>0</TD>
       <TD>SB1_UPGRADED</TD>
@@ -407,6 +435,10 @@
       <TD>clean_photosphere_dark_consistent</TD>
       <TD>0</TD>
       <TD>0</TD>
+      <TD>0.4064</TD>
+      <TD>-0.659</TD>
+      <TD>0.1208</TD>
+      <TD>0.382</TD>
      </TR>
      <TR>
       <TD>5406865785567348480</TD>
@@ -447,7 +479,7 @@
       <TD>-13.646574635788184</TD>
       <TD/>
       <TD>PASS</TD>
-      <TD>8</TD>
+      <TD>10</TD>
       <TD>0</TD>
       <TD>0</TD>
       <TD>UNMODELED</TD>
@@ -457,6 +489,10 @@
       <TD>clean_photosphere</TD>
       <TD>0</TD>
       <TD>0</TD>
+      <TD>0.1635</TD>
+      <TD>0.323</TD>
+      <TD>0.0519</TD>
+      <TD>0.364</TD>
      </TR>
      <TR>
       <TD>4911326821311168768</TD>
@@ -497,7 +533,7 @@
       <TD>-13.143328076827395</TD>
       <TD>HD  10923</TD>
       <TD>PASS</TD>
-      <TD>8</TD>
+      <TD>10</TD>
       <TD>0</TD>
       <TD>0</TD>
       <TD>ACCEL_UPGRADED</TD>
@@ -507,6 +543,10 @@
       <TD>clean_photosphere</TD>
       <TD>0</TD>
       <TD>0</TD>
+      <TD>0.0906</TD>
+      <TD>-0.69</TD>
+      <TD>0.1704</TD>
+      <TD>0.067</TD>
      </TR>
      <TR>
       <TD>1949386600828819968</TD>
@@ -547,7 +587,7 @@
       <TD>-11.052929075899392</TD>
       <TD/>
       <TD>WARN</TD>
-      <TD>6</TD>
+      <TD>8</TD>
       <TD>2</TD>
       <TD>0</TD>
       <TD>SB1_UPGRADED</TD>
@@ -557,6 +597,10 @@
       <TD>clean_photosphere</TD>
       <TD>0</TD>
       <TD>0</TD>
+      <TD>0.4284</TD>
+      <TD>-0.439</TD>
+      <TD>0.5379</TD>
+      <TD>0.318</TD>
      </TR>
      <TR>
       <TD>1864682733293254016</TD>
@@ -597,7 +641,7 @@
       <TD>-24.63479376726535</TD>
       <TD>Gaia DR3 1864682733293254016</TD>
       <TD>PASS</TD>
-      <TD>8</TD>
+      <TD>10</TD>
       <TD>0</TD>
       <TD>0</TD>
       <TD>SB1_UPGRADED</TD>
@@ -607,6 +651,10 @@
       <TD>clean_photosphere</TD>
       <TD>0</TD>
       <TD>0</TD>
+      <TD>0.483</TD>
+      <TD>-0.195</TD>
+      <TD>0.0008</TD>
+      <TD>0.264</TD>
      </TR>
      <TR>
       <TD>1293857493467063168</TD>
@@ -647,7 +695,7 @@
       <TD>-12.566881302638421</TD>
       <TD>TYC 2560-1313-1</TD>
       <TD>WARN</TD>
-      <TD>6</TD>
+      <TD>8</TD>
       <TD>2</TD>
       <TD>0</TD>
       <TD>SB1_UPGRADED</TD>
@@ -657,6 +705,10 @@
       <TD>clean_photosphere</TD>
       <TD>0</TD>
       <TD>0</TD>
+      <TD>0.2803</TD>
+      <TD>NaN</TD>
+      <TD>0.1068</TD>
+      <TD>0.395</TD>
      </TR>
      <TR>
       <TD>1422607311486149760</TD>
@@ -696,17 +748,21 @@
       <TD>0.47985511087890376</TD>
       <TD>-10.302305205527976</TD>
       <TD>AG+58 1091</TD>
-      <TD>WARN</TD>
-      <TD>7</TD>
-      <TD>1</TD>
+      <TD>PASS</TD>
+      <TD>10</TD>
+      <TD>0</TD>
       <TD>0</TD>
       <TD>UNMODELED</TD>
-      <TD/>
+      <TD>NONE</TD>
       <TD>NaN</TD>
       <TD>NaN</TD>
       <TD>clean_photosphere</TD>
       <TD>0</TD>
       <TD>0</TD>
+      <TD>0.0515</TD>
+      <TD>-0.342</TD>
+      <TD>0.0279</TD>
+      <TD>0.488</TD>
      </TR>
      <TR>
       <TD>3316078695157768448</TD>
@@ -747,7 +803,7 @@
       <TD>-13.523488256240874</TD>
       <TD>BD+01  1148</TD>
       <TD>PASS</TD>
-      <TD>8</TD>
+      <TD>10</TD>
       <TD>0</TD>
       <TD>0</TD>
       <TD>SB1_UPGRADED</TD>
@@ -757,6 +813,10 @@
       <TD>clean_photosphere</TD>
       <TD>0</TD>
       <TD>0</TD>
+      <TD>0.2853</TD>
+      <TD>NaN</TD>
+      <TD>0.0395</TD>
+      <TD>0.124</TD>
      </TR>
      <TR>
       <TD>180245178822473344</TD>
@@ -796,9 +856,9 @@
       <TD>0.7544717151707394</TD>
       <TD>-14.829456819215238</TD>
       <TD>Gaia DR3 180245178822473344</TD>
-      <TD>PASS</TD>
-      <TD>8</TD>
-      <TD>0</TD>
+      <TD>WARN</TD>
+      <TD>9</TD>
+      <TD>1</TD>
       <TD>0</TD>
       <TD>SB1_UPGRADED</TD>
       <TD>LOW</TD>
@@ -807,6 +867,10 @@
       <TD>clean_photosphere</TD>
       <TD>0</TD>
       <TD>0</TD>
+      <TD>0.4856</TD>
+      <TD>-0.564</TD>
+      <TD>0.171</TD>
+      <TD>0.749</TD>
      </TR>
      <TR>
       <TD>2259369440143024128</TD>
@@ -847,7 +911,7 @@
       <TD>-7.64157845718962</TD>
       <TD/>
       <TD>PASS</TD>
-      <TD>8</TD>
+      <TD>10</TD>
       <TD>0</TD>
       <TD>0</TD>
       <TD>SB1_UPGRADED</TD>
@@ -857,6 +921,10 @@
       <TD>clean_photosphere_dark_consistent</TD>
       <TD>0</TD>
       <TD>0</TD>
+      <TD>0.0775</TD>
+      <TD>-0.243</TD>
+      <TD>0.2995</TD>
+      <TD>0.873</TD>
      </TR>
      <TR>
       <TD>1092115045554263296</TD>
@@ -897,7 +965,7 @@
       <TD>18.74878557691197</TD>
       <TD>V* KO UMa</TD>
       <TD>WARN</TD>
-      <TD>7</TD>
+      <TD>9</TD>
       <TD>1</TD>
       <TD>0</TD>
       <TD>UNMODELED</TD>
@@ -907,6 +975,10 @@
       <TD>clean_photosphere</TD>
       <TD>0</TD>
       <TD>0</TD>
+      <TD>0.499</TD>
+      <TD>-1.1</TD>
+      <TD>0.0551</TD>
+      <TD>0.17</TD>
      </TR>
      <TR>
       <TD>236674348946904192</TD>
@@ -947,7 +1019,7 @@
       <TD>-18.712694650394013</TD>
       <TD>HD 275461</TD>
       <TD>WARN</TD>
-      <TD>6</TD>
+      <TD>8</TD>
       <TD>2</TD>
       <TD>0</TD>
       <TD>SB1_UPGRADED</TD>
@@ -957,6 +1029,10 @@
       <TD>clean_photosphere</TD>
       <TD>0</TD>
       <TD>0</TD>
+      <TD>0.5449</TD>
+      <TD>NaN</TD>
+      <TD>0.4151</TD>
+      <TD>1.995</TD>
      </TR>
      <TR>
       <TD>2085303692775557120</TD>
@@ -997,7 +1073,7 @@
       <TD>9.600877344883951</TD>
       <TD>TYC 3558-1365-1</TD>
       <TD>PASS</TD>
-      <TD>8</TD>
+      <TD>10</TD>
       <TD>0</TD>
       <TD>0</TD>
       <TD>SB1_UPGRADED</TD>
@@ -1007,6 +1083,10 @@
       <TD>clean_photosphere</TD>
       <TD>0</TD>
       <TD>0</TD>
+      <TD>0.07</TD>
+      <TD>NaN</TD>
+      <TD>0.2307</TD>
+      <TD>0.741</TD>
      </TR>
      <TR>
       <TD>4009121799224513280</TD>
@@ -1047,8 +1127,8 @@
       <TD>NaN</TD>
       <TD/>
       <TD>WARN</TD>
-      <TD>5</TD>
-      <TD>3</TD>
+      <TD>6</TD>
+      <TD>4</TD>
       <TD>0</TD>
       <TD>UNMODELED</TD>
       <TD>MODERATE</TD>
@@ -1057,6 +1137,10 @@
       <TD>optical_ir_blend_excess</TD>
       <TD>0</TD>
       <TD>0</TD>
+      <TD>0.2307</TD>
+      <TD>0.033</TD>
+      <TD>0.2685</TD>
+      <TD>0.52</TD>
      </TR>
      <TR>
       <TD>5257513176953227648</TD>
@@ -1097,7 +1181,7 @@
       <TD>NaN</TD>
       <TD>HD  85655</TD>
       <TD>PASS</TD>
-      <TD>8</TD>
+      <TD>10</TD>
       <TD>0</TD>
       <TD>0</TD>
       <TD>SB1_UPGRADED</TD>
@@ -1107,6 +1191,10 @@
       <TD>clean_photosphere</TD>
       <TD>0</TD>
       <TD>0</TD>
+      <TD>0.1193</TD>
+      <TD>NaN</TD>
+      <TD>0.326</TD>
+      <TD>0.126</TD>
      </TR>
      <TR>
       <TD>4478420918484111360</TD>
@@ -1147,7 +1235,7 @@
       <TD>NaN</TD>
       <TD>HD 169689</TD>
       <TD>PASS</TD>
-      <TD>8</TD>
+      <TD>10</TD>
       <TD>0</TD>
       <TD>0</TD>
       <TD>SB1_UPGRADED</TD>
@@ -1157,6 +1245,10 @@
       <TD>clean_photosphere</TD>
       <TD>0</TD>
       <TD>0</TD>
+      <TD>0.1814</TD>
+      <TD>NaN</TD>
+      <TD>0.6575</TD>
+      <TD>1.156</TD>
      </TR>
      <TR>
       <TD>2633584305645296768</TD>
@@ -1197,7 +1289,7 @@
       <TD>NaN</TD>
       <TD>*  96 Aqr</TD>
       <TD>WARN</TD>
-      <TD>7</TD>
+      <TD>9</TD>
       <TD>1</TD>
       <TD>0</TD>
       <TD>UNMODELED</TD>
@@ -1207,6 +1299,10 @@
       <TD>xray_active_binary</TD>
       <TD>1</TD>
       <TD>0</TD>
+      <TD>0.6043</TD>
+      <TD>-0.531</TD>
+      <TD>0.1942</TD>
+      <TD>0.455</TD>
      </TR>
     </TABLEDATA>
    </DATA>

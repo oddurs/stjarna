@@ -6,39 +6,39 @@
 
 ## Vetted Unmodeled Discoveries
 
-| Desig | Tier | Source ID | Niche | Class | P (d) | e | a0 (mas) | K1 (km/s) | M2 | TUWE | dBIC_j | LOTO | NSS | Literature | Plot |
-|---|---|---|---|---|---:|---:|---:|---:|---:|---|---:|---:|---|---|---|
-| `BH-029` | **GOLD** | `2919620228391326464` | `hunt_unmodeled_rv_astro` | stellar_or_wd_binary | 416.59 ± 0.30 | 0.002 | 0.972 | 1.7 | - | 16.0 -> 1.18 | 525.8 | 0.44σ | 0 rows | SIMBAD: HD  48338 (SB*) | [svg](plots/2919620228391326464.svg) |
-| `BH-002` | **GOLD** | `5409048316153889792` | `hunt_v2` | stellar_or_wd_binary | 215.12 ± 0.11 | 0.936 | 0.674 | 37.1 | 0.666 Ms | 8.3 -> 1.06 | 371.4 | 0.46σ | 0 rows | NEW (SIMBAD: TYC 8176-619-1, *) | [svg](plots/5409048316153889792.svg) |
-| `BH-003` | **GOLD** | `2923950964174723584` | `hunt_sb1_compact` | stellar_or_wd_binary | 140.77 ± 0.05 | 0.037 | 0.798 | - | 1.09 Ms | 13.5 -> 1.24 | 814.4 | 0.37σ | IN NSS | SIMBAD: HD  47579 (SB*) | [svg](plots/2923950964174723584.svg) |
-| `BH-020` | **GOLD** | `3552871134222794880` | `hunt_sb1_compact` | stellar_or_wd_binary | 320.45 ± 0.59 | 0.040 | 0.684 | - | 0.59 Ms | 11.7 -> 1.24 | 486.8 | 0.39σ | IN NSS | NEW | [svg](plots/3552871134222794880.svg) |
-| `BH-001` | **GOLD** | `2282249624284239232` | `hunt_sb1_compact` | hierarchical_triple | 432.71 ± 0.51 | 0.231 | 0.942 | - | 0.529 Ms | 17.3 -> 1.00 | 432.1 | 0.76σ | IN NSS | NEW | [svg](plots/2282249624284239232.svg) |
-| `BH-004` | **GOLD** | `1906892022602372480` | `hunt_v2` | hierarchical_triple | 505.23 ± 1.92 | 0.164 | 0.402 | - | 0.123 Ms | 6.7 -> 1.38 | 328.6 | 0.84σ | 0 rows | NEW (SIMBAD: TYC 2746-2233-1, *) | [svg](plots/1906892022602372480.svg) |
-| `BH-021` | **GOLD** | `5033362304072191872` | `hunt_sb1_compact` | stellar_or_wd_binary | 336.54 ± 0.80 | 0.081 | 0.586 | - | 0.448 Ms | 10.6 -> 1.29 | 314.8 | 0.70σ | IN NSS | NEW | [svg](plots/5033362304072191872.svg) |
-| `BH-005` | **GOLD** | `2106240558825758336` | `hunt_v2` | hierarchical_triple | 827.57 ± 6.30 | 0.385 | 0.334 | - | 0.0545 Ms | 12.7 -> 1.43 | 185.4 | 0.48σ | 0 rows | NEW (SIMBAD: BD+45  2833, PM*) | [svg](plots/2106240558825758336.svg) |
-| `BH-011` | **VERIFIED** | `843829411442724864` | `hunt_sb1_compact` | dark_compact_candidate | 32.14 ± 0.00 | 0.021 | 0.494 | 49.5 | 1.38 Ms | 9.6 -> 1.28 | 497.4 | 0.19σ | IN NSS | SIMBAD: TYC 3827-349-1 (SB*) | [svg](plots/843829411442724864.svg) |
-| `BH-006` | **VERIFIED** | `5406865785567348480` | `hunt_v2` | stellar_or_wd_binary | 529.85 ± 0.60 | 0.978 | 0.855 | 18.5 | 0.218 Ms | 9.6 -> 0.94 | 408.9 | 1.12σ | 0 rows | NEW | [svg](plots/5406865785567348480.svg) |
-| `BH-009` | **VERIFIED** | `4911326821311168768` | `hunt_accel` | stellar_or_wd_binary | 2724.15 ± 69.75 | 0.695 | 10.180 | 6.5 | 0.436 Ms | 68.5 -> 1.30 | 163.9 | 0.24σ | IN NSS | NEW (SIMBAD: HD  10923, PM*) | [svg](plots/4911326821311168768.svg) |
-| `BH-022` | **VERIFIED** | `1949386600828819968` | `hunt_sb1_compact` | stellar_or_wd_binary | 345.44 ± 0.25 | 0.153 | 1.511 | - | 0.745 Ms | 19.2 -> 1.12 | 830.4 | 0.36σ | IN NSS | NEW | [svg](plots/1949386600828819968.svg) |
-| `BH-023` | **VERIFIED** | `1864682733293254016` | `hunt_sb1_compact` | stellar_or_wd_binary | 211.41 ± 0.10 | 0.392 | 0.897 | - | 0.815 Ms | 13.2 -> 1.11 | 730.7 | 0.46σ | IN NSS | NEW (SIMBAD: Gaia DR3 1864682733293254016, *) | [svg](plots/1864682733293254016.svg) |
-| `BH-024` | **VERIFIED** | `1293857493467063168` | `hunt_sb1_compact` | stellar_or_wd_binary | 188.15 ± 0.16 | 0.490 | 0.707 | - | 1.36 Ms | 11.1 -> 1.33 | 466.5 | 0.63σ | IN NSS | SIMBAD: TYC 2560-1313-1 (SB*) | [svg](plots/1293857493467063168.svg) |
-| `BH-030` | **VERIFIED** | `1422607311486149760` | `hunt_unmodeled_rv_astro` | stellar_or_wd_binary | 89.54 ± 0.04 | 0.666 | 0.479 | - | - | 7.1 -> 1.13 | 264.4 | 0.48σ | 0 rows | SIMBAD: AG+58 1091 (SB*) | [svg](plots/1422607311486149760.svg) |
-| `BH-026` | **VERIFIED** | `6569742852554137088` | `hunt_sb1_compact` | dark_compact_candidate | 66.34 ± 0.04 | 0.264 | 0.436 | - | 0.944 Ms | 11.7 -> 1.65 | 238.9 | 2.21σ | IN NSS | NEW | [svg](plots/6569742852554137088.svg) |
-| `BH-007` | **VERIFIED** | `3316078695157768448` | `hunt_sb1_compact` | stellar_or_wd_binary | 1401.37 ± 4.51 | 0.286 | 5.195 | - | 2.22 Ms | 62.6 -> 1.87 | 224.8 | 0.79σ | IN NSS | SIMBAD: BD+01  1148 (**) | [svg](plots/3316078695157768448.svg) |
-| `BH-031` | **VERIFIED** | `620063608185118464` | `hunt_unmodeled_rv_astro` | stellar_or_wd_binary | 364.91 ± 1.25 | 0.612 | 0.558 | - | - | 9.7 -> 0.84 | 220.5 | 0.90σ | 0 rows | NEW (SIMBAD: HD  85747, *) | [svg](plots/620063608185118464.svg) |
-| `BH-008` | **VERIFIED** | `180245178822473344` | `hunt_sb1_compact` | stellar_or_wd_binary | 132.92 ± 0.20 | 0.245 | 0.296 | - | 0.357 Ms | 4.1 -> 1.12 | 174.7 | 0.75σ | IN NSS | NEW (SIMBAD: Gaia DR3 180245178822473344, *) | [svg](plots/180245178822473344.svg) |
-| `BH-025` | **VERIFIED** | `2259369440143024128` | `hunt_sb1_compact` | dark_compact_candidate | 52.94 ± 0.03 | 0.565 | 0.323 | - | 1.28 Ms | 5.0 -> 1.13 | 169.9 | 1.04σ | IN NSS | NEW | [svg](plots/2259369440143024128.svg) |
-| `BH-012` | **VERIFIED** | `1092115045554263296` | `hunt_dark` | stellar_or_wd_binary | 2228.50 ± 232.98 | 0.582 | 5.604 | - | 0.244 Ms | 35.0 -> 1.58 | 163.3 | 0.69σ | 0 rows | NEW (SIMBAD: V* KO UMa, gD*) | [svg](plots/1092115045554263296.svg) |
-| `BH-013` | **VERIFIED** | `236674348946904192` | `hunt_sb1_compact` | hierarchical_triple | 342.98 ± 2.18 | 0.194 | 0.206 | - | 0.703 Ms | 3.2 -> 1.08 | 94.0 | 0.74σ | IN NSS | NEW (SIMBAD: HD 275461, *) | [svg](plots/236674348946904192.svg) |
-| `BH-010` | **VERIFIED** | `2085303692775557120` | `hunt_sb1_compact` | hierarchical_triple | 38.05 ± 0.02 | 0.332 | 0.116 | - | 0.688 Ms | 4.1 -> 1.11 | 86.1 | 1.16σ | IN NSS | NEW (SIMBAD: TYC 3558-1365-1, *) | [svg](plots/2085303692775557120.svg) |
-| `BH-017` | **PROVISIONAL** | `4009121799224513280` | `candidates` | stellar_or_wd_binary | 3246.80 ± 624.41 | 0.581 | 6.264 | 5.9 | - | 30.1 -> 2.88 | 129.7 | 1.31σ | 0 rows | NEW | [svg](plots/4009121799224513280.svg) |
-| `BH-014` | **PROVISIONAL** | `5308601194447335296` | `hunt_sb1_compact` | stellar_or_wd_binary | 888.09 ± 1.40 | 0.222 | 2.272 | - | 0.665 Ms | 46.8 -> 2.13 | 529.2 | 0.47σ | IN NSS | NEW (SIMBAD: TYC 8598-126-1, *) | [svg](plots/5308601194447335296.svg) |
-| `BH-027` | **PROVISIONAL** | `5257513176953227648` | `hunt_sb1_compact` | stellar_or_wd_binary | 1170.90 ± 1.24 | 0.678 | 7.221 | - | 1.45 Ms | 96.2 -> 2.89 | 515.3 | 0.51σ | IN NSS | NEW (SIMBAD: HD  85655, PM*) | [svg](plots/5257513176953227648.svg) |
-| `BH-018` | **PROVISIONAL** | `4883510895115548928` | `hunt_sb1_compact` | stellar_or_wd_binary | 1775.78 ± 24.81 | 0.402 | 2.041 | - | 0.405 Ms | 36.9 -> 1.29 | 456.1 | 2.81σ | IN NSS | SIMBAD: Gaia DR3 4883510895115548928 (EB*) | [svg](plots/4883510895115548928.svg) |
-| `BH-015` | **PROVISIONAL** | `4478420918484111360` | `hunt_sb1_compact` | stellar_or_wd_binary | 385.63 ± 0.75 | 0.392 | 1.990 | - | 1.58 Ms | 26.8 -> 2.60 | 333.1 | 0.47σ | IN NSS | SIMBAD: HD 169689 (SB*) | [svg](plots/4478420918484111360.svg) |
-| `BH-016` | **PROVISIONAL** | `2633584305645296768` | `hunt_exoplanet` | stellar_or_wd_binary | 21.23 ± 0.00 | 0.515 | 1.761 | - | 0.67 Ms | 23.5 -> 2.68 | 300.2 | 1.09σ | 0 rows | SIMBAD: *  96 Aqr (SB*) | [svg](plots/2633584305645296768.svg) |
-| `BH-019` | **PROVISIONAL** | `1977099276019785984` | `hunt_sb1_compact` | stellar_or_wd_binary | 265.47 ± 0.74 | 0.346 | 0.468 | - | 0.46 Ms | 8.4 -> 2.80 | 207.4 | 0.62σ | IN NSS | SIMBAD: Gaia DR3 1977099276019785984 (EB*) | [svg](plots/1977099276019785984.svg) |
-| `BH-028` | **PROVISIONAL** | `5518145394599285248` | `hunt_sb1_compact` | stellar_or_wd_binary | 54.16 ± 0.03 | 0.112 | 0.524 | - | 2.77 Ms | 19.0 -> 2.27 | 184.5 | 0.82σ | IN NSS | NEW (SIMBAD: CD-48  3202, *) | [svg](plots/5518145394599285248.svg) |
+| Desig | Tier | Source ID | Niche | Class | P (d) | e | a0 (mas) | K1 (km/s) | M2 | TUWE | dBIC_j | LOTO | NSS | Literature |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---|---:|---:|---|---|
+| `BH-029` | **GOLD** | `2919620228391326464` | `hunt_unmodeled_rv_astro` | stellar_or_wd_binary | 416.59 ± 0.30 | 0.002 | 0.972 | 1.7 | - | 16.0 -> 1.18 | 525.8 | 0.44σ | 0 rows | SIMBAD: HD  48338 (SB*) |
+| `BH-002` | **GOLD** | `5409048316153889792` | `hunt_v2` | stellar_or_wd_binary | 215.12 ± 0.11 | 0.936 | 0.674 | 37.1 | 0.666 Ms | 8.3 -> 1.06 | 371.4 | 0.46σ | 0 rows | NEW (SIMBAD: TYC 8176-619-1, *) |
+| `BH-003` | **GOLD** | `2923950964174723584` | `hunt_sb1_compact` | stellar_or_wd_binary | 140.77 ± 0.05 | 0.037 | 0.798 | - | 1.09 Ms | 13.5 -> 1.24 | 814.4 | 0.37σ | IN NSS | SIMBAD: HD  47579 (SB*) |
+| `BH-020` | **GOLD** | `3552871134222794880` | `hunt_sb1_compact` | stellar_or_wd_binary | 320.45 ± 0.59 | 0.040 | 0.684 | - | 0.59 Ms | 11.7 -> 1.24 | 486.8 | 0.39σ | IN NSS | NEW |
+| `BH-001` | **GOLD** | `2282249624284239232` | `hunt_sb1_compact` | hierarchical_triple | 432.71 ± 0.51 | 0.231 | 0.942 | - | 0.529 Ms | 17.3 -> 1.00 | 432.1 | 0.76σ | IN NSS | NEW |
+| `BH-004` | **GOLD** | `1906892022602372480` | `hunt_v2` | hierarchical_triple | 505.23 ± 1.92 | 0.164 | 0.402 | - | 0.123 Ms | 6.7 -> 1.38 | 328.6 | 0.84σ | 0 rows | NEW (SIMBAD: TYC 2746-2233-1, *) |
+| `BH-021` | **GOLD** | `5033362304072191872` | `hunt_sb1_compact` | stellar_or_wd_binary | 336.54 ± 0.80 | 0.081 | 0.586 | - | 0.448 Ms | 10.6 -> 1.29 | 314.8 | 0.70σ | IN NSS | NEW |
+| `BH-005` | **GOLD** | `2106240558825758336` | `hunt_v2` | hierarchical_triple | 827.57 ± 6.30 | 0.385 | 0.334 | - | 0.0545 Ms | 12.7 -> 1.43 | 185.4 | 0.48σ | 0 rows | NEW (SIMBAD: BD+45  2833, PM*) |
+| `BH-011` | **VERIFIED** | `843829411442724864` | `hunt_sb1_compact` | dark_compact_candidate | 32.14 ± 0.00 | 0.021 | 0.494 | 49.5 | 1.38 Ms | 9.6 -> 1.28 | 497.4 | 0.19σ | IN NSS | SIMBAD: TYC 3827-349-1 (SB*) |
+| `BH-006` | **VERIFIED** | `5406865785567348480` | `hunt_v2` | stellar_or_wd_binary | 529.85 ± 0.60 | 0.978 | 0.855 | 18.5 | 0.218 Ms | 9.6 -> 0.94 | 408.9 | 1.12σ | 0 rows | NEW |
+| `BH-009` | **VERIFIED** | `4911326821311168768` | `hunt_accel` | stellar_or_wd_binary | 2724.15 ± 69.75 | 0.695 | 10.180 | 6.5 | 0.436 Ms | 68.5 -> 1.30 | 163.9 | 0.24σ | IN NSS | NEW (SIMBAD: HD  10923, PM*) |
+| `BH-022` | **VERIFIED** | `1949386600828819968` | `hunt_sb1_compact` | stellar_or_wd_binary | 345.44 ± 0.25 | 0.153 | 1.511 | - | 0.745 Ms | 19.2 -> 1.12 | 830.4 | 0.36σ | IN NSS | NEW |
+| `BH-023` | **VERIFIED** | `1864682733293254016` | `hunt_sb1_compact` | stellar_or_wd_binary | 211.41 ± 0.10 | 0.392 | 0.897 | - | 0.815 Ms | 13.2 -> 1.11 | 730.7 | 0.46σ | IN NSS | NEW (SIMBAD: Gaia DR3 1864682733293254016, *) |
+| `BH-024` | **VERIFIED** | `1293857493467063168` | `hunt_sb1_compact` | stellar_or_wd_binary | 188.15 ± 0.16 | 0.490 | 0.707 | - | 1.36 Ms | 11.1 -> 1.33 | 466.5 | 0.63σ | IN NSS | SIMBAD: TYC 2560-1313-1 (SB*) |
+| `BH-030` | **VERIFIED** | `1422607311486149760` | `hunt_unmodeled_rv_astro` | stellar_or_wd_binary | 89.54 ± 0.04 | 0.666 | 0.479 | - | - | 7.1 -> 1.13 | 264.4 | 0.48σ | 0 rows | SIMBAD: AG+58 1091 (SB*) |
+| `BH-026` | **VERIFIED** | `6569742852554137088` | `hunt_sb1_compact` | dark_compact_candidate | 66.34 ± 0.04 | 0.264 | 0.436 | - | 0.944 Ms | 11.7 -> 1.65 | 238.9 | 2.21σ | IN NSS | NEW |
+| `BH-007` | **VERIFIED** | `3316078695157768448` | `hunt_sb1_compact` | stellar_or_wd_binary | 1401.37 ± 4.51 | 0.286 | 5.195 | - | 2.22 Ms | 62.6 -> 1.87 | 224.8 | 0.79σ | IN NSS | SIMBAD: BD+01  1148 (**) |
+| `BH-031` | **VERIFIED** | `620063608185118464` | `hunt_unmodeled_rv_astro` | stellar_or_wd_binary | 364.91 ± 1.25 | 0.612 | 0.558 | - | - | 9.7 -> 0.84 | 220.5 | 0.90σ | 0 rows | NEW (SIMBAD: HD  85747, *) |
+| `BH-008` | **VERIFIED** | `180245178822473344` | `hunt_sb1_compact` | stellar_or_wd_binary | 132.92 ± 0.20 | 0.245 | 0.296 | - | 0.357 Ms | 4.1 -> 1.12 | 174.7 | 0.75σ | IN NSS | NEW (SIMBAD: Gaia DR3 180245178822473344, *) |
+| `BH-025` | **VERIFIED** | `2259369440143024128` | `hunt_sb1_compact` | dark_compact_candidate | 52.94 ± 0.03 | 0.565 | 0.323 | - | 1.28 Ms | 5.0 -> 1.13 | 169.9 | 1.04σ | IN NSS | NEW |
+| `BH-012` | **VERIFIED** | `1092115045554263296` | `hunt_dark` | stellar_or_wd_binary | 2228.50 ± 232.98 | 0.582 | 5.604 | - | 0.244 Ms | 35.0 -> 1.58 | 163.3 | 0.69σ | 0 rows | NEW (SIMBAD: V* KO UMa, gD*) |
+| `BH-013` | **VERIFIED** | `236674348946904192` | `hunt_sb1_compact` | hierarchical_triple | 342.98 ± 2.18 | 0.194 | 0.206 | - | 0.703 Ms | 3.2 -> 1.08 | 94.0 | 0.74σ | IN NSS | NEW (SIMBAD: HD 275461, *) |
+| `BH-010` | **VERIFIED** | `2085303692775557120` | `hunt_sb1_compact` | hierarchical_triple | 38.05 ± 0.02 | 0.332 | 0.116 | - | 0.688 Ms | 4.1 -> 1.11 | 86.1 | 1.16σ | IN NSS | NEW (SIMBAD: TYC 3558-1365-1, *) |
+| `BH-017` | **PROVISIONAL** | `4009121799224513280` | `candidates` | stellar_or_wd_binary | 3246.80 ± 624.41 | 0.581 | 6.264 | 5.9 | - | 30.1 -> 2.88 | 129.7 | 1.31σ | 0 rows | NEW |
+| `BH-014` | **PROVISIONAL** | `5308601194447335296` | `hunt_sb1_compact` | stellar_or_wd_binary | 888.09 ± 1.40 | 0.222 | 2.272 | - | 0.665 Ms | 46.8 -> 2.13 | 529.2 | 0.47σ | IN NSS | NEW (SIMBAD: TYC 8598-126-1, *) |
+| `BH-027` | **PROVISIONAL** | `5257513176953227648` | `hunt_sb1_compact` | stellar_or_wd_binary | 1170.90 ± 1.24 | 0.678 | 7.221 | - | 1.45 Ms | 96.2 -> 2.89 | 515.3 | 0.51σ | IN NSS | NEW (SIMBAD: HD  85655, PM*) |
+| `BH-018` | **PROVISIONAL** | `4883510895115548928` | `hunt_sb1_compact` | stellar_or_wd_binary | 1775.78 ± 24.81 | 0.402 | 2.041 | - | 0.405 Ms | 36.9 -> 1.29 | 456.1 | 2.81σ | IN NSS | SIMBAD: Gaia DR3 4883510895115548928 (EB*) |
+| `BH-015` | **PROVISIONAL** | `4478420918484111360` | `hunt_sb1_compact` | stellar_or_wd_binary | 385.63 ± 0.75 | 0.392 | 1.990 | - | 1.58 Ms | 26.8 -> 2.60 | 333.1 | 0.47σ | IN NSS | SIMBAD: HD 169689 (SB*) |
+| `BH-016` | **PROVISIONAL** | `2633584305645296768` | `hunt_exoplanet` | stellar_or_wd_binary | 21.23 ± 0.00 | 0.515 | 1.761 | - | 0.67 Ms | 23.5 -> 2.68 | 300.2 | 1.09σ | 0 rows | SIMBAD: *  96 Aqr (SB*) |
+| `BH-019` | **PROVISIONAL** | `1977099276019785984` | `hunt_sb1_compact` | stellar_or_wd_binary | 265.47 ± 0.74 | 0.346 | 0.468 | - | 0.46 Ms | 8.4 -> 2.80 | 207.4 | 0.62σ | IN NSS | SIMBAD: Gaia DR3 1977099276019785984 (EB*) |
+| `BH-028` | **PROVISIONAL** | `5518145394599285248` | `hunt_sb1_compact` | stellar_or_wd_binary | 54.16 ± 0.03 | 0.112 | 0.524 | - | 2.77 Ms | 19.0 -> 2.27 | 184.5 | 0.82σ | IN NSS | NEW (SIMBAD: CD-48  3202, *) |
 
 ## Rejected Candidates
 

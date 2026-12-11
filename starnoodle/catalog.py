@@ -1188,7 +1188,14 @@ class DiscoveryCatalog:
                     bp_rp=_float_or_none(sp.get("bp_rp") or meta.get("bp_rp")),
                     logg=_float_or_none(sp.get("logg_gspphot")),
                     e_sb1=_float_or_none(meta.get("sb1_eccentricity") or sb1_meta.get("eccentricity")),
+                    phot_g_mean_mag=_float_or_none(sp.get("phot_g_mean_mag") or meta.get("phot_g_mean_mag")),
+                    parallax_gaia=_float_or_none(sp.get("parallax") or meta.get("parallax")),
+                    parallax_error_gaia=_float_or_none(sp.get("parallax_error")),
+                    ag_gspphot=_float_or_none(sp.get("ag_gspphot")),
+                    ebpminrp_gspphot=_float_or_none(sp.get("ebpminrp_gspphot")),
+                    posterior=post if isinstance(post, dict) and post else None,
                     include_multiwavelength=True,
+                    include_extended_pillars=True,
                     base_classification=str(r.get("classification")) if r.get("classification") else None,
                 )
                 counts[rep.overall_status] = counts.get(rep.overall_status, 0) + 1

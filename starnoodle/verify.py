@@ -21,10 +21,16 @@ from starnoodle.solvers.astrometry import (
     single_star_columns,
     transit_normal_points,
 )
+from starnoodle.solvers.kepler import thiele_innes
+from starnoodle.solvers.radial_velocity import JointOrbitResult
 
 # Gaia scanning-law precession (63.0 d) harmonics and Earth-orbit aliases.
 STRICT_ALIAS_PERIODS = (31.5, 63.0)
 WARN_ALIAS_PERIODS = (31.5, 63.0, 126.0, 189.0, 182.625, 365.25)
+
+# Empirical Pecaut & Mamajek (2013/2022) single-star main-sequence CMD locus.
+_MS_BPRP = np.array([0.00, 0.25, 0.50, 0.70, 0.85, 1.00, 1.25, 1.50, 1.80, 2.10, 2.40, 2.75, 3.10, 3.50], dtype=float)
+_MS_MG = np.array([1.45, 2.35, 3.25, 4.10, 4.75, 5.45, 6.45, 7.35, 8.40, 9.45, 10.55, 11.70, 12.80, 14.00], dtype=float)
 
 
 @dataclass
@@ -174,30 +180,39 @@ def check_scan_angle_psf(
     n = len(w)
     dbic_vs_scan2 = (chi2_blend - chi2_res0) - 5.0 * float(np.log(max(n, 2)))
 
+    # Rayleigh scan-angle uniformity R_{2*psi} = |(1/N) * sum exp(i * 2 * psi_k)|.
+    rayleigh_r2psi = float(np.abs(np.mean(np.exp(2j * psi)))) if len(psi) > 0 else 0.0
+
     ipd_val = float(ipd_harmonic) if ipd_harmonic is not None and np.isfinite(ipd_harmonic) else None
-    if dbic_vs_scan2 < 15.0 or dchi2_res_scan2 > 15.0:
+    if dbic_vs_scan2 < 15.0 or dchi2_res_scan2 > 15.0 or rayleigh_r2psi >= 0.85:
         status = "FAIL"
-    elif dchi2_res_scan2 > 9.0 or r2_orb_scan2 > 0.40 or (ipd_val is not None and ipd_val >= 0.10):
+    elif (
+        dchi2_res_scan2 > 9.0
+        or r2_orb_scan2 > 0.40
+        or rayleigh_r2psi >= 0.70
+        or (ipd_val is not None and ipd_val >= 0.10)
+    ):
         status = "WARN"
     else:
         status = "PASS"
 
     detail = (
         f"dBIC(orb vs cos2psi)={dbic_vs_scan2:+.1f}, "
-        f"dchi2_res={dchi2_res_scan2:.1f}, R2_orb={r2_orb_scan2:.2f}"
+        f"dchi2_res={dchi2_res_scan2:.1f}, R2_orb={r2_orb_scan2:.2f}, R2psi={rayleigh_r2psi:.3f}"
         + (f", ipd_harm={ipd_val:.3f}" if ipd_val is not None else "")
     )
     return VerificationCheck(
         name="scan_angle_psf",
-        label="Scan-Angle PSF Ellipticity Test",
+        label="Scan-Angle PSF Ellipticity & Coverage",
         status=status,
         value=round(dbic_vs_scan2, 2),
-        threshold="dBIC >= 15, dchi2_res <= 15",
+        threshold="dBIC >= 15, dchi2_res <= 15, R2psi < 0.85",
         detail=detail,
         metrics={
             "dbic_vs_scan2": round(dbic_vs_scan2, 3),
             "dchi2_res_scan2": round(dchi2_res_scan2, 3),
             "r2_orb_scan2": round(r2_orb_scan2, 4),
+            "rayleigh_r2psi": round(rayleigh_r2psi, 4),
             "ipd_harmonic": round(ipd_val, 4) if ipd_val is not None else None,
         },
     )
@@ -746,6 +761,211 @@ def check_multiwavelength_sed_var(
     )
 
 
+def _worst_status(*statuses: str) -> str:
+    rank = {"PASS": 0, "WARN": 1, "FAIL": 2}
+    return max(statuses, key=lambda s: rank.get(s, 0))
+
+
+def check_rv_astro_consistency(
+    result: OrbitResult,
+    *,
+    sb1_period: float | None = None,
+    sb1_ecc: float | None = None,
+    sb1_omega_deg: float | None = None,
+) -> VerificationCheck:
+    """Pillar 9: Cross-check astrometric elements against Gaia SB1 and/or epoch radial velocities."""
+    p_sb1 = _opt_float(sb1_period)
+    e_sb1 = _opt_float(sb1_ecc)
+    w_sb1 = _opt_float(sb1_omega_deg)
+    has_sb1 = p_sb1 is not None and p_sb1 > 0.0
+    has_rv = isinstance(result, JointOrbitResult) and result.n_rv > 0
+
+    if not has_sb1 and not has_rv:
+        return VerificationCheck(
+            name="rv_astro_consistency",
+            label="RV & SB1 Orbit Consistency",
+            status="PASS",
+            value="N/A",
+            threshold="|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+            detail="Astrometry-only orbit; no RV or SB1 cross-check available",
+            metrics={},
+        )
+
+    statuses: list[str] = ["PASS"]
+    parts: list[str] = []
+    metrics: dict[str, Any] = {}
+    val_out: float | str = "OK"
+
+    if has_sb1 and p_sb1 is not None:
+        dp_rel = abs(float(result.period) - p_sb1) / p_sb1
+        metrics["sb1_dp_rel"] = round(dp_rel, 5)
+        de_val: float | None = None
+        if e_sb1 is not None:
+            de_val = abs(float(result.eccentricity) - e_sb1)
+            metrics["sb1_de"] = round(de_val, 4)
+            val_out = round(de_val, 4)
+        else:
+            val_out = round(dp_rel, 4)
+        if w_sb1 is not None and float(result.eccentricity) > 0.15:
+            diff_w = abs(float(result.arg_periastron) - w_sb1) % 180.0
+            domega = min(diff_w, 180.0 - diff_w)
+            metrics["sb1_domega_deg"] = round(domega, 2)
+
+        if dp_rel > 0.15 or (de_val is not None and de_val > 0.35):
+            statuses.append("FAIL")
+        elif dp_rel > 0.05 or (de_val is not None and de_val > 0.20):
+            statuses.append("WARN")
+
+        sb1_str = f"SB1 dP/P={100.0 * dp_rel:.2f}%"
+        if de_val is not None:
+            sb1_str += f", |de|={de_val:.3f}"
+        parts.append(sb1_str)
+
+    if isinstance(result, JointOrbitResult) and result.n_rv > 0:
+        rv_dbic = float(result.rv_dbic_vs_const)
+        k1 = float(result.semi_amplitude_kms)
+        rv_rms = float(result.rv_rms_kms)
+        rv_ratio = rv_rms / k1 if k1 > 1e-9 else float("inf")
+        metrics["rv_dbic_vs_const"] = round(rv_dbic, 2)
+        metrics["rv_rms_over_k1"] = round(rv_ratio, 4) if np.isfinite(rv_ratio) else None
+        metrics["n_rv"] = int(result.n_rv)
+        if not has_sb1:
+            val_out = round(rv_ratio, 3) if np.isfinite(rv_ratio) else round(rv_dbic, 1)
+
+        if rv_dbic < 0.0 or (rv_ratio > 1.0 and rv_dbic < 10.0):
+            statuses.append("FAIL")
+        elif rv_ratio > 0.50 or rv_dbic < 10.0:
+            statuses.append("WARN")
+        parts.append(f"RV(n={result.n_rv}) dBIC={rv_dbic:+.1f}, rms/K1={rv_ratio:.2f}")
+
+    status = _worst_status(*statuses)
+    return VerificationCheck(
+        name="rv_astro_consistency",
+        label="RV & SB1 Orbit Consistency",
+        status=status,
+        value=val_out,
+        threshold="|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+        detail="; ".join(parts),
+        metrics=metrics,
+    )
+
+
+def check_cmd_and_degeneracy(
+    result: OrbitResult,
+    *,
+    phot_g_mean_mag: float | None = None,
+    parallax_gaia: float | None = None,
+    parallax_error_gaia: float | None = None,
+    bp_rp: float | None = None,
+    ag_gspphot: float | None = None,
+    ebpminrp_gspphot: float | None = None,
+    logg: float | None = None,
+    posterior: dict[str, Any] | None = None,
+    ess: float | None = None,
+) -> VerificationCheck:
+    """Pillar 10: CMD binary-sequence lift and parallax-orbit degeneracy check."""
+    statuses: list[str] = ["PASS"]
+    parts: list[str] = []
+    metrics: dict[str, Any] = {}
+
+    # Sub-check A: CMD binary-sequence lift against Pecaut & Mamajek single-star MS locus.
+    g_mag = _opt_float(phot_g_mean_mag)
+    plx_g = _opt_float(parallax_gaia if parallax_gaia is not None else result.parallax)
+    bprp = _opt_float(bp_rp)
+    ag = _opt_float(ag_gspphot) or 0.0
+    ebr_raw = _opt_float(ebpminrp_gspphot)
+    ebr = ebr_raw if ebr_raw is not None else (ag / 1.89)
+    logg_f = _opt_float(logg)
+
+    delta_mg: float | None = None
+    if g_mag is not None and plx_g is not None and plx_g > 0.0 and bprp is not None:
+        mg0 = g_mag + 5.0 * float(np.log10(plx_g / 100.0)) - ag
+        bprp0 = bprp - ebr
+        is_wd = mg0 > 10.0 + 2.6 * bprp0 and bprp0 < 1.5 and mg0 > 9.5
+        if not is_wd and 0.0 <= bprp0 <= 3.5 and (logg_f is None or logg_f >= 3.8):
+            mg_ms = float(np.interp(bprp0, _MS_BPRP, _MS_MG))
+            delta_mg = mg0 - mg_ms
+            metrics["cmd_delta_mg"] = round(delta_mg, 3)
+            metrics["cmd_bp_rp0"] = round(bprp0, 3)
+            metrics["cmd_mg0"] = round(mg0, 3)
+            if logg_f is not None and logg_f >= 4.25 and delta_mg < -0.55:
+                statuses.append("WARN")
+            parts.append(f"dM_G={delta_mg:+.2f} mag")
+
+    # Sub-check B: Parallax-orbit degeneracy (posterior correlation, sigma inflation, 1-yr alias).
+    corr_plx_a0: float | None = None
+    if isinstance(posterior, dict):
+        pnames = posterior.get("param_names")
+        cmat = posterior.get("correlation_matrix")
+        if isinstance(pnames, list) and isinstance(cmat, list) and "parallax" in pnames and "semi_major_axis" in pnames:
+            i_p = pnames.index("parallax")
+            i_a = pnames.index("semi_major_axis")
+            if i_p < len(cmat) and i_a < len(cmat[i_p]):
+                c_val = _opt_float(cmat[i_p][i_a])
+                if c_val is not None:
+                    corr_plx_a0 = abs(c_val)
+                    metrics["corr_plx_a0"] = round(corr_plx_a0, 4)
+
+    plx_err_g = _opt_float(parallax_error_gaia)
+    plx_err_ratio: float | None = None
+    if plx_err_g is not None and plx_err_g > 0.0 and np.isfinite(result.parallax_error):
+        plx_err_ratio = float(result.parallax_error) / plx_err_g
+        metrics["plx_err_ratio"] = round(plx_err_ratio, 3)
+
+    yr_frac = abs(float(result.period) - 365.25) / 365.25
+    inc_err = float(result.inclination_error) if np.isfinite(result.inclination_error) else 0.0
+    is_astro_only = not (isinstance(result, JointOrbitResult) and result.n_rv > 0)
+    ess_f = _opt_float(ess)
+    metrics["one_year_frac"] = round(yr_frac, 4)
+
+    one_yr_degenerate = (
+        is_astro_only
+        and yr_frac < 0.02
+        and (
+            inc_err > 45.0
+            or (plx_err_ratio is not None and plx_err_ratio > 3.5)
+            or (ess_f is not None and ess_f < 100.0)
+        )
+    )
+    if (
+        (corr_plx_a0 is not None and corr_plx_a0 > 0.85)
+        or (plx_err_ratio is not None and plx_err_ratio > 5.0)
+        or one_yr_degenerate
+    ):
+        statuses.append("FAIL")
+    elif (
+        (corr_plx_a0 is not None and corr_plx_a0 > 0.70)
+        or (plx_err_ratio is not None and plx_err_ratio > 3.5)
+        or (is_astro_only and yr_frac < 0.02)
+    ):
+        statuses.append("WARN")
+
+    if corr_plx_a0 is not None:
+        parts.append(f"|corr(plx,a0)|={corr_plx_a0:.2f}")
+    if plx_err_ratio is not None:
+        parts.append(f"sig_plx_ratio={plx_err_ratio:.2f}x")
+    if is_astro_only and yr_frac < 0.02:
+        parts.append(f"1yr_dist={100.0 * yr_frac:.2f}% (sig_i={inc_err:.1f}deg)")
+
+    status = _worst_status(*statuses)
+    val_out: float | str = (
+        round(plx_err_ratio, 2)
+        if plx_err_ratio is not None
+        else (
+            round(corr_plx_a0, 3) if corr_plx_a0 is not None else (round(delta_mg, 2) if delta_mg is not None else "OK")
+        )
+    )
+    return VerificationCheck(
+        name="cmd_and_degeneracy",
+        label="CMD Binary-Lift & Parallax Degeneracy",
+        status=status,
+        value=val_out,
+        threshold="|corr| <= 0.85, sig_plx_ratio <= 5x, no 1yr degen",
+        detail="; ".join(parts) if parts else "No CMD or parallax-orbit degeneracy detected",
+        metrics=metrics,
+    )
+
+
 def verify_discovery(
     df_astro: pd.DataFrame,
     result: OrbitResult,
@@ -755,6 +975,7 @@ def verify_discovery(
     ipd_harmonic: float | None = None,
     rv_confirmed: bool = False,
     sb1_period: float | None = None,
+    sb1_omega_deg: float | None = None,
     m1: float | None = None,
     m2_dyn: float | None = None,
     dilution_ratio: float | None = None,
@@ -767,10 +988,17 @@ def verify_discovery(
     bp_rp: float | None = None,
     logg: float | None = None,
     e_sb1: float | None = None,
+    phot_g_mean_mag: float | None = None,
+    parallax_gaia: float | None = None,
+    parallax_error_gaia: float | None = None,
+    ag_gspphot: float | None = None,
+    ebpminrp_gspphot: float | None = None,
+    posterior: dict[str, Any] | None = None,
     include_multiwavelength: bool = False,
+    include_extended_pillars: bool = False,
     base_classification: str | None = None,
 ) -> VerificationReport:
-    """Run all 7 (or 8 with multi-wavelength) verification pillars on an orbit fit."""
+    """Run 7, 8, or all 10 verification pillars on an astrometric/triple/joint orbit fit."""
     if {"t", "w", "err", "theta"}.issubset(df_astro.columns) and "transit_id" not in df_astro.columns:
         dt = df_astro.copy()
     else:
@@ -809,6 +1037,27 @@ def verify_discovery(
         )
         checks.append(c8)
 
+    if include_extended_pillars or include_multiwavelength:
+        c9 = check_rv_astro_consistency(
+            result,
+            sb1_period=sb1_period,
+            sb1_ecc=e_sb1,
+            sb1_omega_deg=sb1_omega_deg,
+        )
+        c10 = check_cmd_and_degeneracy(
+            result,
+            phot_g_mean_mag=phot_g_mean_mag,
+            parallax_gaia=parallax_gaia,
+            parallax_error_gaia=parallax_error_gaia,
+            bp_rp=bp_rp,
+            ag_gspphot=ag_gspphot,
+            ebpminrp_gspphot=ebpminrp_gspphot,
+            logg=logg,
+            posterior=posterior,
+            ess=ess,
+        )
+        checks.extend([c9, c10])
+
     n_pass = sum(1 for c in checks if c.status == "PASS")
     n_warn = sum(1 for c in checks if c.status == "WARN")
     n_fail = sum(1 for c in checks if c.status == "FAIL")
@@ -833,7 +1082,7 @@ def generate_adversarial_datasets(
     *,
     seed: int = 202607,
 ) -> dict[str, tuple[pd.DataFrame, str]]:
-    """Build 4 synthetic adversarial false-positive transit tables on a real Gaia cadence."""
+    """Build 6 synthetic adversarial false-positive transit tables on a real Gaia cadence."""
     rng = np.random.default_rng(seed)
     t = dt_template["t"].values.astype(float)
     theta = dt_template["theta"].values.astype(float)
@@ -842,8 +1091,10 @@ def generate_adversarial_datasets(
     true_base = np.array([0.0, 0.0, 3.0, 5.0, -4.0], dtype=float)
     w_base = base_cols @ true_base
 
-    def _make_df(w_vals: np.ndarray) -> pd.DataFrame:
+    def _make_df(w_vals: np.ndarray, *, custom_theta: np.ndarray | None = None) -> pd.DataFrame:
         out = dt_template.copy()
+        if custom_theta is not None:
+            out["theta"] = custom_theta
         out["w"] = w_vals
         out["err"] = err
         return out
@@ -872,11 +1123,29 @@ def generate_adversarial_datasets(
         + rng.normal(0.0, err)
     )
 
+    # 5. 1-year parallax-orbit alias (P = 365.25 d, e = 0.05, nearly face-on i = 172 deg).
+    ti_1yr = thiele_innes(0.45, 172.0, 40.0, 80.0)
+    mat_1yr = design(dt_template, 365.25, 0.05, 100.0, base=base_cols)
+    w_1yr = mat_1yr @ np.concatenate([true_base, ti_1yr]) + rng.normal(0.0, err)
+
+    # 6. One-sided scan-angle coverage (all transits confined within [-12 deg, +12 deg], R_2psi ~ 0.96).
+    theta_1d = rng.uniform(np.radians(-12.0), np.radians(12.0), size=len(dt_template))
+    dt_1d_tmp = _make_df(w_base, custom_theta=theta_1d)
+    base_1d = single_star_columns(dt_1d_tmp)
+    ti_1d = thiele_innes(0.40, 65.0, 30.0, 75.0)
+    mat_1d = design(dt_1d_tmp, 220.0, 0.25, 50.0, base=base_1d)
+    w_1d = mat_1d @ np.concatenate([true_base, ti_1d]) + rng.normal(0.0, err)
+
     return {
         "cos2psi_psf_blend": (_make_df(w_cos2), "Elliptical PSF / unresolved blend cos(2*psi) artifact"),
         "precession_63d_alias": (_make_df(w_prec), "Gaia 63.0 d scanning-law precession alias"),
         "single_epoch_glitch": (_make_df(w_glitch), "Single-transit catastrophic astrometric glitch"),
         "unmodeled_secular_drift": (_make_df(w_drift), "Unmodeled quadratic+cubic secular acceleration drift"),
+        "one_year_parallax_alias": (_make_df(w_1yr), "1-year parallactic-orbit degeneracy (P=365.25 d, face-on)"),
+        "one_sided_scan_angle": (
+            _make_df(w_1d, custom_theta=theta_1d),
+            "One-sided scan-angle coverage (R_2psi >= 0.85)",
+        ),
     }
 
 
@@ -885,7 +1154,7 @@ def run_adversarial_stress_test(
     *,
     seed: int = 202607,
 ) -> dict[str, Any]:
-    """Fit and verify all 4 synthetic adversarial false positives; all 4 must FAIL."""
+    """Fit and verify all 6 synthetic adversarial false positives; all 6 must FAIL."""
     datasets = generate_adversarial_datasets(dt_template, seed=seed)
     cases: list[dict[str, Any]] = []
     n_rejected = 0
@@ -896,7 +1165,9 @@ def run_adversarial_stress_test(
             res,
             neighbor_data={"blend_risk": "NONE", "n_neighbors": 0, "neighbors": []},
             nss_data={"publication_status": "UNMODELED"},
+            parallax_error_gaia=0.015,
             alias_dbic=100.0,
+            include_extended_pillars=True,
         )
         failed_pillars = [c.name for c in rep.checks if c.status == "FAIL"]
         rejected = rep.overall_status == "FAIL"

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-11T20:36:56Z",
+  "generated_utc": "2026-12-11T21:21:26Z",
   "software": {
     "name": "starnoodle",
     "version": "0.1.0",
@@ -112,8 +112,8 @@
     "n_discoveries": 31,
     "verification_summary": {
       "PASS": 12,
-      "WARN": 15,
-      "FAIL": 4
+      "WARN": 12,
+      "FAIL": 7
     },
     "systematics": {
       "parallax_zero_point_mas": -0.017,

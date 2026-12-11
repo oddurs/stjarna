@@ -168,6 +168,17 @@ def build_astropy_table(discoveries: list[dict[str, Any]]) -> Table:
         else:
             fm_sys.append(np.nan)
 
+    def _check_metric(row: dict[str, Any], check_name: str, metric_key: str) -> float:
+        ver = row.get("verification")
+        if not isinstance(ver, dict):
+            return np.nan
+        for chk in ver.get("checks") or []:
+            if isinstance(chk, dict) and chk.get("name") == check_name:
+                val = (chk.get("metrics") or {}).get(metric_key)
+                if val is not None and np.isfinite(float(val)):
+                    return float(val)
+        return np.nan
+
     table = Table(
         [
             _col_str([str(r["source_id"]) for r in discoveries], name="source_id", ucd="meta.id;meta.main"),
@@ -326,6 +337,27 @@ def build_astropy_table(discoveries: list[dict[str, Any]]) -> Table:
                 name="is_eb",
                 meta={"ucd": "meta.code"},
             ),
+            Column(
+                np.array([_check_metric(r, "scan_angle_psf", "rayleigh_r2psi") for r in discoveries], dtype=float),
+                name="rayleigh_r2psi",
+                meta={"ucd": "stat.fit.goodness"},
+            ),
+            Column(
+                np.array([_check_metric(r, "cmd_and_degeneracy", "cmd_delta_mg") for r in discoveries], dtype=float),
+                name="cmd_delta_mg",
+                unit=u.mag,
+                meta={"ucd": "phot.mag;arith.diff"},
+            ),
+            Column(
+                np.array([_check_metric(r, "cmd_and_degeneracy", "corr_plx_a0") for r in discoveries], dtype=float),
+                name="corr_plx_a0",
+                meta={"ucd": "stat.correlation"},
+            ),
+            Column(
+                np.array([_check_metric(r, "cmd_and_degeneracy", "plx_err_ratio") for r in discoveries], dtype=float),
+                name="plx_err_ratio",
+                meta={"ucd": "stat.error;arith.ratio"},
+            ),
         ]
     )
     table.meta["description"] = "Vetted Gaia DR4 astrometric and joint astrometry+RV orbital discoveries."
@@ -398,7 +430,7 @@ def render_methods_summary(
         if isinstance(adv, dict):
             lines.extend(
                 [
-                    "The eight-pillar verification engine (`starnoodle/verify.py`) tests each candidate against Gaia 63-day precession and 0.5/1-year aliases, scan-angle `cos(2*psi)` PSF ellipticity, odd/even out-of-sample transit cross-validation, Shapiro-Wilk normality and Durbin-Watson residual autocorrelation, dark-companion luminosity exclusion from SB1 dilution, Gaia 10-arcsec neighbor blend risk and full DR4 NSS status, LOTO plus posterior ESS stability, and multi-wavelength UV/IR/X-ray/variability follow-up (GALEX, 2MASS, AllWISE, eRASS1, 2RXS, TESS EB, ASAS-SN, SB9, APOGEE, LAMOST).",
+                    "The ten-pillar verification engine (`starnoodle/verify.py`) tests each candidate against Gaia 63-day precession and 0.5/1-year aliases, scan-angle `cos(2*psi)` PSF ellipticity and Rayleigh `R_2psi` coverage uniformity, odd/even out-of-sample transit cross-validation, Shapiro-Wilk normality and Durbin-Watson residual autocorrelation, dark-companion luminosity exclusion from SB1 dilution, Gaia 10-arcsec neighbor blend risk and full DR4 NSS status, LOTO plus posterior ESS stability, multi-wavelength UV/IR/X-ray/variability follow-up (GALEX, 2MASS, AllWISE, eRASS1, 2RXS, TESS EB, ASAS-SN, SB9, APOGEE, LAMOST), RV/SB1 orbital consistency, and CMD binary-sequence lift plus parallax-orbit degeneracy.",
                     f"- **Adversarial false-positive rejection**: `{adv.get('n_rejected', 0)} / {adv.get('n_adversarial', 0)}` synthetic adversarial artifacts rejected (`FP pass rate = {100.0 * float(adv.get('fp_pass_rate', 0.0)):.1f}%`).",
                     f"- **Real NSS benchmark verification**: `{adv.get('n_real_benchmarks_passed', 0)} / {adv.get('n_real_benchmarks', 0)}` real Gaia DR4 NSS benchmarks pass with zero pillar failures.",
                     "",
@@ -720,7 +752,7 @@ def render_rnaas_manuscript(
         "verification, and publication pipeline, to identify clean unmodeled orbits and flag dark compact-object "
         "candidates for ground-based follow-up.",
         "",
-        "\\section{Method and Eight-Pillar Verification}",
+        "\\section{Method and Ten-Pillar Verification}",
         "Each Gaia field-of-view transit contains up to nine astrometric field CCD observations. The pipeline rejects "
         "CCD glitches beyond $3\\sigma$ from the within-transit median and forms inverse-variance transit normal points. "
         "A vectorized QR-projected periodogram searches periods from 10\\,d to three times the observation baseline. "
@@ -730,14 +762,16 @@ def render_rnaas_manuscript(
         "linear draws (falling back to 3D ensemble MCMC when $\\mathrm{ESS} < 200$) or 13D \\citet{goodman_weare2010} "
         "affine-invariant ensemble MCMC for joint fits.",
         "",
-        "Every vetted candidate passes an eight-pillar verification engine testing: (1) Gaia 63\\,d precession and "
+        "Every vetted candidate passes a ten-pillar verification engine testing: (1) Gaia 63\\,d precession and "
         "0.5/1\\,yr aliases plus phase-gap coverage; (2) scan-angle $\\cos(2\\psi)/\\sin(2\\psi)$ PSF-ellipticity "
-        "modulation; (3) odd/even transit out-of-sample cross-validation; (4) Shapiro-Wilk residual normality and "
-        "Durbin-Watson temporal autocorrelation; (5) main-sequence dark-companion luminosity exclusion from SB1 "
-        "photocentric dilution (requiring $a_0/a_1 \\ge 0.85$ and $\\log g \\ge 3.8$); (6) Gaia 10\\arcsec\\ neighbor "
-        "cone search and five-table DR4 NSS publication status; (7) Leave-One-Transit-Out (LOTO) stability and "
-        "posterior ESS; and (8) multi-wavelength GALEX, 2MASS, AllWISE (with $W1 \\ge 8$, $W2 \\ge 7$ saturation guard), "
-        "eRASS1, 2RXS, TESS EB, ASAS-SN, SB9, APOGEE, and LAMOST archive cross-matches. "
+        "modulation and Rayleigh $R_{2\\psi}$ scan-angle uniformity; (3) odd/even transit out-of-sample "
+        "cross-validation; (4) Shapiro-Wilk residual normality and Durbin-Watson temporal autocorrelation; "
+        "(5) main-sequence dark-companion luminosity exclusion from SB1 photocentric dilution (requiring "
+        "$a_0/a_1 \\ge 0.85$ and $\\log g \\ge 3.8$); (6) Gaia 10\\arcsec\\ neighbor cone search and five-table DR4 "
+        "NSS publication status; (7) Leave-One-Transit-Out (LOTO) stability and posterior ESS; (8) multi-wavelength "
+        "GALEX, 2MASS, AllWISE (with $W1 \\ge 8$, $W2 \\ge 7$ saturation guard), eRASS1, 2RXS, TESS EB, ASAS-SN, "
+        "SB9, APOGEE, and LAMOST archive cross-matches; (9) RV and SB1 orbital consistency; and (10) CMD "
+        "binary-sequence lift plus parallax--orbit degeneracy. "
         f"Calibration yields {n_fp}/{n_null} null false positives and rejects {n_adv_rej}/{n_adv} synthetic adversarial "
         f"artifacts while passing {n_bench}/{n_bench} real DR4 NSS benchmarks.",
         "",
