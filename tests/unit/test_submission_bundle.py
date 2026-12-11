@@ -245,6 +245,10 @@ class TestSubmissionBundle(unittest.TestCase):
         self.assertAlmostEqual(excl_ecc["e_astro_sb1_delta"], 0.68, places=2)
 
     def test_filter_publishable_discoveries_strict_exclusions(self):
+        one_yr_alias = _make_discovery_dict(source_id=7, designation="BH-007", verification_status="WARN")
+        one_yr_alias["period"] = 364.9
+        one_yr_alias["inclination_error"] = 120.0
+        one_yr_alias["posterior"] = {"ess": 54.0}
         rows = [
             _make_discovery_dict(source_id=1, designation="BH-001", verification_status="PASS"),
             _make_discovery_dict(source_id=2, designation="BH-002", verification_status="FAIL"),
@@ -252,12 +256,16 @@ class TestSubmissionBundle(unittest.TestCase):
             _make_discovery_dict(source_id=4, designation="BH-004", e_astro=0.05, e_sb1=0.78),
             _make_discovery_dict(source_id=5, designation="BH-005", has_posterior=False),
             _make_discovery_dict(source_id=6, designation="BH-006", has_stellar_params=False),
+            one_yr_alias,
         ]
         pub, excl = filter_publishable_discoveries(rows)
         self.assertEqual([r["designation"] for r in pub], ["BH-001"])
-        self.assertEqual([r["designation"] for r in excl], ["BH-002", "BH-003", "BH-004", "BH-005", "BH-006"])
+        self.assertEqual([r["designation"] for r in excl], ["BH-002", "BH-003", "BH-004", "BH-005", "BH-006", "BH-007"])
         for r in excl:
             self.assertTrue(r["exclusion_reasons"], f"missing exclusion_reasons on {r['designation']}")
+        self.assertTrue(
+            any("one_year_alias_degeneracy_pending_rv" in reason for reason in excl[-1]["exclusion_reasons"])
+        )
 
     def test_export_submission_bundle_rnaas_zenodo_checksums_and_astropy(self):
         with tempfile.TemporaryDirectory() as tmp:

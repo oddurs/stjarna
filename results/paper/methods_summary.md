@@ -35,7 +35,7 @@ Passed `GOLD` and `VERIFIED` targets also receive a residual 2nd-orbit screen.
 - **Empirical false-alarm rate**: `0 / 40` false positives across single-star low-jitter, high-jitter, pure-acceleration, and pure-jerk nulls (`FAR < 7.2%` at 95% CL).
 - **Injection-recovery completeness**: `46 / 90` (`51.1%`) across `P in [30, 3200] d`, `e in [0.05, 0.85]`, and `a0 / sigma_al in [3, 6, 12]`.
 - **Reference benchmarks**: `7` published Gaia DR4 NSS orbits validated.
-- **Current catalog**: `29` vetted orbital discoveries exported.
+- **Current catalog**: `31` vetted orbital discoveries exported.
 
 The eight-pillar verification engine (`starnoodle/verify.py`) tests each candidate against Gaia 63-day precession and 0.5/1-year aliases, scan-angle `cos(2*psi)` PSF ellipticity, odd/even out-of-sample transit cross-validation, Shapiro-Wilk normality and Durbin-Watson residual autocorrelation, dark-companion luminosity exclusion from SB1 dilution, Gaia 10-arcsec neighbor blend risk and full DR4 NSS status, LOTO plus posterior ESS stability, and multi-wavelength UV/IR/X-ray/variability follow-up (GALEX, 2MASS, AllWISE, eRASS1, 2RXS, TESS EB, ASAS-SN, SB9, APOGEE, LAMOST).
 - **Adversarial false-positive rejection**: `4 / 4` synthetic adversarial artifacts rejected (`FP pass rate = 0.0%`).
