@@ -64,31 +64,119 @@ def assign_tier(
     return "VERIFIED"
 
 
+def absolute_g_mag(phot_g_mean_mag: float | None, parallax: float | None) -> float | None:
+    """Compute Gaia absolute magnitude M_G = G + 5*log10(parallax/100)."""
+    if phot_g_mean_mag is None or parallax is None:
+        return None
+    if not (np.isfinite(phot_g_mean_mag) and np.isfinite(parallax)) or float(parallax) <= 0.0:
+        return None
+    return float(phot_g_mean_mag) + 5.0 * float(np.log10(float(parallax) / 100.0))
+
+
+def is_white_dwarf(mg: float | None, bp_rp: float | None) -> bool:
+    """Return True if (M_G, BP-RP) lies on the Gaia white-dwarf cooling sequence."""
+    if mg is None or bp_rp is None or not (np.isfinite(mg) and np.isfinite(bp_rp)):
+        return False
+    return float(mg) > 10.0 + 2.6 * float(bp_rp) and float(bp_rp) < 1.5 and float(mg) > 9.5
+
+
+def is_mdwarf(mg: float | None, bp_rp: float | None) -> bool:
+    """Return True if (M_G, BP-RP) lies on the low-mass M-dwarf main sequence."""
+    if mg is None or bp_rp is None or not (np.isfinite(mg) and np.isfinite(bp_rp)):
+        return False
+    return not is_white_dwarf(mg, bp_rp) and float(mg) > 8.5 and float(bp_rp) > 1.8
+
+
+def estimate_host_mass(
+    *,
+    phot_g_mean_mag: float | None = None,
+    parallax: float | None = None,
+    bp_rp: float | None = None,
+    mass_flame: float | None = None,
+    mass_gspphot: float | None = None,
+    mh_gspphot: float | None = None,
+    logg_gspphot: float | None = None,
+) -> tuple[float | None, float | None, str]:
+    """Estimate host mass (M_sun) with empirical WD, M-dwarf, and halo-giant relations."""
+    mg = absolute_g_mag(phot_g_mean_mag, parallax)
+    mf = float(mass_flame) if mass_flame is not None and np.isfinite(mass_flame) else None
+    mgsp = float(mass_gspphot) if mass_gspphot is not None and np.isfinite(mass_gspphot) else None
+    mh = float(mh_gspphot) if mh_gspphot is not None and np.isfinite(mh_gspphot) else None
+    logg = float(logg_gspphot) if logg_gspphot is not None and np.isfinite(logg_gspphot) else None
+
+    # 1. White dwarf cooling sequence: always override MS/giant ap_xp masses.
+    if is_white_dwarf(mg, bp_rp):
+        return 0.60, 0.10, "empirical_wd"
+
+    # 2. M dwarfs: cubic Pecaut & Mamajek / Mann+2019 M_G -> M1 relation when mass_flame is absent or biased.
+    if is_mdwarf(mg, bp_rp) and mg is not None:
+        if mf is not None and 0.08 <= mf <= 0.70:
+            return mf, round(0.08 * mf, 4), "mass_flame"
+        x = float(np.clip(mg, 7.5, 16.5)) - 11.0
+        log10_m1 = -0.525565 - 0.131881 * x - 0.004846 * (x**2) + 0.001872 * (x**3)
+        m1 = float(np.clip(10.0**log10_m1, 0.08, 0.65))
+        return m1, round(0.08 * m1, 4), "empirical_mdwarf"
+
+    # 3. Metal-poor halo giant fallback.
+    if mh is not None and logg is not None and mh < -1.0 and logg < 3.5:
+        if mf is not None and 0.5 <= mf <= 5.0:
+            return mf, None, "mass_flame"
+        if mgsp is not None and 0.5 <= mgsp <= 5.0:
+            return mgsp, None, "mass_gspphot"
+        return 0.85, 0.15, "empirical_halo_giant"
+
+    # 4. General FGK/giant star.
+    if mf is not None and mf > 0.0:
+        return mf, None, "mass_flame"
+    if mgsp is not None and mgsp > 0.0:
+        return mgsp, None, "mass_gspphot"
+    return None, None, "none"
+
+
 def classify_companion(
     m1: float | None,
     m2: float | None,
     f_m: float,
     ipd_harmonic: float | None = None,
+    *,
+    is_wd_host: bool = False,
+    is_hierarchical_triple: bool = False,
+    is_dark_compact: bool = False,
 ) -> str:
-    """Classify a vetted orbital companion from host/companion mass, mass function, and PSF cleanliness."""
+    """Classify a vetted orbital companion from host type, masses, mass function, and PSF cleanliness."""
+    if is_dark_compact:
+        return "dark_compact_candidate"
+
     clean_psf = ipd_harmonic is None or not np.isfinite(ipd_harmonic) or float(ipd_harmonic) < 0.1
-    if m2 is not None and np.isfinite(m2):
-        m2_jup = float(m2) * SOLAR_TO_JUPITER_MASS
-        if m2_jup < 13.0:
-            return "exoplanet"
-        if m2_jup < 80.0:
-            return "brown_dwarf"
-        if m1 is not None and np.isfinite(m1) and float(m2) > float(m1) and clean_psf:
-            return "dark_companion"
+    m2_f = float(m2) if m2 is not None and np.isfinite(m2) else None
+    m1_f = float(m1) if m1 is not None and np.isfinite(m1) else None
+    fm_f = float(f_m) if np.isfinite(f_m) else None
+
+    if is_wd_host:
+        if m2_f is not None and m2_f >= 0.15:
+            return "double_degenerate_wd_candidate"
+        if m2_f is not None and m2_f < 0.08:
+            return "wd_substellar_candidate"
         return "stellar_or_wd_binary"
 
-    if np.isfinite(f_m):
-        if float(f_m) < 5e-6:
-            return "exoplanet"
-        if float(f_m) < 4e-4:
-            return "brown_dwarf"
-        if float(f_m) >= 3.0 and clean_psf:
-            return "dark_companion"
+    if m2_f is not None:
+        if m2_f < 0.0124:
+            return "exoplanet_candidate"
+        if m2_f < 0.076:
+            return "brown_dwarf_candidate"
+    elif fm_f is not None:
+        if fm_f < 5e-6:
+            return "exoplanet_candidate"
+        if fm_f < 4e-4:
+            return "brown_dwarf_candidate"
+
+    if is_hierarchical_triple:
+        return "hierarchical_triple"
+
+    if m2_f is not None and m1_f is not None and m2_f > m1_f and clean_psf:
+        return "dark_companion"
+    if m2_f is None and fm_f is not None and fm_f >= 3.0 and clean_psf:
+        return "dark_companion"
     return "stellar_or_wd_binary"
 
 
@@ -395,7 +483,7 @@ def hunt_directory(
 def _format_m2(m2: float | None, classification: str | None) -> str:
     if m2 is None or not np.isfinite(m2):
         return "-"
-    if classification in ("exoplanet", "brown_dwarf"):
+    if classification in ("exoplanet_candidate", "brown_dwarf_candidate", "wd_substellar_candidate", "exoplanet", "brown_dwarf"):
         return f"{m2 * SOLAR_TO_JUPITER_MASS:.2f} Mj"
     return f"{m2:.3g} Ms"
 

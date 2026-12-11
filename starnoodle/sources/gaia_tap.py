@@ -859,6 +859,365 @@ def query_sb1_compact_candidates(
     return df[out_cols].reset_index(drop=True)
 
 
+def _default_slice_ranges() -> tuple[tuple[int, int], ...]:
+    """Indexed Gaia DR4 source_id slices (~3e16 wide) sized for fast sync TAP queries."""
+    return (
+        (600_000_000_000_000_000, 630_000_000_000_000_000),
+        (1_900_000_000_000_000_000, 1_930_000_000_000_000_000),
+        (3_200_000_000_000_000_000, 3_230_000_000_000_000_000),
+        (4_700_000_000_000_000_000, 4_730_000_000_000_000_000),
+        (6_100_000_000_000_000_000, 6_130_000_000_000_000_000),
+    )
+
+
+def _attach_ap_xp_params(
+    df: pd.DataFrame,
+    *,
+    query_fn: Callable[..., pd.DataFrame],
+    timeout: float,
+    retries: int,
+    extra_cols: Sequence[str] = (),
+) -> pd.DataFrame:
+    """Attach Gaia DR4 ap_xp stellar parameters (m1, teff_gspphot, optional extras) to df."""
+    if df.empty:
+        return df
+    sids = [int(s) for s in df["source_id"].drop_duplicates()]
+    cols = ["source_id", "mass_flame", "mass_gspphot", "teff_gspphot", *extra_cols]
+    cols_sql = ", ".join(dict.fromkeys(cols))
+    parts: list[pd.DataFrame] = []
+    for i in range(0, len(sids), 250):
+        ids_sql = ",".join(str(s) for s in sids[i : i + 250])
+        part = query_fn(
+            f"SELECT {cols_sql} FROM gaiadr4.ap_xp WHERE source_id IN ({ids_sql})",
+            timeout=timeout,
+            retries=retries,
+        )
+        if not part.empty:
+            parts.append(part)
+    if parts:
+        ap = pd.concat(parts, ignore_index=True).drop_duplicates(subset=["source_id"])
+        df = df.merge(ap, on="source_id", how="left")
+        if "mass_flame" in df.columns and "mass_gspphot" in df.columns:
+            df["m1"] = df["mass_flame"].fillna(df["mass_gspphot"])
+        elif "mass_flame" in df.columns:
+            df["m1"] = df["mass_flame"]
+        elif "mass_gspphot" in df.columns:
+            df["m1"] = df["mass_gspphot"]
+        else:
+            df["m1"] = np.nan
+    else:
+        df["m1"] = np.nan
+        if "teff_gspphot" not in df.columns:
+            df["teff_gspphot"] = np.nan
+    return df
+
+
+def query_wd_companion_candidates(
+    *,
+    limit: int = 10,
+    min_parallax: float = 20.0,
+    min_ruwe: float = 1.35,
+    max_bp_rp: float = 1.0,
+    max_g_mag: float = 18.0,
+    max_ipd_harmonic: float = 0.10,
+    min_visibility_periods: int = 20,
+    min_good_obs_al: int = 200,
+    timeout: float = 30.0,
+    retries: int = 3,
+) -> pd.DataFrame:
+    """Query Gaia DR4 white-dwarf cooling-sequence stars with astrometric wobble."""
+    out_cols = [
+        "source_id",
+        "ra",
+        "dec",
+        "parallax",
+        "phot_g_mean_mag",
+        "ruwe",
+        "astrometric_excess_noise",
+        "bp_rp",
+        "ipd_gof_harmonic_amplitude",
+        "rv_nb_transits",
+        "rv_renormalised_gof",
+        "radial_velocity_error",
+        "m1",
+        "teff_gspphot",
+    ]
+    query_fn = _active_tap_query()
+    verify_fn = _active_verify_unmodeled_batch()
+    pool = max(80, int(limit) * 8)
+
+    df = query_fn(
+        f"SELECT TOP {pool} source_id, ra, dec, parallax, phot_g_mean_mag, "
+        "ruwe, astrometric_excess_noise, bp_rp, ipd_gof_harmonic_amplitude, "
+        "ipd_frac_multi_peak, astrometric_n_good_obs_al, "
+        "rv_nb_transits, rv_renormalised_gof, radial_velocity_error "
+        "FROM gaiadr4.gaia_source "
+        f"WHERE parallax > {float(min_parallax)} "
+        "AND parallax_over_error > 10.0 "
+        f"AND bp_rp < {float(max_bp_rp)} "
+        f"AND phot_g_mean_mag BETWEEN 11.5 AND {float(max_g_mag)} "
+        f"AND ruwe > {float(min_ruwe)} "
+        "AND ipd_frac_multi_peak <= 1",
+        timeout=timeout,
+        retries=retries,
+    )
+    if df.empty:
+        return pd.DataFrame(columns=out_cols)
+
+    df = df.drop_duplicates(subset=["source_id"]).copy()
+    mg = df["phot_g_mean_mag"].astype(float) + 5.0 * np.log10(df["parallax"].astype(float) / 100.0)
+    ipd_ok = df["ipd_gof_harmonic_amplitude"].isna() | (df["ipd_gof_harmonic_amplitude"].astype(float) < float(max_ipd_harmonic))
+    obs_ok = (
+        df["astrometric_n_good_obs_al"].isna() | (df["astrometric_n_good_obs_al"].astype(float) >= int(min_good_obs_al))
+        if "astrometric_n_good_obs_al" in df.columns
+        else True
+    )
+    df = df[(mg > 10.0 + 2.6 * df["bp_rp"].astype(float)) & (mg > 9.5) & ipd_ok & obs_ok].copy()
+    if df.empty:
+        return pd.DataFrame(columns=out_cols)
+
+    status = verify_fn(df["source_id"].astype(int).tolist(), timeout=timeout, retries=retries)
+    df = df[df["source_id"].astype(int).map(lambda s: not status.get(s, {}).get("in_nss_two_body", False))].copy()
+    if df.empty:
+        return pd.DataFrame(columns=out_cols)
+
+    df = df.sort_values(["parallax", "ruwe"], ascending=[False, False]).head(limit).reset_index(drop=True)
+    df["m1"] = 0.60
+    df["teff_gspphot"] = np.nan
+    for col in out_cols:
+        if col not in df.columns:
+            df[col] = np.nan
+    return df[out_cols].reset_index(drop=True)
+
+
+def query_mdwarf_planet_candidates(
+    *,
+    limit: int = 10,
+    min_parallax: float = 35.0,
+    min_bp_rp: float = 1.8,
+    ruwe_range: tuple[float, float] = (1.25, 4.5),
+    max_ipd_harmonic: float = 0.08,
+    min_visibility_periods: int = 22,
+    min_good_obs_al: int = 200,
+    timeout: float = 30.0,
+    retries: int = 3,
+) -> pd.DataFrame:
+    """Query ultra-nearby (<33 pc) clean-PSF M dwarfs for substellar and planetary companions."""
+    out_cols = [
+        "source_id",
+        "ra",
+        "dec",
+        "parallax",
+        "phot_g_mean_mag",
+        "ruwe",
+        "astrometric_excess_noise",
+        "bp_rp",
+        "ipd_gof_harmonic_amplitude",
+        "rv_nb_transits",
+        "rv_renormalised_gof",
+        "radial_velocity_error",
+        "m1",
+        "teff_gspphot",
+    ]
+    query_fn = _active_tap_query()
+    verify_fn = _active_verify_unmodeled_batch()
+    ruwe_lo, ruwe_hi = float(ruwe_range[0]), float(ruwe_range[1])
+    pool = max(80, int(limit) * 8)
+
+    df = query_fn(
+        f"SELECT TOP {pool} source_id, ra, dec, parallax, phot_g_mean_mag, "
+        "ruwe, astrometric_excess_noise, bp_rp, ipd_gof_harmonic_amplitude, "
+        "astrometric_n_good_obs_al, "
+        "rv_nb_transits, rv_renormalised_gof, radial_velocity_error "
+        "FROM gaiadr4.gaia_source "
+        f"WHERE parallax > {float(min_parallax)} "
+        "AND parallax_over_error > 15.0 "
+        f"AND bp_rp > {float(min_bp_rp)} "
+        "AND phot_g_mean_mag BETWEEN 9.0 AND 15.0 "
+        f"AND ruwe BETWEEN {ruwe_lo} AND {ruwe_hi} "
+        "AND ipd_frac_multi_peak = 0",
+        timeout=timeout,
+        retries=retries,
+    )
+    if df.empty:
+        return pd.DataFrame(columns=out_cols)
+
+    df = df.drop_duplicates(subset=["source_id"]).copy()
+    mg = df["phot_g_mean_mag"].astype(float) + 5.0 * np.log10(df["parallax"].astype(float) / 100.0)
+    is_wd = (mg > 10.0 + 2.6 * df["bp_rp"].astype(float)) & (df["bp_rp"].astype(float) < 1.5)
+    ipd_ok = df["ipd_gof_harmonic_amplitude"].isna() | (df["ipd_gof_harmonic_amplitude"].astype(float) < float(max_ipd_harmonic))
+    obs_ok = (
+        df["astrometric_n_good_obs_al"].isna() | (df["astrometric_n_good_obs_al"].astype(float) >= int(min_good_obs_al))
+        if "astrometric_n_good_obs_al" in df.columns
+        else True
+    )
+    df = df[(mg > 8.5) & (~is_wd) & ipd_ok & obs_ok].copy()
+    if df.empty:
+        return pd.DataFrame(columns=out_cols)
+
+    status = verify_fn(df["source_id"].astype(int).tolist(), timeout=timeout, retries=retries)
+    df = df[df["source_id"].astype(int).map(lambda s: not status.get(s, {}).get("in_nss_two_body", False))].copy()
+    if df.empty:
+        return pd.DataFrame(columns=out_cols)
+
+    df = df.sort_values(["parallax", "ruwe"], ascending=[False, False]).head(limit).reset_index(drop=True)
+    df = _attach_ap_xp_params(df, query_fn=query_fn, timeout=timeout, retries=retries)
+    for col in out_cols:
+        if col not in df.columns:
+            df[col] = np.nan
+    return df[out_cols].reset_index(drop=True)
+
+
+def query_metal_poor_giant_candidates(
+    *,
+    limit: int = 10,
+    max_mh: float = -1.2,
+    max_logg: float = 3.2,
+    min_parallax: float = 0.5,
+    min_ruwe: float = 1.5,
+    max_g_mag: float = 12.5,
+    max_ipd_harmonic: float = 0.10,
+    min_visibility_periods: int = 25,
+    timeout: float = 30.0,
+    retries: int = 3,
+) -> pd.DataFrame:
+    """Query BH3-like metal-poor halo/thick-disk giants with astrometric wobble."""
+    out_cols = [
+        "source_id",
+        "ra",
+        "dec",
+        "parallax",
+        "phot_g_mean_mag",
+        "ruwe",
+        "astrometric_excess_noise",
+        "bp_rp",
+        "ipd_gof_harmonic_amplitude",
+        "rv_nb_transits",
+        "rv_renormalised_gof",
+        "radial_velocity_error",
+        "m1",
+        "teff_gspphot",
+        "logg_gspphot",
+        "mh_gspphot",
+    ]
+    query_fn = _active_tap_query()
+    verify_fn = _active_verify_unmodeled_batch()
+    pool = max(80, int(limit) * 8)
+
+    df = query_fn(
+        f"SELECT TOP {pool} source_id, ra, dec, parallax, phot_g_mean_mag, "
+        "ruwe, astrometric_excess_noise, bp_rp, ipd_gof_harmonic_amplitude, "
+        "rv_nb_transits, rv_renormalised_gof, radial_velocity_error, "
+        "teff AS teff_gspphot, logg AS logg_gspphot, mh AS mh_gspphot "
+        "FROM gaiadr4.gaia_source "
+        f"WHERE mh < {float(max_mh)} "
+        f"AND logg < {float(max_logg)} "
+        f"AND parallax > {float(min_parallax)} "
+        f"AND ruwe > {float(min_ruwe)} "
+        f"AND phot_g_mean_mag < {float(max_g_mag)} "
+        "AND ipd_frac_multi_peak <= 1",
+        timeout=timeout,
+        retries=retries,
+    )
+    if df.empty:
+        return pd.DataFrame(columns=out_cols)
+
+    df = df.drop_duplicates(subset=["source_id"]).copy()
+    ipd_ok = df["ipd_gof_harmonic_amplitude"].isna() | (df["ipd_gof_harmonic_amplitude"].astype(float) < float(max_ipd_harmonic))
+    df = df[ipd_ok].copy()
+    if df.empty:
+        return pd.DataFrame(columns=out_cols)
+
+    status = verify_fn(df["source_id"].astype(int).tolist(), timeout=timeout, retries=retries)
+    df = df[df["source_id"].astype(int).map(lambda s: not status.get(s, {}).get("in_nss_two_body", False))].copy()
+    if df.empty:
+        return pd.DataFrame(columns=out_cols)
+
+    df = df.sort_values(["mh_gspphot", "ruwe"], ascending=[True, False]).head(limit).reset_index(drop=True)
+    df = _attach_ap_xp_params(df, query_fn=query_fn, timeout=timeout, retries=retries)
+    for col in out_cols:
+        if col not in df.columns:
+            df[col] = np.nan
+    return df[out_cols].reset_index(drop=True)
+
+
+def query_unmodeled_rv_astro_candidates(
+    *,
+    limit: int = 10,
+    min_rv_renormalised_gof: float = 15.0,
+    min_ruwe: float = 1.6,
+    min_rv_transits: int = 10,
+    min_parallax: float = 2.0,
+    max_g_mag: float = 11.5,
+    max_ipd_harmonic: float = 0.08,
+    min_visibility_periods: int = 25,
+    min_good_obs_al: int = 250,
+    timeout: float = 30.0,
+    retries: int = 3,
+) -> pd.DataFrame:
+    """Query completely unmodeled high-RV + high-RUWE binaries absent from all NSS orbit tables."""
+    out_cols = [
+        "source_id",
+        "ra",
+        "dec",
+        "parallax",
+        "phot_g_mean_mag",
+        "ruwe",
+        "astrometric_excess_noise",
+        "bp_rp",
+        "ipd_gof_harmonic_amplitude",
+        "rv_nb_transits",
+        "rv_renormalised_gof",
+        "radial_velocity_error",
+        "m1",
+        "teff_gspphot",
+    ]
+    query_fn = _active_tap_query()
+    verify_fn = _active_verify_unmodeled_batch()
+    pool = max(80, int(limit) * 8)
+
+    df = query_fn(
+        f"SELECT TOP {pool} source_id, ra, dec, parallax, phot_g_mean_mag, "
+        "ruwe, astrometric_excess_noise, bp_rp, ipd_gof_harmonic_amplitude, "
+        "astrometric_n_good_obs_al, "
+        "rv_nb_transits, rv_renormalised_gof, radial_velocity_error "
+        "FROM gaiadr4.gaia_source "
+        f"WHERE rv_renormalised_gof > {float(min_rv_renormalised_gof)} "
+        f"AND ruwe > {float(min_ruwe)} "
+        f"AND rv_nb_transits >= {int(min_rv_transits)} "
+        f"AND parallax > {float(min_parallax)} "
+        f"AND phot_g_mean_mag < {float(max_g_mag)} "
+        "AND ipd_frac_multi_peak <= 1",
+        timeout=timeout,
+        retries=retries,
+    )
+    if df.empty:
+        return pd.DataFrame(columns=out_cols)
+
+    df = df.drop_duplicates(subset=["source_id"]).copy()
+    ipd_ok = df["ipd_gof_harmonic_amplitude"].isna() | (df["ipd_gof_harmonic_amplitude"].astype(float) < float(max_ipd_harmonic))
+    obs_ok = (
+        df["astrometric_n_good_obs_al"].isna() | (df["astrometric_n_good_obs_al"].astype(float) >= int(min_good_obs_al))
+        if "astrometric_n_good_obs_al" in df.columns
+        else True
+    )
+    df = df[ipd_ok & obs_ok].copy()
+    if df.empty:
+        return pd.DataFrame(columns=out_cols)
+
+    status = verify_fn(df["source_id"].astype(int).tolist(), timeout=timeout, retries=retries)
+    df = df[df["source_id"].astype(int).map(lambda s: status.get(s, {}).get("unmodeled", False))].copy()
+    if df.empty:
+        return pd.DataFrame(columns=out_cols)
+
+    df = df.sort_values(["rv_renormalised_gof", "ruwe"], ascending=[False, False]).head(limit).reset_index(drop=True)
+    df = _attach_ap_xp_params(df, query_fn=query_fn, timeout=timeout, retries=retries)
+    for col in out_cols:
+        if col not in df.columns:
+            df[col] = np.nan
+    return df[out_cols].reset_index(drop=True)
+
+
 NICHE_REGISTRY: dict[str, Callable[..., pd.DataFrame]] = {
     "unmodeled": query_unmodeled_candidates,
     "dark": query_dark_companion_candidates,
@@ -866,6 +1225,10 @@ NICHE_REGISTRY: dict[str, Callable[..., pd.DataFrame]] = {
     "halo_bh": query_halo_bh_candidates,
     "accel_upgrade": query_accel_upgrade_candidates,
     "sb1_compact": query_sb1_compact_candidates,
+    "hunt_wd_companion": query_wd_companion_candidates,
+    "hunt_mdwarf_planet": query_mdwarf_planet_candidates,
+    "hunt_metal_poor_giant": query_metal_poor_giant_candidates,
+    "hunt_unmodeled_rv_astro": query_unmodeled_rv_astro_candidates,
 }
 
 

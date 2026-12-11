@@ -21,8 +21,11 @@ from starnoodle.verify import verify_discovery
 from starnoodle.hunt import (
     SOLAR_TO_JUPITER_MASS,
     VettingCriteria,
+    absolute_g_mag,
     assign_tier,
     classify_companion,
+    estimate_host_mass,
+    is_white_dwarf,
     vet_orbit,
 )
 from starnoodle.orbit import (
@@ -178,7 +181,18 @@ def _fit_one_job(job: dict[str, object]) -> dict[str, object]:
     use_rv = bool(job["use_rv"])
     check_triples = bool(job["check_triples"])
     run_loto = bool(job["run_loto"])
-    m1 = job["m1"]
+    m1_raw = job["m1"]
+    phot_g = job.get("phot_g_mean_mag")
+    plx_meta = job.get("parallax")
+    bp_rp_meta = job.get("bp_rp")
+    m1_est, _, _ = estimate_host_mass(
+        phot_g_mean_mag=_float_or_none(phot_g),
+        parallax=_float_or_none(plx_meta),
+        bp_rp=_float_or_none(bp_rp_meta),
+        mass_flame=_float_or_none(m1_raw),
+    )
+    m1 = m1_est if m1_est is not None else _float_or_none(m1_raw)
+    is_wd_host = is_white_dwarf(absolute_g_mag(_float_or_none(phot_g), _float_or_none(plx_meta)), _float_or_none(bp_rp_meta))
     ipd_harmonic = job["ipd_harmonic"]
     sb1_period = job.get("sb1_period")
     sb1_ecc = job.get("sb1_eccentricity")
@@ -288,10 +302,14 @@ def _fit_one_job(job: dict[str, object]) -> dict[str, object]:
             m2, m2_err = res.companion_mass(float(m1))
 
         if passed:
-            if isinstance(res, OrbitWithAccelResult):
-                classification = "hierarchical_triple"
-            else:
-                classification = classify_companion(m1, m2, res.mass_function, ipd_harmonic=ipd_harmonic)
+            classification = classify_companion(
+                m1,
+                m2,
+                res.mass_function,
+                ipd_harmonic=ipd_harmonic,
+                is_wd_host=is_wd_host,
+                is_hierarchical_triple=isinstance(res, OrbitWithAccelResult),
+            )
         elif (
             res.eccentricity >= criteria.max_eccentricity
             and res.dbic_vs_jerk >= 50.0
@@ -718,7 +736,8 @@ class DiscoveryCatalog:
         with self._connect() as conn:
             rows = conn.execute(
                 f"""
-                SELECT t.source_id, t.astro_path, t.rv_path, t.m1, t.ipd_gof_harmonic_amplitude,
+                SELECT t.source_id, t.astro_path, t.rv_path, t.m1, t.phot_g_mean_mag, t.parallax, t.bp_rp,
+                       t.ipd_gof_harmonic_amplitude,
                        t.sb1_period, t.sb1_eccentricity, t.sb1_t_periastron, t.sb1_k1,
                        f.data_signature AS prev_sig, f.passed AS prev_passed
                 FROM targets t
@@ -765,6 +784,9 @@ class DiscoveryCatalog:
                         "check_triples": check_triples,
                         "run_loto": run_loto,
                         "m1": r["m1"],
+                        "phot_g_mean_mag": r["phot_g_mean_mag"],
+                        "parallax": r["parallax"],
+                        "bp_rp": r["bp_rp"],
                         "ipd_harmonic": r["ipd_gof_harmonic_amplitude"],
                         "sb1_period": r["sb1_period"],
                         "sb1_eccentricity": r["sb1_eccentricity"],
@@ -955,7 +977,22 @@ class DiscoveryCatalog:
                 if not isinstance(params, dict):
                     continue
                 sid = int(sid_key)
-                m1 = _float_or_none(params.get("m1") or params.get("mass_flame") or params.get("mass_gspphot"))
+                m1_est, m1_err_est, m1_src = estimate_host_mass(
+                    phot_g_mean_mag=_float_or_none(params.get("phot_g_mean_mag")),
+                    parallax=_float_or_none(params.get("parallax")),
+                    bp_rp=_float_or_none(params.get("bp_rp")),
+                    mass_flame=_float_or_none(params.get("mass_flame") or params.get("m1")),
+                    mass_gspphot=_float_or_none(params.get("mass_gspphot")),
+                    mh_gspphot=_float_or_none(params.get("mh_gspphot")),
+                    logg_gspphot=_float_or_none(params.get("logg_gspphot")),
+                )
+                m1 = m1_est if m1_est is not None else _float_or_none(params.get("m1") or params.get("mass_flame") or params.get("mass_gspphot"))
+                if m1_est is not None:
+                    params = dict(params)
+                    params["m1"] = m1_est
+                    if m1_err_est is not None and params.get("m1_err") is None:
+                        params["m1_err"] = m1_err_est
+                    params["m1_source"] = m1_src
                 teff = _float_or_none(params.get("teff_gspphot"))
                 cur = conn.execute(
                     """
@@ -1496,7 +1533,7 @@ class DiscoveryCatalog:
                     if m2 is not None and np.isfinite(float(m2)):
                         m2_str = (
                             f"{float(m2) * SOLAR_TO_JUPITER_MASS:.2f} Mj"
-                            if cls in ("exoplanet", "brown_dwarf")
+                            if cls in ("exoplanet_candidate", "brown_dwarf_candidate", "wd_substellar_candidate", "exoplanet", "brown_dwarf")
                             else f"{float(m2):.3g} Ms"
                         )
                     else:

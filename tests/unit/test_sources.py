@@ -31,7 +31,18 @@ class TestSourcesAndGaiaShim(unittest.TestCase):
         self.assertIs(gaia.NICHE_REGISTRY, sources.NICHE_REGISTRY)
         self.assertEqual(
             set(sources.NICHE_REGISTRY),
-            {"unmodeled", "dark", "exoplanet", "halo_bh", "accel_upgrade", "sb1_compact"},
+            {
+                "unmodeled",
+                "dark",
+                "exoplanet",
+                "halo_bh",
+                "accel_upgrade",
+                "sb1_compact",
+                "hunt_wd_companion",
+                "hunt_mdwarf_planet",
+                "hunt_metal_poor_giant",
+                "hunt_unmodeled_rv_astro",
+            },
         )
 
     def test_list_local_sources(self):

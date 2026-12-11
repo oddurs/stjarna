@@ -14,6 +14,7 @@ import {
   formatMode,
   formatNssBadge,
   formatSimbadBadge,
+  getClassificationBadgeClass,
 } from "@/lib/format";
 
 interface DiscoveryCardProps {
@@ -132,7 +133,9 @@ export function DiscoveryCard({
               <span className="rounded border border-slate-700/80 bg-slate-800/60 px-2 py-0.5 font-mono-num text-[11px] text-slate-300">
                 {d.niche}
               </span>
-              <span className="rounded border border-slate-800 bg-[#080d17] px-2 py-0.5 text-[11px] text-slate-300">
+              <span
+                className={`rounded border px-2 py-0.5 text-[11px] font-medium ${getClassificationBadgeClass(d.classification)}`}
+              >
                 {formatClassification(d.classification)}
               </span>
               <span className="rounded border border-slate-800 bg-[#080d17] px-2 py-0.5 text-[11px] text-slate-400">
