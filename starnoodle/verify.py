@@ -251,7 +251,7 @@ def _varpro_train_and_eval(
             max_nfev=60,
         )
         pf, ef, tpf = float(opt.x[0]), float(opt.x[1]), float(opt.x[2])
-    except Exception:
+    except (ValueError, RuntimeError, np.linalg.LinAlgError):
         pf, ef, tpf = p0, e0, tp0
 
     mat_tr = design(train, pf, ef, tpf, base=base_tr, sin_th=sin_tr, cos_th=cos_tr, t_days=t_tr_d)

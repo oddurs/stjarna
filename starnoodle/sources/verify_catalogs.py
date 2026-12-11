@@ -12,6 +12,7 @@ import pandas as pd
 
 from starnoodle.sources.gaia_tap import TAP_URL, _active_tap_query
 from starnoodle.sources.http import GaiaServiceError
+from starnoodle.sources.http import finite_float as _finite_float
 
 NSS_STATUS_TABLES: tuple[tuple[str, str], ...] = (
     ("nss_two_body_orbit", "gaiadr4.nss_two_body_orbit"),
@@ -35,16 +36,6 @@ def _angular_sep_arcsec(ra1_deg: float, dec1_deg: float, ra2_deg: float, dec2_de
     a = math.sin(ddec / 2.0) ** 2 + math.cos(dec1) * math.cos(dec2) * math.sin(dra / 2.0) ** 2
     a = min(1.0, max(0.0, a))
     return math.degrees(2.0 * math.asin(math.sqrt(a))) * 3600.0
-
-
-def _finite_float(val: Any) -> float | None:
-    if val is None:
-        return None
-    try:
-        out = float(val)
-    except (TypeError, ValueError):
-        return None
-    return out if math.isfinite(out) else None
 
 
 def classify_blend_risk(neighbors: Sequence[Mapping[str, Any]]) -> str:

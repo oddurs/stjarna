@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 import atexit
+import contextlib
+import math
 import os
 import random
 import sys
 import threading
 import time
 from pathlib import Path
+from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
@@ -30,6 +33,29 @@ class GaiaServiceError(RuntimeError):
     def __init__(self, message: str, *, transient: bool = True) -> None:
         super().__init__(message)
         self.transient = bool(transient)
+
+
+def finite_float(value: object) -> float | None:
+    """Convert ``value`` to a finite ``float``, or return ``None`` if missing/non-finite."""
+    if value is None or isinstance(value, bool):
+        return None
+    if isinstance(value, str):
+        text = value.strip()
+        if not text or text in {"---", "null", "nan", "NaN"}:
+            return None
+        try:
+            num = float(text)
+        except ValueError:
+            return None
+        return num if math.isfinite(num) else None
+    if isinstance(value, (int, float)):
+        num = float(value)
+        return num if math.isfinite(num) else None
+    try:
+        num = float(value)  # type: ignore[arg-type]
+    except (TypeError, ValueError):
+        return None
+    return num if math.isfinite(num) else None
 
 
 def _parse_dotenv(path: Path) -> dict[str, str]:
@@ -78,10 +104,8 @@ def clear_gaia_session() -> None:
     global _CACHED_GAIA_SESSION, _CACHED_GAIA_AUTH_FAILED
     with _SESSION_LOCK:
         if _CACHED_GAIA_SESSION is not None:
-            try:
+            with contextlib.suppress(OSError):
                 _CACHED_GAIA_SESSION.close()
-            except Exception:
-                pass
             _CACHED_GAIA_SESSION = None
         _CACHED_GAIA_AUTH_FAILED = False
 
@@ -125,7 +149,7 @@ def get_gaia_session(
             session.close()
             _CACHED_GAIA_AUTH_FAILED = True
             return None
-        except Exception:
+        except (requests.RequestException, OSError, RuntimeError):
             session.close()
             _CACHED_GAIA_AUTH_FAILED = True
             return None
@@ -157,12 +181,18 @@ def _fetch_via_session(
     attempts = max(1, retries)
     method = req.get_method()
     headers = dict(req.header_items())
+    raw_data: Any = req.data
+    body: bytes | str | None = (
+        bytes(raw_data)
+        if isinstance(raw_data, (bytes, bytearray, memoryview))
+        else (raw_data if isinstance(raw_data, str) or raw_data is None else None)
+    )
     for attempt in range(attempts):
         try:
             resp = session.request(
                 method,
                 req.full_url,
-                data=req.data,
+                data=body,
                 headers=headers,
                 timeout=timeout,
             )

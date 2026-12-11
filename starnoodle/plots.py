@@ -141,7 +141,7 @@ def _residual_subpanel(
             f'<line x1="{x0:.1f}" y1="{yl:.2f}" x2="{x0 + w:.1f}" y2="{yl:.2f}" '
             f'stroke="#dc2626" stroke-width="0.9" stroke-dasharray="3,3" opacity="0.7" />'
         )
-    for ph, zv in zip(phases, z_vals):
+    for ph, zv in zip(phases, z_vals, strict=True):
         px = _scale(float(ph), 0.0, 1.0, x0, x0 + w)
         zc = float(np.clip(zv, -z_lim * 0.96, z_lim * 0.96))
         py = _scale(zc, -z_lim, z_lim, y0 + h, y0)
@@ -244,7 +244,7 @@ def render_discovery_svg(
 
     ell_pts = [
         (_scale(float(r), lim, -lim, p1_x, p1_x + panel_w), _scale(float(d), -lim, lim, p1_y + full_h, p1_y))
-        for r, d in zip(ra_mas, dec_mas)
+        for r, d in zip(ra_mas, dec_mas, strict=True)
     ]
     svg.append(_polyline(ell_pts, stroke="#2563eb", width=2.0))
     px0, py0 = ell_pts[0]
@@ -330,7 +330,7 @@ def render_discovery_svg(
     svg.append(
         f'<line x1="{p2_x:.1f}" y1="{p2_y:.1f}" x2="{p2_x:.1f}" y2="{p2_y + main_h:.1f}" stroke="#dc2626" stroke-width="1.2" opacity="0.55" />'
     )
-    for ph, yo, ym, sg in zip(phases, w_orb_obs, w_orb_mod, sigma):
+    for ph, yo, ym, sg in zip(phases, w_orb_obs, w_orb_mod, sigma, strict=True):
         px = _scale(float(ph), 0.0, 1.0, p2_x, p2_x + panel_w)
         py_o = _scale(float(yo), -y_span, y_span, p2_y + main_h, p2_y)
         py_m = _scale(float(ym), -y_span, y_span, p2_y + main_h, p2_y)
@@ -421,11 +421,11 @@ def render_discovery_svg(
         )
         rv_curve = [
             (_scale(float(ph), 0.0, 1.0, p3_x, p3_x + panel_w), _scale(float(vm), rv_lo, rv_hi, p3_y + main_h, p3_y))
-            for ph, vm in zip(phase_grid, v_mod_grid)
+            for ph, vm in zip(phase_grid, v_mod_grid, strict=True)
         ]
         svg.append(_polyline(rv_curve, stroke="#059669", width=2.0))
         rv_phases = ((t_rv_days - result.t_periastron) / result.period) % 1.0
-        for ph, vo, ve in zip(rv_phases, v_obs, v_err):
+        for ph, vo, ve in zip(rv_phases, v_obs, v_err, strict=True):
             px = _scale(float(ph), 0.0, 1.0, p3_x, p3_x + panel_w)
             py = _scale(float(vo), rv_lo, rv_hi, p3_y + main_h, p3_y)
             py_hi = _scale(float(vo + ve), rv_lo, rv_hi, p3_y + main_h, p3_y)

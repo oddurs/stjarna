@@ -142,7 +142,25 @@ def _campbell_jacobian(a: float, b: float, f: float, g: float) -> tuple[np.ndarr
 
 def astrometric_mass_function(a0_mas, plx_mas, period_days):
     """Astrometric mass function f_M = (a0 / plx)^3 / (P / yr)^2 in solar masses."""
-    return (a0_mas / plx_mas) ** 3 / (period_days / DAYS_PER_YEAR) ** 2
+    a0_arr = np.asarray(a0_mas, dtype=float)
+    plx_arr = np.asarray(plx_mas, dtype=float)
+    per_arr = np.asarray(period_days, dtype=float)
+    is_scalar = a0_arr.ndim == 0 and plx_arr.ndim == 0 and per_arr.ndim == 0
+    valid = (
+        np.isfinite(a0_arr)
+        & np.isfinite(plx_arr)
+        & np.isfinite(per_arr)
+        & (a0_arr >= 0.0)
+        & (plx_arr > 0.0)
+        & (per_arr > 0.0)
+    )
+    if is_scalar and not bool(valid):
+        raise ValueError("a0_mas must be >= 0 and plx_mas, period_days must be finite and > 0")
+    safe_plx = np.where(valid, plx_arr, 1.0)
+    safe_per = np.where(valid, per_arr, 1.0)
+    safe_a0 = np.where(valid, a0_arr, 0.0)
+    res = np.where(valid, (safe_a0 / safe_plx) ** 3 / (safe_per / DAYS_PER_YEAR) ** 2, np.nan)
+    return float(res) if is_scalar else res
 
 
 @overload
@@ -166,12 +184,14 @@ def companion_mass(
     When f_m_err or m1_err is provided, returns (m2, m2_err) via exact implicit differentiation.
     Otherwise returns m2 as a float.
     """
+    if not (np.isfinite(f_m) and np.isfinite(m1)):
+        raise ValueError("f_m and m1 must be finite")
     if f_m < 0.0 or m1 < 0.0:
         raise ValueError("f_m and m1 must be non-negative")
-    if f_m_err is not None and f_m_err < 0.0:
-        raise ValueError("f_m_err must be non-negative")
-    if m1_err is not None and m1_err < 0.0:
-        raise ValueError("m1_err must be non-negative")
+    if f_m_err is not None and (not np.isfinite(f_m_err) or f_m_err < 0.0):
+        raise ValueError("f_m_err must be finite and non-negative")
+    if m1_err is not None and (not np.isfinite(m1_err) or m1_err < 0.0):
+        raise ValueError("m1_err must be finite and non-negative")
 
     want_err = f_m_err is not None or m1_err is not None
     if f_m == 0.0:

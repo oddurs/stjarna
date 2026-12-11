@@ -6,7 +6,7 @@ import platform
 import sys
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 GAIA_RELEASE_METADATA: dict[str, str] = {
@@ -127,7 +127,7 @@ class QueryRecord:
 
 def utc_now_iso() -> str:
     """Return current UTC timestamp in ISO-8601 Z format."""
-    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def format_bibtex(keys: Iterable[str] | None = None) -> str:

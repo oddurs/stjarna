@@ -471,7 +471,7 @@ def fit_orbit(
     if len(dt) <= 12:
         raise ValueError(f"need more than 12 transits to fit an orbit, got {len(dt)}")
 
-    n_ccd_total = int(len(df))
+    n_ccd_total = len(df)
     w = dt.w.values
     err = dt.err.values
     sin_th, cos_th = np.sin(dt.theta.values), np.cos(dt.theta.values)
@@ -494,6 +494,7 @@ def fit_orbit(
         if sol is None or trial.cost < sol.cost:
             sol = trial
 
+    assert sol is not None
     p, coef, jitter, mat = _refine_with_jitter(dt, base, sin_th, cos_th, t_days, w, err, sol.x, bounds)
 
     if transit_clip_sigma is not None:
@@ -629,7 +630,7 @@ def fit_orbit_with_acceleration(
     if len(dt) <= 14:
         raise ValueError(f"need more than 14 transits to fit orbit + acceleration, got {len(dt)}")
 
-    n_ccd_total = int(len(df))
+    n_ccd_total = len(df)
     w = dt.w.values
     err = dt.err.values
     sin_th, cos_th = np.sin(dt.theta.values), np.cos(dt.theta.values)
@@ -653,6 +654,7 @@ def fit_orbit_with_acceleration(
         if sol is None or trial.cost < sol.cost:
             sol = trial
 
+    assert sol is not None
     p, coef, jitter, mat = _refine_with_jitter(dt, base7, sin_th, cos_th, t_days, w, err, sol.x, bounds)
 
     if transit_clip_sigma is not None:

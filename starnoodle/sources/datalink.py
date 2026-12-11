@@ -7,7 +7,7 @@ import time
 import zipfile
 from collections.abc import Callable, Sequence
 from pathlib import Path
-from typing import TypeVar
+from typing import Any, overload
 from urllib.parse import urlencode
 from urllib.request import Request
 
@@ -22,15 +22,19 @@ DATALINK_MIRRORS: tuple[str, ...] = (DATALINK_URL,)
 NS_PER_YEAR = 1e9 * 86400.0 * 365.25
 REF_EPOCH_YEARS_AFTER_J2010 = 7.5
 
-_T = TypeVar("_T")
+
+@overload
+def _parse_tuple(cell: object) -> list[float]: ...
 
 
-def _parse_tuple(cell: object, cast: Callable[[str], _T] = float) -> list[_T]:
+@overload
+def _parse_tuple[T](cell: object, cast: Callable[[str], T]) -> list[T]: ...
+
+
+def _parse_tuple(cell: object, cast: Callable[[str], Any] = float) -> list[Any]:
     """Parse a Gaia DR4 parenthesized array cell like '(1.0, 2.0, NaN)'."""
     text = str(cell).strip()
-    if text.startswith("(") and text.endswith(")"):
-        text = text[1:-1]
-    elif text.startswith("[") and text.endswith("]"):
+    if (text.startswith("(") and text.endswith(")")) or (text.startswith("[") and text.endswith("]")):
         text = text[1:-1]
     if not text.strip():
         return []
@@ -124,7 +128,7 @@ def load_epoch_astrometry(
                 t_proc = int(getattr(tr, "transit_proc_flags", 0))
                 blended = bool(getattr(tr, "blended", False))
                 multipeak = bool(getattr(tr, "multipeak", False))
-                iterable = zip(used_vals, t_vals, theta_vals, w_vals, err_vals, ipd_vals, ccd_vals)
+                iterable = zip(used_vals, t_vals, theta_vals, w_vals, err_vals, ipd_vals, ccd_vals, strict=False)
                 for used, t_ns, theta_deg, w, err, ipd_err, ccd_flag in iterable:
                     if (not only_agis_used or used) and np.isfinite(w) and np.isfinite(err) and err > 0:
                         t = (t_ns + tr.obs_time_bary_corr) / NS_PER_YEAR - REF_EPOCH_YEARS_AFTER_J2010
@@ -145,7 +149,7 @@ def load_epoch_astrometry(
                             )
                         )
             else:
-                for used, t_ns, theta_deg, w, err in zip(used_vals, t_vals, theta_vals, w_vals, err_vals):
+                for used, t_ns, theta_deg, w, err in zip(used_vals, t_vals, theta_vals, w_vals, err_vals, strict=False):
                     if (not only_agis_used or used) and np.isfinite(w) and np.isfinite(err) and err > 0:
                         t = (t_ns + tr.obs_time_bary_corr) / NS_PER_YEAR - REF_EPOCH_YEARS_AFTER_J2010
                         rows.append(

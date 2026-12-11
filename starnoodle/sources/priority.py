@@ -3,27 +3,20 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
+from typing import Any
 
 import numpy as np
 
+from starnoodle.sources.http import finite_float
 
-def _get_field(target: Mapping[str, object] | object, key: str) -> object:
+
+def _get_field(target: Any, key: str) -> object:
     if isinstance(target, Mapping):
         return target.get(key)
     try:
         return target[key]  # handles sqlite3.Row / pandas.Series
     except (KeyError, TypeError, IndexError):
         return getattr(target, key, None)
-
-
-def _finite_float(value: object) -> float | None:
-    if value is None:
-        return None
-    try:
-        num = float(value)
-    except (TypeError, ValueError):
-        return None
-    return num if np.isfinite(num) else None
 
 
 def score_target_priority(
@@ -44,49 +37,49 @@ def score_target_priority(
     if bool(has_astro) != bool(has_rv):
         score += 100.0
 
-    ruwe = _finite_float(_get_field(target, "ruwe"))
+    ruwe = finite_float(_get_field(target, "ruwe"))
     if ruwe is not None and ruwe > 1.0:
         score += min(20.0, 4.0 * (ruwe - 1.0))
 
-    excess = _finite_float(_get_field(target, "astrometric_excess_noise"))
+    excess = finite_float(_get_field(target, "astrometric_excess_noise"))
     if excess is not None and excess > 0.0:
         score += min(15.0, 10.0 * excess)
 
-    rv_gof = _finite_float(_get_field(target, "rv_renormalised_gof"))
+    rv_gof = finite_float(_get_field(target, "rv_renormalised_gof"))
     if rv_gof is not None and rv_gof > 0.0:
         score += min(30.0, 10.0 * float(np.log1p(rv_gof)))
 
-    rv_err = _finite_float(_get_field(target, "radial_velocity_error"))
+    rv_err = finite_float(_get_field(target, "radial_velocity_error"))
     if rv_err is not None and rv_err > 0.0:
         score += min(25.0, 2.0 * rv_err)
 
-    parallax = _finite_float(_get_field(target, "parallax"))
+    parallax = finite_float(_get_field(target, "parallax"))
     if parallax is not None and parallax > 0.0:
         score += min(25.0, 8.0 * float(np.log1p(parallax)))
 
     niche_raw = _get_field(target, "niche")
     niche = str(niche_raw).strip().lower() if niche_raw is not None else ""
-    if "exoplanet" in niche and parallax is not None and parallax >= 15.0:
-        score += 10.0
-    elif "dark" in niche and rv_err is not None and rv_err >= 5.0:
+    if ("exoplanet" in niche and parallax is not None and parallax >= 15.0) or (
+        "dark" in niche and rv_err is not None and rv_err >= 5.0
+    ):
         score += 10.0
 
-    ipd_harm = _finite_float(_get_field(target, "ipd_gof_harmonic_amplitude"))
+    ipd_harm = finite_float(_get_field(target, "ipd_gof_harmonic_amplitude"))
     if ipd_harm is not None:
         if ipd_harm >= 0.15:
             score -= 40.0
         elif ipd_harm >= 0.05:
             score -= 5.0
 
-    ipd_mpk = _finite_float(_get_field(target, "ipd_frac_multi_peak"))
+    ipd_mpk = finite_float(_get_field(target, "ipd_frac_multi_peak"))
     if ipd_mpk is not None and ipd_mpk > 0.0:
         score -= 30.0
 
-    ipd_odd = _finite_float(_get_field(target, "ipd_frac_odd_win"))
+    ipd_odd = finite_float(_get_field(target, "ipd_frac_odd_win"))
     if ipd_odd is not None and ipd_odd > 0.0:
         score -= 20.0
 
-    vis_per = _finite_float(_get_field(target, "visibility_periods_used"))
+    vis_per = finite_float(_get_field(target, "visibility_periods_used"))
     if vis_per is not None:
         if vis_per >= 40.0:
             score += 10.0

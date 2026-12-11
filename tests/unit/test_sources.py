@@ -125,27 +125,32 @@ class TestSourcesAndGaiaShim(unittest.TestCase):
             self.assertEqual(out, cached)
 
     def test_offline_network_error_handling_and_cache(self):
-        with mock.patch("starnoodle.gaia.urlopen", side_effect=URLError("offline")):
-            with self.assertRaises(gaia.GaiaServiceError):
-                gaia.tap_query("SELECT 1", retries=1)
+        with (
+            mock.patch("starnoodle.gaia.urlopen", side_effect=URLError("offline")),
+            self.assertRaises(gaia.GaiaServiceError),
+        ):
+            gaia.tap_query("SELECT 1", retries=1)
 
         http_err = HTTPError(gaia.TAP_URL, 400, "Bad Request", hdrs=None, fp=None)
-        with mock.patch("starnoodle.gaia.urlopen", side_effect=http_err):
-            with self.assertRaises(gaia.GaiaServiceError):
-                gaia.tap_query("SELECT bad", retries=2)
+        with (
+            mock.patch("starnoodle.gaia.urlopen", side_effect=http_err),
+            self.assertRaises(gaia.GaiaServiceError),
+        ):
+            gaia.tap_query("SELECT bad", retries=2)
 
         empty_resp = mock.MagicMock()
         empty_resp.__enter__.return_value.read.return_value = b"period,period_error\n"
-        with mock.patch("starnoodle.gaia.urlopen", return_value=empty_resp):
-            with self.assertRaises(LookupError):
-                gaia.fetch_published_orbit(12345, columns=["period", "period_error"], retries=1)
+        with mock.patch("starnoodle.gaia.urlopen", return_value=empty_resp), self.assertRaises(LookupError):
+            gaia.fetch_published_orbit(12345, columns=["period", "period_error"], retries=1)
 
         bad_zip_resp = mock.MagicMock()
         bad_zip_resp.__enter__.return_value.read.return_value = b"<html>error</html>"
         with tempfile.TemporaryDirectory() as tmp:
-            with mock.patch("starnoodle.gaia.urlopen", return_value=bad_zip_resp):
-                with self.assertRaises(gaia.GaiaServiceError):
-                    gaia.fetch_epoch_astrometry(999, dest_dir=tmp, retries=1)
+            with (
+                mock.patch("starnoodle.gaia.urlopen", return_value=bad_zip_resp),
+                self.assertRaises(gaia.GaiaServiceError),
+            ):
+                gaia.fetch_epoch_astrometry(999, dest_dir=tmp, retries=1)
 
             cached = Path(tmp) / "999.epoch_astrometry.csv"
             cached.write_text("dummy\n")
@@ -232,11 +237,13 @@ class TestSourcesAndGaiaShim(unittest.TestCase):
             self.assertEqual(set(partial), {111})
             self.assertTrue(partial[111].is_file())
 
-            with mock.patch("starnoodle.gaia.urlopen", side_effect=URLError("Connection reset")):
-                with self.assertRaises(gaia.GaiaServiceError):
-                    gaia.fetch_epoch_astrometry_batch(
-                        [111, 222], dest_dir=tmp, retries=1, chunk_size=1, ignore_errors=False
-                    )
+            with (
+                mock.patch("starnoodle.gaia.urlopen", side_effect=URLError("Connection reset")),
+                self.assertRaises(gaia.GaiaServiceError),
+            ):
+                gaia.fetch_epoch_astrometry_batch(
+                    [111, 222], dest_dir=tmp, retries=1, chunk_size=1, ignore_errors=False
+                )
 
         seen_sql: list[str] = []
 

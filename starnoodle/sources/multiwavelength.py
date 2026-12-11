@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import math
 from collections.abc import Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
@@ -13,6 +12,7 @@ from urllib.request import Request
 import pandas as pd
 
 from starnoodle.sources.http import GaiaServiceError, http_fetch
+from starnoodle.sources.http import finite_float as _finite_float
 
 VIZIER_ASU_URL = "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv"
 VIZIER_MIRRORS: tuple[str, ...] = (
@@ -44,20 +44,6 @@ MULTIWAVELENGTH_CATALOGS: dict[str, VizierCatalogSpec] = {
     "apogee": VizierCatalogSpec("apogee", "III/286/allstar", "spectroscopy", 5.0, "APOGEE DR17"),
     "lamost": VizierCatalogSpec("lamost", "V/156/dr7lrs", "spectroscopy", 5.0, "LAMOST DR7"),
 }
-
-
-def _finite_float(val: Any) -> float | None:
-    if val is None:
-        return None
-    if isinstance(val, str):
-        val = val.strip()
-        if not val or val in ("---", "null", "nan", "NaN"):
-            return None
-    try:
-        out = float(val)
-    except (TypeError, ValueError):
-        return None
-    return out if math.isfinite(out) else None
 
 
 def _clean_str(val: Any) -> str | None:

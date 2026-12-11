@@ -175,18 +175,18 @@ class TestOrbitMath(unittest.TestCase):
                 rows.append((t, theta_tr[idx], f_al_tr[idx], 0.0, 0.08, idx))
         d = pd.DataFrame(rows, columns=["t", "theta", "f_al", "w", "err", "transit_id"])
 
-        true = dict(
-            period=420.0,
-            eccentricity=0.55,
-            t_periastron=115.0,
-            semi_major_axis=2.4,
-            inclination=62.0,
-            arg_periastron=140.0,
-            pos_ascending_node=55.0,
-            parallax=8.5,
-            pmra=-32.0,
-            pmdec=14.0,
-        )
+        true = {
+            "period": 420.0,
+            "eccentricity": 0.55,
+            "t_periastron": 115.0,
+            "semi_major_axis": 2.4,
+            "inclination": 62.0,
+            "arg_periastron": 140.0,
+            "pos_ascending_node": 55.0,
+            "parallax": 8.5,
+            "pmra": -32.0,
+            "pmdec": 14.0,
+        }
         ti = fo.thiele_innes(
             true["semi_major_axis"],
             true["inclination"],
