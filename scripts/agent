@@ -2,9 +2,10 @@
 set -euo pipefail
 
 # Disallowed attribution pattern (split literals to avoid self-matching scans).
-FORBIDDEN_RE='(\bcl''aude\b|\banth''ropic\b|co-auth''ored-by:|gener''ated (with|by) (an )?(ai|llm|assi''stant))'
+FORBIDDEN_RE='(\bcl''aude\b|\banth''ropic\b|co-auth''ored-by:|gener''ated (with|by) (an )?(a''i|llm|assi''stant))'
 BRANCH_RE='^(feat|fix|chore|docs|perf|refactor|test)/[a-z0-9][a-z0-9._-]*$'
 CONVENTIONAL_RE='^(feat|fix|chore|docs|perf|refactor|test)(\([a-z0-9._-]+\))?: [^[:space:]].*$'
+SHARED_SYMLINKS=(".venv" "web/node_modules" "data")
 
 die() {
   echo "agent: $*" >&2
@@ -40,6 +41,33 @@ check_not_default_branch() {
   if [ "$branch" = "main" ] || [ "$branch" = "master" ]; then
     die "refusing to run on default branch '$branch'; create a feature branch with 'scripts/agent start <type>/<slug>'"
   fi
+}
+
+link_shared_paths() {
+  local src_root="$1"
+  local dst_root="$2"
+  local rel src dst
+  for rel in "${SHARED_SYMLINKS[@]}"; do
+    src="$src_root/$rel"
+    dst="$dst_root/$rel"
+    if [ -e "$src" ] && [ ! -e "$dst" ] && [ ! -L "$dst" ]; then
+      if [ -d "$(dirname "$dst")" ]; then
+        ln -s "$src" "$dst"
+      fi
+    fi
+  done
+}
+
+unlink_shared_paths() {
+  local dst_root="$1"
+  local rel dst
+  for rel in "${SHARED_SYMLINKS[@]}"; do
+    dst="$dst_root/$rel"
+    # Remove only symlinks; never delete real directories or targets in the primary checkout.
+    if [ -L "$dst" ]; then
+      rm -f "$dst"
+    fi
+  done
 }
 
 validate_commit_message() {
@@ -161,6 +189,62 @@ cmd_list() {
   done < <(git worktree list --porcelain; echo "")
 }
 
+cmd_status() {
+  local root common branch dirty dirty_count pr_info
+  root="$(repo_root)"
+  common="$(common_root)"
+  branch="$(current_branch)"
+  dirty="$(git status --porcelain)"
+  if [ -n "$dirty" ]; then
+    dirty_count="$(printf '%s\n' "$dirty" | wc -l | tr -d ' ')"
+  else
+    dirty_count="0"
+  fi
+
+  echo "Branch: ${branch:-DETACHED}"
+  echo "Worktree: $root"
+  echo "Primary checkout: $common"
+  echo "Dirty files: $dirty_count"
+  if [ "$dirty_count" != "0" ]; then
+    printf '%s\n' "$dirty"
+  fi
+
+  if [ -n "$branch" ] && [ "$branch" != "main" ] && [ "$branch" != "master" ] && command -v gh >/dev/null 2>&1; then
+    pr_info="$(gh pr view "$branch" --json number,state,url,title --jq '"#\(.number) [\(.state)] \(.title) (\(.url))"' 2>/dev/null || true)"
+    if [ -n "$pr_info" ]; then
+      echo "PR: $pr_info"
+    else
+      echo "PR: none"
+    fi
+  else
+    echo "PR: none"
+  fi
+}
+
+cmd_prune() {
+  local common base_ref merged_branches
+  common="$(common_root)"
+
+  git -C "$common" worktree prune
+  echo "Pruned stale worktree metadata."
+
+  if git -C "$common" show-ref --verify --quiet refs/remotes/origin/main; then
+    base_ref="origin/main"
+  elif git -C "$common" show-ref --verify --quiet refs/heads/main; then
+    base_ref="main"
+  else
+    base_ref="HEAD"
+  fi
+
+  merged_branches="$(git -C "$common" branch --merged "$base_ref" --format='%(refname:short)' | grep -Ev '^(main|master)$' || true)"
+  if [ -n "$merged_branches" ]; then
+    echo "Merged local branches (safe to delete with 'git branch -d <branch>'):"
+    printf '%s\n' "$merged_branches" | sed 's/^/  - /'
+  else
+    echo "Merged local branches: none"
+  fi
+}
+
 cmd_start() {
   local branch="${1:-}"
   [ -n "$branch" ] || die "usage: scripts/agent start <type>/<slug>"
@@ -168,7 +252,8 @@ cmd_start() {
     die "invalid branch name '$branch' (expected <type>/<slug> with type in feat|fix|chore|docs|perf|refactor|test)"
   fi
 
-  local base_dir target_dir start_ref
+  local common base_dir target_dir start_ref
+  common="$(common_root)"
   base_dir="$(worktree_base)"
   target_dir="$base_dir/$branch"
 
@@ -190,6 +275,7 @@ cmd_start() {
 
   mkdir -p "$(dirname "$target_dir")"
   git worktree add -b "$branch" "$target_dir" "$start_ref" >&2
+  link_shared_paths "$common" "$target_dir"
   printf '%s\n' "$target_dir"
 }
 
@@ -332,6 +418,7 @@ cmd_done() {
   common="$(common_root)"
 
   if [ -d "$target_dir" ]; then
+    unlink_shared_paths "$target_dir"
     if [ "$force" -eq 1 ]; then
       git -C "$common" worktree remove --force "$target_dir"
     else
@@ -360,7 +447,9 @@ Commands:
   commit <subject> [body]         Validate Conventional Commit and commit on a feature branch
   pr [--auto] [--title ...] ...   Push feature branch, open PR, and optionally enable auto-merge
   sync                            Fetch origin and rebase current feature branch onto origin/main
-  done [--force] [<branch>]       Remove worktree and delete local branch
+  done [--force] [<branch>]       Remove worktree symlinks, worktree checkout, and local branch
+  prune                           Prune stale worktree metadata and list merged local branches
+  status                          Show branch, worktree path, dirty files, and open PR status
   list                            List active worktrees with branch and clean/dirty status
 EOF
 }
@@ -376,6 +465,8 @@ case "$cmd" in
   pr) cmd_pr "$@" ;;
   sync) cmd_sync "$@" ;;
   done) cmd_done "$@" ;;
+  prune) cmd_prune "$@" ;;
+  status) cmd_status "$@" ;;
   list) cmd_list "$@" ;;
   -h|--help|"") usage ;;
   *) die "unknown command '$cmd' (run 'scripts/agent --help')" ;;

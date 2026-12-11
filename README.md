@@ -8,7 +8,7 @@ Stjarna is a Gaia DR4 astrometric and radial-velocity orbit discovery, 8-pillar 
 - `results/`: Tracked verified catalog outputs (`discoveries.json`, `discoveries.md`), orbit SVG plots (`plots/`), paper artifacts (`paper/`), and the publication submission bundle (`submission/`).
 - `web/`: Next.js portal that displays the verified catalog, methods and calibration metrics, and submission bundle downloads.
 - `scripts/task`: Unified task runner (`fmt`, `fmt:check`, `lint`, `test:fast`, `test`, `build`, `check`, `status`) shared by local development, git hooks, and CI.
-- `scripts/agent`: Worktree and pull-request workflow CLI (`doctor`, `start`, `check`, `commit`, `pr`, `sync`, `done`, `list`). See [CONTRIBUTING.md](CONTRIBUTING.md).
+- `scripts/agent`: Worktree and pull-request workflow CLI (`doctor`, `start`, `check`, `commit`, `pr`, `sync`, `done`, `prune`, `status`, `list`). See [AGENTS.md](AGENTS.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
 - `tests/`: Unit tests (`tests/unit/`) and local-data integration tests (`tests/integration/`).
 
 ## Quickstart

@@ -109,6 +109,53 @@ class TestAgentWorkflow(unittest.TestCase):
             branch_check = _run(["git", "show-ref", "--verify", "refs/heads/feat/test-wt"], cwd=repo)
             self.assertNotEqual(branch_check.returncode, 0)
 
+    def test_worktree_auto_symlinks_safe_done_prune_and_status(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            repo = _init_temp_repo(root)
+            # Ignore local caches just like the real repo so symlinks keep the worktree clean
+            (repo / ".gitignore").write_text(".venv\n/data\nweb/node_modules\n", encoding="utf-8")
+            _run(["git", "add", ".gitignore"], cwd=repo)
+            _run(["git", "commit", "-m", "chore: add gitignore"], cwd=repo)
+
+            # Seed primary checkout caches with sentinel files
+            venv_dir = repo / ".venv"
+            data_dir = repo / "data"
+            venv_dir.mkdir()
+            data_dir.mkdir()
+            (venv_dir / "sentinel.txt").write_text("keep-venv\n", encoding="utf-8")
+            (data_dir / "sentinel.txt").write_text("keep-data\n", encoding="utf-8")
+
+            wt_root = root / "worktrees"
+            wt_env = {"STJARNA_WORKTREE_ROOT": str(wt_root)}
+
+            res_start = _run([str(AGENT_SCRIPT), "start", "chore/symlink-check"], cwd=repo, env=wt_env)
+            self.assertEqual(res_start.returncode, 0, res_start.stderr)
+            wt_path = Path(res_start.stdout.strip())
+
+            # start auto-symlinks .venv and data from primary checkout into the new worktree
+            self.assertTrue((wt_path / ".venv").is_symlink())
+            self.assertTrue((wt_path / "data").is_symlink())
+            self.assertEqual((wt_path / ".venv").resolve(), venv_dir.resolve())
+            self.assertEqual((wt_path / "data").resolve(), data_dir.resolve())
+
+            # status reports branch, worktree path, and clean state
+            res_status = _run([str(AGENT_SCRIPT), "status"], cwd=wt_path, env=wt_env)
+            self.assertEqual(res_status.returncode, 0, res_status.stderr)
+            self.assertIn("chore/symlink-check", res_status.stdout)
+            self.assertIn(str(wt_path), res_status.stdout)
+
+            # done removes worktree & symlinks WITHOUT deleting primary .venv or data
+            res_done = _run([str(AGENT_SCRIPT), "done", "--force", "chore/symlink-check"], cwd=repo, env=wt_env)
+            self.assertEqual(res_done.returncode, 0, res_done.stderr)
+            self.assertFalse(wt_path.exists())
+            self.assertEqual((venv_dir / "sentinel.txt").read_text(encoding="utf-8"), "keep-venv\n")
+            self.assertEqual((data_dir / "sentinel.txt").read_text(encoding="utf-8"), "keep-data\n")
+
+            # prune exits cleanly on primary repo
+            res_prune = _run([str(AGENT_SCRIPT), "prune"], cwd=repo, env=wt_env)
+            self.assertEqual(res_prune.returncode, 0, res_prune.stderr)
+
     def test_commit_msg_hook_validation(self):
         with tempfile.TemporaryDirectory() as tmp:
             msg_file = Path(tmp) / "COMMIT_EDITMSG"
