@@ -77,7 +77,7 @@ export default function SubmissionPage() {
         </h1>
         <p className="mt-1 max-w-3xl text-sm text-slate-400">
           Strict publishable subset filtered from the vetted Gaia DR4 catalog
-          (zero 8-pillar FAILs, zero published astrometric NSS orbits, and zero
+          (zero 10-pillar FAILs, zero published astrometric NSS orbits, and zero
           unresolved SB1 eccentricity discrepancies), paired with a compilable
           RNAAS AASTeX6.31 manuscript, Zenodo metadata, and SHA-256 checksums.
         </p>
@@ -273,7 +273,7 @@ export default function SubmissionPage() {
                   <th className="px-4 py-3">Desig</th>
                   <th className="px-4 py-3">Source ID</th>
                   <th className="px-4 py-3">Tier</th>
-                  <th className="px-4 py-3">8-Pillar</th>
+                  <th className="px-4 py-3">10-Pillar</th>
                   <th className="px-4 py-3">NSS Status</th>
                   <th className="px-4 py-3 text-right">|Δe|</th>
                   <th className="px-4 py-3">Exclusion Reasons</th>

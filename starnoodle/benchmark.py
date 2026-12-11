@@ -147,6 +147,7 @@ def run_benchmark_validation(
             neighbor_data={"blend_risk": "NONE", "n_neighbors": 0, "neighbors": []},
             nss_data={"publication_status": "PUBLISHED_ASTRO"},
             alias_dbic=200.0,
+            include_extended_pillars=True,
         )
         entry: dict[str, Any] = {
             "key": key,

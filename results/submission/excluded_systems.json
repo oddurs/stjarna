@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-11T20:38:45Z",
+  "generated_at_utc": "2026-12-11T21:21:26Z",
   "software": "stjarna",
   "n_total_vetted": 31,
   "n_publishable": 23,
@@ -14,10 +14,11 @@
       "classification": "stellar_or_wd_binary",
       "period": 320.4456218031593,
       "eccentricity": 0.0401342937819571,
-      "verification_status": "WARN",
+      "verification_status": "FAIL",
       "publication_status": "SB1_UPGRADED",
       "e_astro_sb1_delta": 0.7504,
       "exclusion_reasons": [
+        "verification_fail:rv_astro_consistency",
         "eccentricity_discrepancy_pending_rv(|de|=0.750)"
       ]
     },
@@ -30,10 +31,11 @@
       "classification": "stellar_or_wd_binary",
       "period": 336.54031989680317,
       "eccentricity": 0.08086076842377404,
-      "verification_status": "WARN",
+      "verification_status": "FAIL",
       "publication_status": "SB1_UPGRADED",
       "e_astro_sb1_delta": 0.6758,
       "exclusion_reasons": [
+        "verification_fail:rv_astro_consistency",
         "eccentricity_discrepancy_pending_rv(|de|=0.676)"
       ]
     },
@@ -62,10 +64,11 @@
       "classification": "stellar_or_wd_binary",
       "period": 364.9142888153388,
       "eccentricity": 0.6116727600489895,
-      "verification_status": "WARN",
+      "verification_status": "FAIL",
       "publication_status": "UNMODELED",
       "e_astro_sb1_delta": null,
       "exclusion_reasons": [
+        "verification_fail:cmd_and_degeneracy",
         "one_year_alias_degeneracy_pending_rv"
       ]
     },

@@ -56,6 +56,14 @@ export function VerificationScorecard({
   const nb = v.neighbor_blend ?? null;
   const nss = v.nss_status ?? null;
   const mw = v.multiwavelength ?? null;
+  const p2 = v.checks.find((c) => c.name === "scan_angle_psf") ?? null;
+  const p9 = v.checks.find((c) => c.name === "rv_astro_consistency") ?? null;
+  const p10 = v.checks.find((c) => c.name === "cmd_and_degeneracy") ?? null;
+  const p2m = (p2?.metrics ?? {}) as Record<string, unknown>;
+  const p9m = (p9?.metrics ?? {}) as Record<string, unknown>;
+  const p10m = (p10?.metrics ?? {}) as Record<string, unknown>;
+  const numOrNull = (val: unknown): number | null =>
+    typeof val === "number" && Number.isFinite(val) ? val : null;
 
   return (
     <section
@@ -71,10 +79,11 @@ export function VerificationScorecard({
               {pillarCount}-Pillar Verification Engine Scorecard
             </h2>
             <p className="mt-0.5 text-xs text-slate-400">
-              Scan-law aliasing, cos(2ψ) PSF blend test, odd/even OOS CV,
-              residual autocorrelation, dark-companion exclusion, Gaia 10&quot;
-              cone search, LOTO/posterior convergence, and multi-wavelength SED
-              &amp; variability follow-up.
+              Scan-law aliasing, cos(2ψ) PSF &amp; Rayleigh R_2ψ uniformity,
+              odd/even OOS CV, residual autocorrelation, dark-companion
+              exclusion, Gaia 10&quot; cone search, LOTO/posterior convergence,
+              multi-wavelength SED, RV–astrometry consistency, and CMD
+              binary-lift / parallax-degeneracy audit.
             </p>
           </div>
         </div>
@@ -281,6 +290,111 @@ export function VerificationScorecard({
           )}
         </div>
       </div>
+
+      {/* Pillars 9 & 10 Detail Cards: RV-Astrometry Consistency & CMD / Parallax Degeneracy */}
+      {p9 || p10 ? (
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          {p9 ? (
+            <div className="rounded-lg border border-slate-800/80 bg-[#080d17] p-4">
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <h3 className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  RV–Astrometry Consistency (Pillar 9)
+                </h3>
+                <span
+                  className={`rounded border px-2 py-0.5 font-mono-num text-[10px] font-semibold ${STATUS_BADGE[p9.status]}`}
+                >
+                  {p9.status}
+                </span>
+              </div>
+              <div className="space-y-1.5 text-xs">
+                <div className="flex justify-between gap-2 border-b border-slate-800/60 py-1">
+                  <span className="text-slate-400">SB1 |ΔP|/P / |Δe|</span>
+                  <span className="font-mono-num text-slate-100">
+                    {numOrNull(p9m.sb1_dp_rel) !== null
+                      ? `${(numOrNull(p9m.sb1_dp_rel)! * 100).toFixed(2)}%`
+                      : "—"}{" "}
+                    /{" "}
+                    {numOrNull(p9m.sb1_de) !== null
+                      ? fmtNum(numOrNull(p9m.sb1_de), 3)
+                      : "—"}
+                  </span>
+                </div>
+                <div className="flex justify-between gap-2 border-b border-slate-800/60 py-1">
+                  <span className="text-slate-400">Joint Epoch RVs (N)</span>
+                  <span className="font-mono-num text-slate-100">
+                    {numOrNull(p9m.n_rv) !== null && numOrNull(p9m.n_rv)! > 0
+                      ? `${Math.round(numOrNull(p9m.n_rv)!)} epochs (dBIC ${fmtNum(numOrNull(p9m.rv_dbic_vs_const), 1)})`
+                      : "None"}
+                  </span>
+                </div>
+                <div className="flex justify-between gap-2 py-1">
+                  <span className="text-slate-400">RV RMS / K1</span>
+                  <span className="font-mono-num text-slate-100">
+                    {numOrNull(p9m.rv_rms_over_k1) !== null
+                      ? fmtNum(numOrNull(p9m.rv_rms_over_k1), 3)
+                      : "—"}
+                  </span>
+                </div>
+              </div>
+            </div>
+          ) : null}
+
+          {p10 ? (
+            <div className="rounded-lg border border-slate-800/80 bg-[#080d17] p-4">
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <h3 className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  CMD Binary-Lift &amp; Parallax Degeneracy (Pillar 10)
+                </h3>
+                <span
+                  className={`rounded border px-2 py-0.5 font-mono-num text-[10px] font-semibold ${STATUS_BADGE[p10.status]}`}
+                >
+                  {p10.status}
+                </span>
+              </div>
+              <div className="space-y-1.5 text-xs">
+                <div className="flex justify-between gap-2 border-b border-slate-800/60 py-1">
+                  <span className="text-slate-400">
+                    CMD ΔM_G (vs Single MS)
+                  </span>
+                  <span className="font-mono-num text-slate-100">
+                    {numOrNull(p10m.cmd_delta_mg) !== null
+                      ? `${signedFmt(numOrNull(p10m.cmd_delta_mg), 2)} mag`
+                      : "— (evolved / WD)"}
+                  </span>
+                </div>
+                <div className="flex justify-between gap-2 border-b border-slate-800/60 py-1">
+                  <span className="text-slate-400">
+                    |corr(ϖ, a0)| / σ_ϖ Ratio
+                  </span>
+                  <span className="font-mono-num text-slate-100">
+                    {numOrNull(p10m.corr_plx_a0) !== null
+                      ? fmtNum(numOrNull(p10m.corr_plx_a0), 3)
+                      : "—"}{" "}
+                    /{" "}
+                    {numOrNull(p10m.plx_err_ratio) !== null
+                      ? `${fmtNum(numOrNull(p10m.plx_err_ratio), 2)}×`
+                      : "—"}
+                  </span>
+                </div>
+                <div className="flex justify-between gap-2 py-1">
+                  <span className="text-slate-400">
+                    Rayleigh R_2ψ / 1-yr Dist
+                  </span>
+                  <span className="font-mono-num text-slate-100">
+                    {numOrNull(p2m.rayleigh_r2psi) !== null
+                      ? fmtNum(numOrNull(p2m.rayleigh_r2psi), 3)
+                      : "—"}{" "}
+                    /{" "}
+                    {numOrNull(p10m.one_year_frac) !== null
+                      ? `${(numOrNull(p10m.one_year_frac)! * 100).toFixed(1)}%`
+                      : "—"}
+                  </span>
+                </div>
+              </div>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
 
       {/* Dedicated Multi-Wavelength Follow-Up Card (Pillar 8) */}
       {mw ? (
