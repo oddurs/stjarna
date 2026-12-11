@@ -25,7 +25,7 @@ git config core.hooksPath .githooks
 # 1. Verify environment, hooks, virtualenv, ruff, gh auth, and active worktrees
 ./scripts/agent doctor
 
-# 2. Start an isolated worktree and branch from origin/main
+# 2. Start an isolated worktree and branch from origin/main (auto-symlinks .venv, web/node_modules, data)
 wt="$(./scripts/agent start feat/my-change)"
 cd "$wt"
 
@@ -46,7 +46,7 @@ git add -A
 ./scripts/agent done feat/my-change
 ```
 
-Use `./scripts/agent list` to inspect all active worktrees and their clean or dirty state.
+Use `./scripts/agent list` to inspect all active worktrees, `./scripts/agent status` to inspect the current worktree and open PR, and `./scripts/agent prune` to prune stale worktree metadata and list merged local branches. See [AGENTS.md](AGENTS.md) for the concise engineering contract.
 
 ## Task Seam (`scripts/task`)
 

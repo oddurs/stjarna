@@ -4,14 +4,15 @@
 !.env.example
 
 # Python virtual environment and build artifacts
-.venv/
+.venv
 __pycache__/
 *.py[cod]
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
 
-# Raw Gaia archive downloads and local SQLite working database
+# Raw Gaia archive downloads and local SQLite working database (also covers worktree symlink)
+/data
 data/raw/
 data/discoveries.db*
 
@@ -20,7 +21,7 @@ results/daemon_status.json
 
 # Next.js web portal build and dependency artifacts
 web/.next/
-web/node_modules/
+web/node_modules
 
 # OS metadata
 .DS_Store
