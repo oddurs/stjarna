@@ -602,6 +602,16 @@ class DiscoveryCatalog:
         else:
             where += " AND astro_status = 'pending'"
 
+        order = "priority_score DESC, fetch_attempts ASC, source_id ASC"
+        if use_rv and (limit is not None or budget_seconds is not None):
+            # RV retries can exhaust the budget before any new target gets astrometry.
+            order = f"""
+                (astro_status = 'pending' AND rv_status = 'pending' AND fetch_attempts = 0
+                 AND ROW_NUMBER() OVER (
+                     PARTITION BY astro_status, rv_status, fetch_attempts ORDER BY {order}
+                 ) = 1) DESC,
+                {order}
+            """
         limit_sql = f" LIMIT {int(limit)}" if limit is not None else ""
         with self._connect() as conn:
             rows = conn.execute(
@@ -609,7 +619,7 @@ class DiscoveryCatalog:
                 SELECT source_id, niche, astro_status, rv_status, fetch_attempts
                 FROM targets
                 {where}
-                ORDER BY priority_score DESC, fetch_attempts ASC, source_id ASC{limit_sql}
+                ORDER BY {order}{limit_sql}
                 """,
                 params,
             ).fetchall()

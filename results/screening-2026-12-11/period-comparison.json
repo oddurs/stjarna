@@ -1,0 +1,31 @@
+{
+  "source_id": "1741667001544338176",
+  "astrometry_sha256": "03f7890d4df18e9f6c6df6d3bf17dd658291bb77183d29f31d5b8c113741b5eb",
+  "n_transits": 61,
+  "ccd_clip_sigma": 3,
+  "transit_clipping": false,
+  "objective": "sum(log(err_i^2 + jitter^2) + residual_i^2 / (err_i^2 + jitter^2))",
+  "initial_eccentricities": [0.1, 0.6, 0.9],
+  "initial_periastron_phase": "k / 12 for k = 0 through 11",
+  "eccentricity_bounds": [0, 0.99],
+  "jitter_search_bounds_mas": [0, 2],
+  "jitter_tolerance_mas": 1e-8,
+  "fits": [
+    {
+      "period_days": 93.38503856,
+      "eccentricity": 0.67673164,
+      "periastron_days": 99.93085406,
+      "jitter_mas": 0.005817543495782326,
+      "objective": -352.8897042152843
+    },
+    {
+      "period_days": 94.5,
+      "eccentricity": 0.53812313,
+      "periastron_days": -10.60726356,
+      "jitter_mas": 0.066573153317484,
+      "objective": -256.4383356683752
+    }
+  ],
+  "bic_94_5_minus_93_385_fixed_periods": 96.45136854690912,
+  "bic_94_5_minus_93_385_with_period_penalty": 92.34049468273581
+}

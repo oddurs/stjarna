@@ -229,6 +229,10 @@ class TestSolversAndPlotsUnit(unittest.TestCase):
         res12 = _dummy_orbit_result()
         svg12 = render_discovery_svg(df, res12, source_id=1001)
         self.assertEqual(ET.fromstring(svg12).attrib["width"], "772")
+        ellipse = ET.fromstring(svg12).find("{*}polyline")
+        self.assertIsNotNone(ellipse)
+        ra_pixels = [float(point.split(",")[0]) for point in ellipse.attrib["points"].split()]
+        self.assertGreater(max(ra_pixels) - min(ra_pixels), 1.0)
 
         res_j = JointOrbitResult(
             **res12.to_dict(),

@@ -22,7 +22,7 @@ from starnoodle.solvers.radial_velocity import JointOrbitResult, radial_velocity
 
 
 def _scale(val: float, lo: float, hi: float, px0: float, px1: float) -> float:
-    if hi <= lo:
+    if hi == lo:
         return 0.5 * (px0 + px1)
     return px0 + (val - lo) / (hi - lo) * (px1 - px0)
 

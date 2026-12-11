@@ -40,6 +40,10 @@ git config core.hooksPath .githooks
 
 Run `./scripts/task check` to execute `lint`, the full test suite (including integration tests when `data/raw/` is populated), and `web:build`.
 
+## Discovery search record
+
+The [11 December search report](results/search-2026-12-11.md) records 17 newly screened targets, seven screening passes, and two leads without a prior orbit found in the checked catalogs. It includes verification results, prior-catalog matches, input hashes, and diagnostic plots. The leads remain unconfirmed.
+
 ## CLI Usage
 
 The package installs the `stjarna` command (and retains `starnoodle` as an alias):

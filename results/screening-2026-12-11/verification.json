@@ -1,0 +1,207 @@
+{
+  "106051542927008128": {
+    "method": "goodman_weare_mcmc",
+    "ess": 76.71227813632113,
+    "period_days": {
+      "p16": 1925.7948189589802,
+      "p50": 2048.3647194599334,
+      "p84": 2207.3316354181093,
+      "plus": 158.96691595817583,
+      "minus": 122.56990050095328
+    },
+    "overall_status": "WARN",
+    "checks": {
+      "scan_law_alias": "PASS",
+      "scan_angle_psf": "WARN",
+      "oos_cv": "PASS",
+      "residual_diagnostics": "PASS",
+      "dark_companion_exclusion": "PASS",
+      "neighbor_and_nss": "PASS",
+      "loto_and_posterior": "PASS",
+      "multiwavelength_sed_var": "WARN"
+    },
+    "neighbors": 0,
+    "blend_risk": "NONE",
+    "vizier_matches": [
+      "tmass",
+      "allwise",
+      "rxs2"
+    ],
+    "vizier_errors": {}
+  },
+  "1409536042377187072": {
+    "method": "goodman_weare_mcmc",
+    "ess": 75.12334607451639,
+    "period_days": {
+      "p16": 1978.058450185734,
+      "p50": 2076.1584018707035,
+      "p84": 2163.8342831223235,
+      "plus": 87.67588125162001,
+      "minus": 98.09995168496948
+    },
+    "overall_status": "FAIL",
+    "checks": {
+      "scan_law_alias": "PASS",
+      "scan_angle_psf": "FAIL",
+      "oos_cv": "PASS",
+      "residual_diagnostics": "FAIL",
+      "dark_companion_exclusion": "PASS",
+      "neighbor_and_nss": "PASS",
+      "loto_and_posterior": "PASS",
+      "multiwavelength_sed_var": "PASS"
+    },
+    "neighbors": 1,
+    "blend_risk": "LOW",
+    "vizier_matches": [
+      "tmass",
+      "allwise"
+    ],
+    "vizier_errors": {}
+  },
+  "1741667001544338176": {
+    "method": "marginalized_student_t_is",
+    "ess": 3014.4120615067923,
+    "period_days": {
+      "p16": 93.30293265419728,
+      "p50": 93.38323730945375,
+      "p84": 93.47060417901719,
+      "plus": 0.08736686956343931,
+      "minus": 0.08030465525646946
+    },
+    "overall_status": "PASS",
+    "checks": {
+      "scan_law_alias": "PASS",
+      "scan_angle_psf": "PASS",
+      "oos_cv": "PASS",
+      "residual_diagnostics": "PASS",
+      "dark_companion_exclusion": "PASS",
+      "neighbor_and_nss": "PASS",
+      "loto_and_posterior": "PASS",
+      "multiwavelength_sed_var": "PASS"
+    },
+    "neighbors": 1,
+    "blend_risk": "LOW",
+    "vizier_matches": [
+      "tmass",
+      "allwise"
+    ],
+    "vizier_errors": {}
+  },
+  "2106590508461039232": {
+    "method": "marginalized_student_t_is",
+    "ess": 691.7133571550013,
+    "period_days": {
+      "p16": 302.26607440651395,
+      "p50": 303.1531168023424,
+      "p84": 304.1138427056605,
+      "plus": 0.960725903318064,
+      "minus": 0.8870423958284732
+    },
+    "overall_status": "FAIL",
+    "checks": {
+      "scan_law_alias": "PASS",
+      "scan_angle_psf": "PASS",
+      "oos_cv": "PASS",
+      "residual_diagnostics": "FAIL",
+      "dark_companion_exclusion": "PASS",
+      "neighbor_and_nss": "PASS",
+      "loto_and_posterior": "PASS",
+      "multiwavelength_sed_var": "PASS"
+    },
+    "neighbors": 3,
+    "blend_risk": "LOW",
+    "vizier_matches": [
+      "tmass",
+      "allwise",
+      "lamost"
+    ],
+    "vizier_errors": {}
+  },
+  "4003416983143535104": {
+    "method": "goodman_weare_mcmc",
+    "ess": 75.8240023354293,
+    "period_days": {
+      "p16": 630.7114169053827,
+      "p50": 631.4400027131844,
+      "p84": 632.3307246936807,
+      "plus": 0.8907219804963233,
+      "minus": 0.7285858078016645
+    },
+    "overall_status": "PASS",
+    "checks": {
+      "scan_law_alias": "PASS",
+      "scan_angle_psf": "PASS",
+      "oos_cv": "PASS",
+      "residual_diagnostics": "PASS",
+      "dark_companion_exclusion": "PASS",
+      "neighbor_and_nss": "PASS",
+      "loto_and_posterior": "PASS",
+      "multiwavelength_sed_var": "PASS"
+    },
+    "neighbors": 0,
+    "blend_risk": "NONE",
+    "vizier_matches": [
+      "tmass",
+      "allwise"
+    ],
+    "vizier_errors": {}
+  },
+  "4520630207806279168": {
+    "method": "goodman_weare_mcmc",
+    "ess": 82.46697283955834,
+    "period_days": {
+      "p16": 137.28574944508728,
+      "p50": 137.3138069963837,
+      "p84": 137.34004038000066,
+      "plus": 0.026233383616954598,
+      "minus": 0.02805755129642762
+    },
+    "overall_status": "WARN",
+    "checks": {
+      "scan_law_alias": "PASS",
+      "scan_angle_psf": "PASS",
+      "oos_cv": "PASS",
+      "residual_diagnostics": "WARN",
+      "dark_companion_exclusion": "PASS",
+      "neighbor_and_nss": "WARN",
+      "loto_and_posterior": "PASS",
+      "multiwavelength_sed_var": "PASS"
+    },
+    "neighbors": 1,
+    "blend_risk": "MODERATE",
+    "vizier_matches": [
+      "tmass",
+      "allwise"
+    ],
+    "vizier_errors": {}
+  },
+  "4806196806567227008": {
+    "method": "goodman_weare_mcmc",
+    "ess": 74.69716628222756,
+    "period_days": {
+      "p16": 2545.1131400745703,
+      "p50": 2695.6714618877527,
+      "p84": 2837.892639800722,
+      "plus": 142.22117791296932,
+      "minus": 150.55832181318237
+    },
+    "overall_status": "PASS",
+    "checks": {
+      "scan_law_alias": "PASS",
+      "scan_angle_psf": "PASS",
+      "oos_cv": "PASS",
+      "residual_diagnostics": "PASS",
+      "dark_companion_exclusion": "PASS",
+      "neighbor_and_nss": "PASS",
+      "loto_and_posterior": "PASS",
+      "multiwavelength_sed_var": "PASS"
+    },
+    "neighbors": 0,
+    "blend_risk": "NONE",
+    "vizier_matches": [
+      "tmass",
+      "allwise"
+    ],
+    "vizier_errors": {}
+  }
+}
