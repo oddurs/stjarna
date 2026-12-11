@@ -89,6 +89,44 @@ class TestDiscoveryCatalogUnit(unittest.TestCase):
                 self.assertIsNotNone(rows[sid]["next_retry_after"])
             self.assertEqual(rows[1006]["fetch_attempts"], 0)
 
+    def test_bounded_harvest_reserves_one_eligible_new_target_before_rv_retries(self) -> None:
+        for bounds in ({"limit": 1}, {"budget_seconds": 60}):
+            with self.subTest(bounds=bounds), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                cat = DiscoveryCatalog(root / "queue.db", data_dir=root)
+                (root / "1.epoch_astrometry.csv").touch()
+                (root / "6.epoch_astrometry.csv").touch()
+                cat.ingest_directory("hunt", root)
+                cat.enqueue("other", pd.DataFrame([{"source_id": 2, "ruwe": 6.0}]))
+                cat.enqueue(
+                    "hunt",
+                    pd.DataFrame(
+                        [
+                            {"source_id": 3, "ruwe": 5.0},
+                            {"source_id": 4, "ruwe": 2.0},
+                            {"source_id": 5, "ruwe": 3.0},
+                        ]
+                    ),
+                )
+                with cat._connect() as conn:
+                    conn.execute("UPDATE targets SET next_retry_after='2999-01-01' WHERE source_id=3")
+
+                with (
+                    mock.patch.object(
+                        gaia, "fetch_epoch_astrometry", return_value=root / "5.epoch_astrometry.csv"
+                    ) as astro,
+                    mock.patch.object(
+                        gaia, "fetch_epoch_rv", side_effect=gaia.GaiaServiceError("timeout", transient=True)
+                    ) as rv,
+                ):
+                    stats = cat.harvest(niche="hunt", pause=0, max_consecutive_errors=2, **bounds)
+
+                self.assertEqual(stats["astro_fetched"], 1)
+                self.assertEqual(astro.call_args.args[0], 5)
+                expected_rv = [5] if "limit" in bounds else [5, 1]
+                self.assertEqual([call.args[0] for call in rv.call_args_list], expected_rv)
+                self.assertEqual(stats["circuit_broken"], "budget_seconds" in bounds)
+
     def test_catalog_schema_auto_migration_all_columns(self):
         with tempfile.TemporaryDirectory() as tmp:
             db_path = Path(tmp) / "legacy.db"
