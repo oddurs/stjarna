@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+MSG_FILE="${1:-}"
+if [ -z "$MSG_FILE" ] || [ ! -f "$MSG_FILE" ]; then
+  echo "commit-msg: missing commit message file." >&2
+  exit 1
+fi
+
+# Strip git comment lines.
+clean_msg="$(grep -v '^#' "$MSG_FILE" || true)"
+subject="$(printf '%s\n' "$clean_msg" | head -n 1)"
+
+if [ -z "$subject" ]; then
+  echo "commit-msg: commit subject cannot be empty." >&2
+  exit 1
+fi
+
+# Allow standard git merge/revert subjects; enforce Conventional Commits otherwise.
+if ! printf '%s\n' "$subject" | grep -Eq '^(Merge |Revert ")'; then
+  if [ "${#subject}" -gt 72 ]; then
+    echo "commit-msg: subject exceeds 72 characters (${#subject}): $subject" >&2
+    exit 1
+  fi
+  if [[ "$subject" == *"." ]]; then
+    echo "commit-msg: subject must not end with a period: $subject" >&2
+    exit 1
+  fi
+  CONVENTIONAL_RE='^(feat|fix|chore|docs|perf|refactor|test)(\([a-z0-9._-]+\))?: [^[:space:]].*$'
+  if ! printf '%s\n' "$subject" | grep -Eq "$CONVENTIONAL_RE"; then
+    echo "commit-msg: subject must follow Conventional Commits (<type>(<scope>)?: <imperative>): $subject" >&2
+    exit 1
+  fi
+fi
+
+# Reject disallowed attribution strings anywhere in the commit message.
+FORBIDDEN_RE='(\bcl''aude\b|\banth''ropic\b|co-auth''ored-by:|gener''ated (with|by) (an )?(ai|llm|assi''stant))'
+if printf '%s\n' "$clean_msg" | grep -iEq "$FORBIDDEN_RE"; then
+  echo "commit-msg: commit message contains disallowed attribution text." >&2
+  exit 1
+fi

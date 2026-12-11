@@ -3,7 +3,14 @@ set -euo pipefail
 
 ROOT="$(git rev-parse --show-toplevel)"
 
-# 1. Block staged environment secret files (allow .env.example).
+# 1. Never commit directly to the default branch.
+branch="$(git symbolic-ref --quiet --short HEAD 2>/dev/null || true)"
+if [ "$branch" = "main" ] || [ "$branch" = "master" ]; then
+  echo "pre-commit: refusing to commit directly to '$branch'. Create a feature branch with 'scripts/agent start <type>/<slug>'." >&2
+  exit 1
+fi
+
+# 2. Block staged environment secret files (allow .env.example).
 staged_files="$(git diff --cached --name-only --diff-filter=ACM)"
 if [ -n "$staged_files" ]; then
   while IFS= read -r file; do
@@ -18,9 +25,9 @@ if [ -n "$staged_files" ]; then
   done <<< "$staged_files"
 fi
 
-# 2. Block unintended attribution strings in staged additions.
+# 3. Block disallowed attribution strings in staged additions.
 FORBIDDEN_RE='(\bcl''aude\b|\banth''ropic\b|co-auth''ored-by:|gener''ated (with|by) (an )?(ai|llm|assi''stant))'
-staged_added="$(git diff --cached -U0 -- . ':!.githooks/pre-commit' | grep -E '^\+[^+]' || true)"
+staged_added="$(git diff --cached -U0 -- . ':!.githooks/pre-commit' ':!.githooks/commit-msg' ':!scripts/agent' | grep -E '^\+[^+]' || true)"
 if [ -n "$staged_added" ]; then
   if printf '%s\n' "$staged_added" | grep -iEq "$FORBIDDEN_RE"; then
     echo "pre-commit: staged diff contains disallowed attribution text." >&2
@@ -28,6 +35,9 @@ if [ -n "$staged_added" ]; then
   fi
 fi
 
-# 3. Run repository lint and fast unit test checks.
+# 4. Run repository format, lint, and fast unit test checks.
+# Clear git hook env vars so unit tests spawning temporary git repos are isolated.
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_COMMON_DIR GIT_PREFIX
+"$ROOT/scripts/task" fmt:check
 "$ROOT/scripts/task" lint
 "$ROOT/scripts/task" test:fast

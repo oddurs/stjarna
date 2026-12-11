@@ -1,0 +1,382 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Disallowed attribution pattern (split literals to avoid self-matching scans).
+FORBIDDEN_RE='(\bcl''aude\b|\banth''ropic\b|co-auth''ored-by:|gener''ated (with|by) (an )?(ai|llm|assi''stant))'
+BRANCH_RE='^(feat|fix|chore|docs|perf|refactor|test)/[a-z0-9][a-z0-9._-]*$'
+CONVENTIONAL_RE='^(feat|fix|chore|docs|perf|refactor|test)(\([a-z0-9._-]+\))?: [^[:space:]].*$'
+
+die() {
+  echo "agent: $*" >&2
+  exit 1
+}
+
+repo_root() {
+  git rev-parse --show-toplevel 2>/dev/null || die "not inside a git repository"
+}
+
+common_root() {
+  local common_dir
+  common_dir="$(git rev-parse --git-common-dir 2>/dev/null)" || die "not inside a git repository"
+  (cd "$common_dir/.." && pwd)
+}
+
+worktree_base() {
+  if [ -n "${STJARNA_WORKTREE_ROOT:-}" ]; then
+    printf '%s\n' "$STJARNA_WORKTREE_ROOT"
+  else
+    local base
+    base="$(common_root)"
+    printf '%s/.worktrees/stjarna\n' "$(dirname "$base")"
+  fi
+}
+
+current_branch() {
+  git symbolic-ref --quiet --short HEAD 2>/dev/null || echo ""
+}
+
+check_not_default_branch() {
+  local branch="$1"
+  if [ "$branch" = "main" ] || [ "$branch" = "master" ]; then
+    die "refusing to run on default branch '$branch'; create a feature branch with 'scripts/agent start <type>/<slug>'"
+  fi
+}
+
+validate_commit_message() {
+  local subject="$1"
+  local body="${2:-}"
+
+  if [ -z "$subject" ]; then
+    die "commit subject is required"
+  fi
+  if [ "${#subject}" -gt 72 ]; then
+    die "commit subject exceeds 72 characters (${#subject}): $subject"
+  fi
+  if [[ "$subject" == *"." ]]; then
+    die "commit subject must not end with a period: $subject"
+  fi
+  if ! printf '%s\n' "$subject" | grep -Eq "$CONVENTIONAL_RE"; then
+    die "commit subject must follow Conventional Commits (<type>(<scope>)?: <imperative>): $subject"
+  fi
+  if printf '%s\n%s\n' "$subject" "$body" | grep -iEq "$FORBIDDEN_RE"; then
+    die "commit message contains disallowed attribution text"
+  fi
+}
+
+cmd_doctor() {
+  local root common hooks_path py ruff_bin branch dirty status=0
+  root="$(repo_root)"
+  common="$(common_root)"
+  branch="$(current_branch)"
+
+  echo "Repository: $root"
+  echo "Common root: $common"
+  echo "Current branch: ${branch:-DETACHED}"
+
+  hooks_path="$(git config --get core.hooksPath || true)"
+  if [ "$hooks_path" = ".githooks" ]; then
+    echo "[ok] core.hooksPath = .githooks"
+  else
+    echo "[warn] core.hooksPath is '${hooks_path:-unset}' (run: git config core.hooksPath .githooks)"
+    status=1
+  fi
+
+  py="$common/.venv/bin/python"
+  if [ -x "$py" ]; then
+    echo "[ok] virtualenv python: $py"
+  else
+    echo "[warn] missing virtualenv python at $py"
+    status=1
+  fi
+
+  ruff_bin="$common/.venv/bin/ruff"
+  if [ -x "$ruff_bin" ]; then
+    echo "[ok] ruff: $("$ruff_bin" --version)"
+  elif command -v ruff >/dev/null 2>&1; then
+    echo "[ok] ruff: $(ruff --version)"
+  else
+    echo "[warn] ruff not installed"
+    status=1
+  fi
+
+  if command -v gh >/dev/null 2>&1; then
+    if gh auth status >/dev/null 2>&1; then
+      echo "[ok] gh authenticated"
+    else
+      echo "[warn] gh installed but not authenticated"
+      status=1
+    fi
+  else
+    echo "[warn] gh CLI not installed"
+    status=1
+  fi
+
+  if [ "$branch" = "main" ] || [ "$branch" = "master" ]; then
+    dirty="$(git status --porcelain)"
+    if [ -z "$dirty" ]; then
+      echo "[ok] $branch checkout is clean"
+    else
+      echo "[warn] $branch checkout has uncommitted changes"
+      status=1
+    fi
+  fi
+
+  echo ""
+  echo "Active worktrees:"
+  cmd_list
+  return "$status"
+}
+
+cmd_list() {
+  local wt_path="" wt_branch="" wt_head="" dirty_flag=""
+  while IFS= read -r line || [ -n "$line" ]; do
+    case "$line" in
+      "worktree "*)
+        wt_path="${line#worktree }"
+        wt_branch="DETACHED"
+        wt_head=""
+        ;;
+      "HEAD "*)
+        wt_head="${line#HEAD }"
+        ;;
+      "branch "*)
+        wt_branch="${line#branch refs/heads/}"
+        ;;
+      "")
+        if [ -n "$wt_path" ]; then
+          if [ -d "$wt_path" ]; then
+            if [ -n "$(git -C "$wt_path" status --porcelain 2>/dev/null || true)" ]; then
+              dirty_flag="dirty"
+            else
+              dirty_flag="clean"
+            fi
+          else
+            dirty_flag="missing"
+          fi
+          printf '%-36s %-8s %s (%s)\n' "$wt_branch" "$dirty_flag" "$wt_path" "${wt_head:0:7}"
+          wt_path=""
+        fi
+        ;;
+    esac
+  done < <(git worktree list --porcelain; echo "")
+}
+
+cmd_start() {
+  local branch="${1:-}"
+  [ -n "$branch" ] || die "usage: scripts/agent start <type>/<slug>"
+  if ! printf '%s\n' "$branch" | grep -Eq "$BRANCH_RE"; then
+    die "invalid branch name '$branch' (expected <type>/<slug> with type in feat|fix|chore|docs|perf|refactor|test)"
+  fi
+
+  local base_dir target_dir start_ref
+  base_dir="$(worktree_base)"
+  target_dir="$base_dir/$branch"
+
+  if [ -e "$target_dir" ]; then
+    die "worktree path already exists: $target_dir"
+  fi
+  if git show-ref --verify --quiet "refs/heads/$branch"; then
+    die "local branch already exists: $branch"
+  fi
+
+  if git remote get-url origin >/dev/null 2>&1; then
+    git fetch origin main --quiet || die "failed to fetch origin/main"
+    start_ref="origin/main"
+  elif git show-ref --verify --quiet refs/heads/main; then
+    start_ref="main"
+  else
+    start_ref="HEAD"
+  fi
+
+  mkdir -p "$(dirname "$target_dir")"
+  git worktree add -b "$branch" "$target_dir" "$start_ref" >&2
+  printf '%s\n' "$target_dir"
+}
+
+cmd_check() {
+  local root task_script fast=0
+  root="$(repo_root)"
+  task_script="$root/scripts/task"
+  [ -x "$task_script" ] || die "missing executable task runner: $task_script"
+
+  if [ "${1:-}" = "--fast" ]; then
+    fast=1
+    shift
+  fi
+
+  if [ "$fast" -eq 1 ]; then
+    "$task_script" fmt:check
+    "$task_script" lint
+    "$task_script" test:fast "$@"
+    "$task_script" build
+  else
+    "$task_script" check "$@"
+  fi
+}
+
+cmd_commit() {
+  local branch subject body
+  branch="$(current_branch)"
+  [ -n "$branch" ] || die "cannot commit on detached HEAD"
+  check_not_default_branch "$branch"
+
+  subject="${1:-}"
+  body="${2:-}"
+  validate_commit_message "$subject" "$body"
+
+  if [ -z "$(git diff --cached --name-only)" ]; then
+    die "no staged changes to commit"
+  fi
+
+  if [ -n "$body" ]; then
+    git commit -m "$subject" -m "$body"
+  else
+    git commit -m "$subject"
+  fi
+}
+
+cmd_sync() {
+  local branch
+  branch="$(current_branch)"
+  [ -n "$branch" ] || die "cannot sync on detached HEAD"
+  check_not_default_branch "$branch"
+
+  if [ -n "$(git status --porcelain)" ]; then
+    die "working tree is dirty; commit or stash changes before syncing"
+  fi
+
+  git fetch origin --quiet
+  git rebase origin/main
+}
+
+cmd_pr() {
+  local branch auto=0 title="" body="" body_file="" pr_url
+  branch="$(current_branch)"
+  [ -n "$branch" ] || die "cannot open PR on detached HEAD"
+  check_not_default_branch "$branch"
+
+  while [ "$#" -gt 0 ]; do
+    case "$1" in
+      --auto)
+        auto=1
+        shift
+        ;;
+      --title)
+        title="${2:-}"
+        shift 2
+        ;;
+      --body)
+        body="${2:-}"
+        shift 2
+        ;;
+      --body-file)
+        body_file="${2:-}"
+        shift 2
+        ;;
+      *)
+        die "unknown option for pr: $1"
+        ;;
+    esac
+  done
+
+  git push -u origin "$branch"
+
+  local -a args=(gh pr create --base main --head "$branch")
+  if [ -n "$title" ]; then
+    args+=(--title "$title")
+  else
+    args+=(--title "$(git log -1 --pretty=%s)")
+  fi
+
+  if [ -n "$body_file" ]; then
+    args+=(--body-file "$body_file")
+  elif [ -n "$body" ]; then
+    args+=(--body "$body")
+  elif [ -f "$(repo_root)/.github/pull_request_template.md" ]; then
+    args+=(--body-file "$(repo_root)/.github/pull_request_template.md")
+  else
+    args+=(--fill)
+  fi
+
+  pr_url="$("${args[@]}")"
+  echo "$pr_url"
+
+  if [ "$auto" -eq 1 ]; then
+    gh pr merge "$pr_url" --auto --squash --delete-branch
+  fi
+}
+
+cmd_done() {
+  local force=0 branch=""
+  while [ "$#" -gt 0 ]; do
+    case "$1" in
+      --force)
+        force=1
+        shift
+        ;;
+      *)
+        branch="$1"
+        shift
+        ;;
+    esac
+  done
+
+  if [ -z "$branch" ]; then
+    branch="$(current_branch)"
+  fi
+  [ -n "$branch" ] || die "usage: scripts/agent done [--force] [<branch>]"
+  check_not_default_branch "$branch"
+
+  local target_dir common
+  target_dir="$(worktree_base)/$branch"
+  common="$(common_root)"
+
+  if [ -d "$target_dir" ]; then
+    if [ "$force" -eq 1 ]; then
+      git -C "$common" worktree remove --force "$target_dir"
+    else
+      git -C "$common" worktree remove "$target_dir"
+    fi
+    rmdir -p "$(dirname "$target_dir")" 2>/dev/null || true
+  fi
+
+  if git -C "$common" show-ref --verify --quiet "refs/heads/$branch"; then
+    if [ "$force" -eq 1 ]; then
+      git -C "$common" branch -D "$branch"
+    else
+      git -C "$common" branch -d "$branch"
+    fi
+  fi
+}
+
+usage() {
+  cat <<'EOF'
+Usage: scripts/agent <command> [args...]
+
+Commands:
+  doctor                          Verify git hooks, virtualenv, ruff, gh auth, and worktrees
+  start <type>/<slug>             Create an isolated worktree under ../.worktrees/stjarna/<branch>
+  check [--fast]                  Run ./scripts/task check (or fmt:check + lint + test:fast + build)
+  commit <subject> [body]         Validate Conventional Commit and commit on a feature branch
+  pr [--auto] [--title ...] ...   Push feature branch, open PR, and optionally enable auto-merge
+  sync                            Fetch origin and rebase current feature branch onto origin/main
+  done [--force] [<branch>]       Remove worktree and delete local branch
+  list                            List active worktrees with branch and clean/dirty status
+EOF
+}
+
+cmd="${1:-}"
+shift || true
+
+case "$cmd" in
+  doctor) cmd_doctor "$@" ;;
+  start) cmd_start "$@" ;;
+  check) cmd_check "$@" ;;
+  commit) cmd_commit "$@" ;;
+  pr) cmd_pr "$@" ;;
+  sync) cmd_sync "$@" ;;
+  done) cmd_done "$@" ;;
+  list) cmd_list "$@" ;;
+  -h|--help|"") usage ;;
+  *) die "unknown command '$cmd' (run 'scripts/agent --help')" ;;
+esac
