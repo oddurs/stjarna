@@ -51,7 +51,7 @@ BIBTEX_ENTRIES: dict[str, dict[str, str]] = {
     },
     "simbad_wenger2000": {
         "entry_type": "article",
-        "author": "Wenger, M. and Ochsenbein, F. and Egret, D. and Dubois, P. and Bonnarel, F. and Borde, S. and Genova, F. and Jasniewicz, G. and Lalo{\\\"e}, S. and Lesteven, S. and Monier, R.",
+        "author": 'Wenger, M. and Ochsenbein, F. and Egret, D. and Dubois, P. and Bonnarel, F. and Borde, S. and Genova, F. and Jasniewicz, G. and Lalo{\\"e}, S. and Lesteven, S. and Monier, R.',
         "title": "{The SIMBAD astronomical database: The CDS reference database for astronomical objects}",
         "journal": "Astronomy \\& Astrophysics Supplement Series",
         "year": "2000",

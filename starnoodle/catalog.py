@@ -17,7 +17,6 @@ import pandas as pd
 
 from starnoodle import gaia
 from starnoodle.gaia import DEFAULT_RAW_DIR, GaiaServiceError, load_epoch_astrometry, load_epoch_rv
-from starnoodle.verify import verify_discovery
 from starnoodle.hunt import (
     SOLAR_TO_JUPITER_MASS,
     VettingCriteria,
@@ -42,6 +41,7 @@ from starnoodle.orbit import (
     screen_residual_orbit,
 )
 from starnoodle.plots import save_discovery_svg
+from starnoodle.verify import verify_discovery
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS targets (
@@ -192,7 +192,9 @@ def _fit_one_job(job: dict[str, object]) -> dict[str, object]:
         mass_flame=_float_or_none(m1_raw),
     )
     m1 = m1_est if m1_est is not None else _float_or_none(m1_raw)
-    is_wd_host = is_white_dwarf(absolute_g_mag(_float_or_none(phot_g), _float_or_none(plx_meta)), _float_or_none(bp_rp_meta))
+    is_wd_host = is_white_dwarf(
+        absolute_g_mag(_float_or_none(phot_g), _float_or_none(plx_meta)), _float_or_none(bp_rp_meta)
+    )
     ipd_harmonic = job["ipd_harmonic"]
     sb1_period = job.get("sb1_period")
     sb1_ecc = job.get("sb1_eccentricity")
@@ -310,11 +312,7 @@ def _fit_one_job(job: dict[str, object]) -> dict[str, object]:
                 is_wd_host=is_wd_host,
                 is_hierarchical_triple=isinstance(res, OrbitWithAccelResult),
             )
-        elif (
-            res.eccentricity >= criteria.max_eccentricity
-            and res.dbic_vs_jerk >= 50.0
-            and res.tuwe_orbit <= 1.5
-        ):
+        elif res.eccentricity >= criteria.max_eccentricity and res.dbic_vs_jerk >= 50.0 and res.tuwe_orbit <= 1.5:
             classification = "high_e_boundary_candidate"
         else:
             classification = None
@@ -723,7 +721,9 @@ class DiscoveryCatalog:
     ) -> dict[str, int]:
         """Fit and vet all ready targets (astro, joint, SB1-seeded, or RV-only) whose data_signature changed."""
         crit = criteria or VettingCriteria()
-        where = "WHERE (t.astro_path IS NOT NULL OR t.rv_path IS NOT NULL)" if use_rv else "WHERE t.astro_path IS NOT NULL"
+        where = (
+            "WHERE (t.astro_path IS NOT NULL OR t.rv_path IS NOT NULL)" if use_rv else "WHERE t.astro_path IS NOT NULL"
+        )
         params: list[object] = []
         if niche is not None:
             where += " AND t.niche = ?"
@@ -932,10 +932,7 @@ class DiscoveryCatalog:
         if not rows:
             return {}
 
-        targets = [
-            {"source_id": int(r["source_id"]), "ra": r["ra"], "dec": r["dec"]}
-            for r in rows
-        ]
+        targets = [{"source_id": int(r["source_id"]), "ra": r["ra"], "dec": r["dec"]} for r in rows]
         matched = gaia.crossmatch_simbad_batch(targets, radius_arcsec=radius_arcsec, timeout=timeout)
         now = _utc_now()
         with self._connect() as conn:
@@ -986,7 +983,11 @@ class DiscoveryCatalog:
                     mh_gspphot=_float_or_none(params.get("mh_gspphot")),
                     logg_gspphot=_float_or_none(params.get("logg_gspphot")),
                 )
-                m1 = m1_est if m1_est is not None else _float_or_none(params.get("m1") or params.get("mass_flame") or params.get("mass_gspphot"))
+                m1 = (
+                    m1_est
+                    if m1_est is not None
+                    else _float_or_none(params.get("m1") or params.get("mass_flame") or params.get("mass_gspphot"))
+                )
                 if m1_est is not None:
                     params = dict(params)
                     params["m1"] = m1_est
@@ -1106,9 +1107,16 @@ class DiscoveryCatalog:
                 from starnoodle.sources.verify_catalogs import fetch_full_nss_status, fetch_nearby_neighbors
 
                 missing_nb = [
-                    {"source_id": int(r["source_id"]), "ra": r["metadata"].get("ra"), "dec": r["metadata"].get("dec"), "phot_g_mean_mag": r["metadata"].get("phot_g_mean_mag")}
+                    {
+                        "source_id": int(r["source_id"]),
+                        "ra": r["metadata"].get("ra"),
+                        "dec": r["metadata"].get("dec"),
+                        "phot_g_mean_mag": r["metadata"].get("phot_g_mean_mag"),
+                    }
                     for r in rows
-                    if str(r["source_id"]) not in neighbor_map and r["metadata"].get("ra") is not None and r["metadata"].get("dec") is not None
+                    if str(r["source_id"]) not in neighbor_map
+                    and r["metadata"].get("ra") is not None
+                    and r["metadata"].get("dec") is not None
                 ]
                 if missing_nb:
                     nb_live = fetch_nearby_neighbors(missing_nb)
@@ -1129,7 +1137,8 @@ class DiscoveryCatalog:
                         "source_id": int(r["source_id"]),
                         "ra": (r.get("stellar_params") or {}).get("ra") or r["metadata"].get("ra"),
                         "dec": (r.get("stellar_params") or {}).get("dec") or r["metadata"].get("dec"),
-                        "phot_g_mean_mag": (r.get("stellar_params") or {}).get("phot_g_mean_mag") or r["metadata"].get("phot_g_mean_mag"),
+                        "phot_g_mean_mag": (r.get("stellar_params") or {}).get("phot_g_mean_mag")
+                        or r["metadata"].get("phot_g_mean_mag"),
                     }
                     for r in rows
                     if str(r["source_id"]) not in mw_map
@@ -1271,7 +1280,9 @@ class DiscoveryCatalog:
             return cleaned
 
         clean_name = _validate_text(custom_name, max_len=64, field_name="custom_name")
-        clean_des = _validate_text(designation, max_len=32, field_name="designation") if designation is not None else None
+        clean_des = (
+            _validate_text(designation, max_len=32, field_name="designation") if designation is not None else None
+        )
         now = _utc_now()
         with self._connect() as conn:
             row = conn.execute(
@@ -1533,7 +1544,14 @@ class DiscoveryCatalog:
                     if m2 is not None and np.isfinite(float(m2)):
                         m2_str = (
                             f"{float(m2) * SOLAR_TO_JUPITER_MASS:.2f} Mj"
-                            if cls in ("exoplanet_candidate", "brown_dwarf_candidate", "wd_substellar_candidate", "exoplanet", "brown_dwarf")
+                            if cls
+                            in (
+                                "exoplanet_candidate",
+                                "brown_dwarf_candidate",
+                                "wd_substellar_candidate",
+                                "exoplanet",
+                                "brown_dwarf",
+                            )
                             else f"{float(m2):.3g} Ms"
                         )
                     else:

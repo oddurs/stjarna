@@ -178,7 +178,9 @@ def run_benchmark_validation(
                 pub = fetch_published_orbit(b.source_id, table=b.table, where=b.where)
                 rows, worst = compare_with_published(res, pub)
                 entry["max_pull_sigma"] = round(float(worst), 3)
-                entry["pulls"] = {k: round(float(v["pull"]), 3) if np.isfinite(v["pull"]) else None for k, v in rows.items()}
+                entry["pulls"] = {
+                    k: round(float(v["pull"]), 3) if np.isfinite(v["pull"]) else None for k, v in rows.items()
+                }
             except (GaiaServiceError, LookupError, OSError):
                 pass
         out.append(entry)

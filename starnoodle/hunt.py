@@ -416,11 +416,7 @@ def hunt_directory(
                 classification = "hierarchical_triple"
             else:
                 classification = classify_companion(m1, m2, res.mass_function, ipd_harmonic=ipd_harmonic)
-        elif (
-            res.eccentricity >= crit.max_eccentricity
-            and res.dbic_vs_jerk >= 50.0
-            and res.tuwe_orbit <= 1.5
-        ):
+        elif res.eccentricity >= crit.max_eccentricity and res.dbic_vs_jerk >= 50.0 and res.tuwe_orbit <= 1.5:
             classification = "high_e_boundary_candidate"
         else:
             classification = None
@@ -483,7 +479,13 @@ def hunt_directory(
 def _format_m2(m2: float | None, classification: str | None) -> str:
     if m2 is None or not np.isfinite(m2):
         return "-"
-    if classification in ("exoplanet_candidate", "brown_dwarf_candidate", "wd_substellar_candidate", "exoplanet", "brown_dwarf"):
+    if classification in (
+        "exoplanet_candidate",
+        "brown_dwarf_candidate",
+        "wd_substellar_candidate",
+        "exoplanet",
+        "brown_dwarf",
+    ):
         return f"{m2 * SOLAR_TO_JUPITER_MASS:.2f} Mj"
     return f"{m2:.3g} Ms"
 
@@ -510,7 +512,11 @@ def format_hunt_report(candidates: Sequence[HuntCandidate]) -> str:
             tuwe_str = f"{r.tuwe_single:.1f}->{r.tuwe_orbit:.2f}"
             if isinstance(r, JointOrbitResult):
                 k1_str = f"{r.semi_amplitude_kms:.2f}"
-                rv_status = f"RV-confirmed ({r.rv_dbic_vs_const:+.1f})" if c.rv_confirmed else f"astro+RV ({r.rv_dbic_vs_const:+.1f})"
+                rv_status = (
+                    f"RV-confirmed ({r.rv_dbic_vs_const:+.1f})"
+                    if c.rv_confirmed
+                    else f"astro+RV ({r.rv_dbic_vs_const:+.1f})"
+                )
             elif isinstance(r, OrbitWithAccelResult):
                 k1_str = "-"
                 rv_status = f"14p+acc ({r.accel_mag:.2f} mas/yr2, dBIC14={r.dbic_vs_orbit12:+.1f})"
@@ -575,7 +581,11 @@ def format_hunt_markdown(candidates: Sequence[HuntCandidate], *, title: str = "G
             tuwe_str = f"{r.tuwe_single:.1f} -> {r.tuwe_orbit:.2f}"
             if isinstance(r, JointOrbitResult):
                 k1_str = f"{r.semi_amplitude_kms:.2f}"
-                status = f"RV-confirmed ({r.rv_dbic_vs_const:+.1f})" if c.rv_confirmed else f"astro+RV ({r.rv_dbic_vs_const:+.1f})"
+                status = (
+                    f"RV-confirmed ({r.rv_dbic_vs_const:+.1f})"
+                    if c.rv_confirmed
+                    else f"astro+RV ({r.rv_dbic_vs_const:+.1f})"
+                )
             elif isinstance(r, OrbitWithAccelResult):
                 k1_str = "-"
                 status = f"14p+acc ({r.accel_mag:.2f} mas/yr^2, dBIC14={r.dbic_vs_orbit12:+.1f})"

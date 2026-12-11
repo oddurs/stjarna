@@ -202,9 +202,9 @@ class TestSourcesAndGaiaShim(unittest.TestCase):
 
         with mock.patch(
             "starnoodle.gaia.tap_query",
-            side_effect=lambda adql, **_: gs_df.iloc[:1].copy()
-            if "gaia_source" in adql
-            else pd.DataFrame({"source_id": [101]}),
+            side_effect=lambda adql, **_: (
+                gs_df.iloc[:1].copy() if "gaia_source" in adql else pd.DataFrame({"source_id": [101]})
+            ),
         ):
             empty_out = gaia.query_unmodeled_candidates(source_id_ranges=[(100, 200)])
         self.assertTrue(empty_out.empty)
@@ -266,7 +266,12 @@ class TestSourcesAndGaiaShim(unittest.TestCase):
                 return gs_df.copy()
             if "FROM gaiadr4.ap_xp" in adql:
                 return pd.DataFrame(
-                    {"source_id": [201, 202], "mass_flame": [0.65, 0.52], "mass_gspphot": [0.64, 0.50], "teff_gspphot": [4300.0, 3900.0]}
+                    {
+                        "source_id": [201, 202],
+                        "mass_flame": [0.65, 0.52],
+                        "mass_gspphot": [0.64, 0.50],
+                        "teff_gspphot": [4300.0, 3900.0],
+                    }
                 )
             return pd.DataFrame(columns=["source_id"])
 
@@ -319,10 +324,18 @@ class TestSourcesAndGaiaShim(unittest.TestCase):
         with mock.patch("starnoodle.gaia.tap_query", side_effect=fake_tap):
             res = gaia.verify_unmodeled_batch([1, 2, 3, 4])
 
-        self.assertEqual(res[1], {"in_nss_two_body": True, "in_nss_accel": False, "in_bh_two_body": True, "unmodeled": False})
-        self.assertEqual(res[2], {"in_nss_two_body": False, "in_nss_accel": True, "in_bh_two_body": False, "unmodeled": False})
-        self.assertEqual(res[3], {"in_nss_two_body": False, "in_nss_accel": False, "in_bh_two_body": True, "unmodeled": False})
-        self.assertEqual(res[4], {"in_nss_two_body": False, "in_nss_accel": False, "in_bh_two_body": False, "unmodeled": True})
+        self.assertEqual(
+            res[1], {"in_nss_two_body": True, "in_nss_accel": False, "in_bh_two_body": True, "unmodeled": False}
+        )
+        self.assertEqual(
+            res[2], {"in_nss_two_body": False, "in_nss_accel": True, "in_bh_two_body": False, "unmodeled": False}
+        )
+        self.assertEqual(
+            res[3], {"in_nss_two_body": False, "in_nss_accel": False, "in_bh_two_body": True, "unmodeled": False}
+        )
+        self.assertEqual(
+            res[4], {"in_nss_two_body": False, "in_nss_accel": False, "in_bh_two_body": False, "unmodeled": True}
+        )
 
     def test_query_halo_bh_candidates_mocked(self):
         seen_sql: list[str] = []

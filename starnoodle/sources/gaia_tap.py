@@ -156,8 +156,26 @@ BENCHMARKS: dict[str, BenchmarkTarget] = {
 _DEFAULT_SCAN_RANGES: tuple[tuple[int, int], ...] = tuple(
     (base * 10**16, (base + 1) * 10**16)
     for base in (
-        110, 140, 175, 210, 250, 290, 330, 360, 400, 440,
-        480, 510, 540, 570, 610, 640, 660, 675, 190, 270,
+        110,
+        140,
+        175,
+        210,
+        250,
+        290,
+        330,
+        360,
+        400,
+        440,
+        480,
+        510,
+        540,
+        570,
+        610,
+        640,
+        660,
+        675,
+        190,
+        270,
     )
 )
 
@@ -398,6 +416,7 @@ def query_unmodeled_candidates(
     if len(ranges) == 1:
         parts = [_query_slice(ranges[0])]
     else:
+
         def _query_slice_safe(bounds: tuple[int, int]) -> pd.DataFrame | None:
             try:
                 return _query_slice(bounds)
@@ -596,6 +615,7 @@ def query_halo_bh_candidates(
     if len(ranges) == 1:
         parts = [_query_slice(ranges[0])]
     else:
+
         def _query_slice_safe(bounds: tuple[int, int]) -> pd.DataFrame | None:
             try:
                 return _query_slice(bounds)
@@ -966,7 +986,9 @@ def query_wd_companion_candidates(
 
     df = df.drop_duplicates(subset=["source_id"]).copy()
     mg = df["phot_g_mean_mag"].astype(float) + 5.0 * np.log10(df["parallax"].astype(float) / 100.0)
-    ipd_ok = df["ipd_gof_harmonic_amplitude"].isna() | (df["ipd_gof_harmonic_amplitude"].astype(float) < float(max_ipd_harmonic))
+    ipd_ok = df["ipd_gof_harmonic_amplitude"].isna() | (
+        df["ipd_gof_harmonic_amplitude"].astype(float) < float(max_ipd_harmonic)
+    )
     obs_ok = (
         df["astrometric_n_good_obs_al"].isna() | (df["astrometric_n_good_obs_al"].astype(float) >= int(min_good_obs_al))
         if "astrometric_n_good_obs_al" in df.columns
@@ -1045,7 +1067,9 @@ def query_mdwarf_planet_candidates(
     df = df.drop_duplicates(subset=["source_id"]).copy()
     mg = df["phot_g_mean_mag"].astype(float) + 5.0 * np.log10(df["parallax"].astype(float) / 100.0)
     is_wd = (mg > 10.0 + 2.6 * df["bp_rp"].astype(float)) & (df["bp_rp"].astype(float) < 1.5)
-    ipd_ok = df["ipd_gof_harmonic_amplitude"].isna() | (df["ipd_gof_harmonic_amplitude"].astype(float) < float(max_ipd_harmonic))
+    ipd_ok = df["ipd_gof_harmonic_amplitude"].isna() | (
+        df["ipd_gof_harmonic_amplitude"].astype(float) < float(max_ipd_harmonic)
+    )
     obs_ok = (
         df["astrometric_n_good_obs_al"].isna() | (df["astrometric_n_good_obs_al"].astype(float) >= int(min_good_obs_al))
         if "astrometric_n_good_obs_al" in df.columns
@@ -1123,7 +1147,9 @@ def query_metal_poor_giant_candidates(
         return pd.DataFrame(columns=out_cols)
 
     df = df.drop_duplicates(subset=["source_id"]).copy()
-    ipd_ok = df["ipd_gof_harmonic_amplitude"].isna() | (df["ipd_gof_harmonic_amplitude"].astype(float) < float(max_ipd_harmonic))
+    ipd_ok = df["ipd_gof_harmonic_amplitude"].isna() | (
+        df["ipd_gof_harmonic_amplitude"].astype(float) < float(max_ipd_harmonic)
+    )
     df = df[ipd_ok].copy()
     if df.empty:
         return pd.DataFrame(columns=out_cols)
@@ -1195,7 +1221,9 @@ def query_unmodeled_rv_astro_candidates(
         return pd.DataFrame(columns=out_cols)
 
     df = df.drop_duplicates(subset=["source_id"]).copy()
-    ipd_ok = df["ipd_gof_harmonic_amplitude"].isna() | (df["ipd_gof_harmonic_amplitude"].astype(float) < float(max_ipd_harmonic))
+    ipd_ok = df["ipd_gof_harmonic_amplitude"].isna() | (
+        df["ipd_gof_harmonic_amplitude"].astype(float) < float(max_ipd_harmonic)
+    )
     obs_ok = (
         df["astrometric_n_good_obs_al"].isna() | (df["astrometric_n_good_obs_al"].astype(float) >= int(min_good_obs_al))
         if "astrometric_n_good_obs_al" in df.columns
@@ -1334,7 +1362,9 @@ def fetch_stellar_parameters(
     out: dict[int, dict[str, float | None]] = {}
     for sid in unique_ids:
         raw = by_id.get(sid, {})
-        entry: dict[str, float | None] = {col: _clean(raw.get(col)) for col in STELLAR_PARAMETER_COLUMNS if col not in {"m1", "m1_err"}}
+        entry: dict[str, float | None] = {
+            col: _clean(raw.get(col)) for col in STELLAR_PARAMETER_COLUMNS if col not in {"m1", "m1_err"}
+        }
         m_flame = entry["mass_flame"]
         m_gsp = entry["mass_gspphot"]
         entry["m1"] = m_flame if m_flame is not None else m_gsp

@@ -14,8 +14,8 @@ from unittest import mock
 import pandas as pd
 
 from starnoodle import (
-    DiscoveryCatalog,
     ELEMENTS,
+    DiscoveryCatalog,
     HuntCandidate,
     JointOrbitResult,
     assign_tier,
@@ -197,7 +197,16 @@ class TestHuntAndCatalogIntegration(unittest.TestCase):
                 buf = io.StringIO()
                 with redirect_stdout(buf):
                     rc = cli.main(
-                        ["--fetch-hunt", "exoplanet", "--out-dir", str(out_dir), "--limit", "1", "--report", str(report_path)]
+                        [
+                            "--fetch-hunt",
+                            "exoplanet",
+                            "--out-dir",
+                            str(out_dir),
+                            "--limit",
+                            "1",
+                            "--report",
+                            str(report_path),
+                        ]
                     )
             self.assertEqual(rc, 0)
             self.assertTrue((out_dir / "manifest.csv").is_file())
@@ -245,7 +254,16 @@ class TestHuntAndCatalogIntegration(unittest.TestCase):
                 buf = io.StringIO()
                 with redirect_stdout(buf):
                     rc = cli.main(
-                        ["--fetch-hunt", "halo_bh", "--out-dir", str(out_dir), "--limit", "1", "--report", str(report_path)]
+                        [
+                            "--fetch-hunt",
+                            "halo_bh",
+                            "--out-dir",
+                            str(out_dir),
+                            "--limit",
+                            "1",
+                            "--report",
+                            str(report_path),
+                        ]
                     )
             self.assertEqual(rc, 0)
             self.assertIn("dark_companion", report_path.read_text())
@@ -300,7 +318,12 @@ class TestHuntAndCatalogIntegration(unittest.TestCase):
             with mock.patch(
                 "starnoodle.gaia.crossmatch_simbad_batch",
                 return_value={
-                    1457486023639239296: {"main_id": "TYC 1234-5", "otype": "*", "sp_type": "K2V", "known_binary": False},
+                    1457486023639239296: {
+                        "main_id": "TYC 1234-5",
+                        "otype": "*",
+                        "sp_type": "K2V",
+                        "known_binary": False,
+                    },
                     4318465066420528000: {"main_id": "Gaia BH3", "otype": "SB*", "sp_type": "G", "known_binary": True},
                 },
             ):

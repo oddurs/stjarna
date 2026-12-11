@@ -153,7 +153,12 @@ def fit_astrometry_for_sb1(
         if a1_sini_au > 0.0:
             dilution_ratio = float(a0_sini_au / a1_sini_au)
         if m1 is not None and sin_i > 1e-4:
-            fm_spec = (sb1_period * 86400.0) * (float(sb1_k1) ** 3) * ((1.0 - sb1_ecc**2) ** 1.5) / (2.0 * np.pi * GM_SUN_KM3_S2)
+            fm_spec = (
+                (sb1_period * 86400.0)
+                * (float(sb1_k1) ** 3)
+                * ((1.0 - sb1_ecc**2) ** 1.5)
+                / (2.0 * np.pi * GM_SUN_KM3_S2)
+            )
             m2_dyn_msun = float(companion_mass(fm_spec / (sin_i**3), float(m1)))
 
     _, r_single = linear_fit(base, w, err, 0.0)

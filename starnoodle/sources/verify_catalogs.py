@@ -100,9 +100,7 @@ def _normalize_neighbor_sources(
             sid = int(item["source_id"])
             ra = float(item["ra"])
             dec = float(item["dec"])
-            g_mag = _finite_float(
-                item.get("phot_g_mean_mag") if "phot_g_mean_mag" in item else item.get("g_mag")
-            )
+            g_mag = _finite_float(item.get("phot_g_mean_mag") if "phot_g_mean_mag" in item else item.get("g_mag"))
         else:
             if len(item) < 3:
                 raise ValueError("Each source tuple must have at least (source_id, ra, dec)")

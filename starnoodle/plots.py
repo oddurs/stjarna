@@ -72,14 +72,18 @@ def _axes_box(
     )
     for xv, lbl in x_ticks:
         px = _scale(xv, x_hi, x_lo, x0, x0 + w) if invert_x else _scale(xv, x_lo, x_hi, x0, x0 + w)
-        els.append(f'<line x1="{px:.1f}" y1="{y0:.1f}" x2="{px:.1f}" y2="{y0 + h:.1f}" stroke="#e2e8f0" stroke-width="1" />')
+        els.append(
+            f'<line x1="{px:.1f}" y1="{y0:.1f}" x2="{px:.1f}" y2="{y0 + h:.1f}" stroke="#e2e8f0" stroke-width="1" />'
+        )
         if show_x_labels:
             els.append(
                 f'<text x="{px:.1f}" y="{y0 + h + 14:.1f}" text-anchor="middle" font-size="9.5" fill="#475569">{escape(lbl)}</text>'
             )
     for yv, lbl in y_ticks:
         py = _scale(yv, y_lo, y_hi, y0 + h, y0)
-        els.append(f'<line x1="{x0:.1f}" y1="{py:.1f}" x2="{x0 + w:.1f}" y2="{py:.1f}" stroke="#e2e8f0" stroke-width="1" />')
+        els.append(
+            f'<line x1="{x0:.1f}" y1="{py:.1f}" x2="{x0 + w:.1f}" y2="{py:.1f}" stroke="#e2e8f0" stroke-width="1" />'
+        )
         els.append(
             f'<text x="{x0 - 6:.1f}" y="{py + 3.2:.1f}" text-anchor="end" font-size="9.5" fill="#475569">{escape(lbl)}</text>'
         )
@@ -128,7 +132,9 @@ def _residual_subpanel(
         f'<rect x="{x0:.1f}" y="{y_p1:.2f}" width="{w:.1f}" height="{y_m1 - y_p1:.2f}" fill="#e2e8f0" opacity="0.45" />'
     )
     y_zero = _scale(0.0, -z_lim, z_lim, y0 + h, y0)
-    els.append(f'<line x1="{x0:.1f}" y1="{y_zero:.2f}" x2="{x0 + w:.1f}" y2="{y_zero:.2f}" stroke="#64748b" stroke-width="1" />')
+    els.append(
+        f'<line x1="{x0:.1f}" y1="{y_zero:.2f}" x2="{x0 + w:.1f}" y2="{y_zero:.2f}" stroke="#64748b" stroke-width="1" />'
+    )
     for lvl in (-3.0, 3.0):
         yl = _scale(lvl, -z_lim, z_lim, y0 + h, y0)
         els.append(
@@ -229,8 +235,12 @@ def render_discovery_svg(
     )
     cx = _scale(0.0, lim, -lim, p1_x, p1_x + panel_w)
     cy = _scale(0.0, -lim, lim, p1_y + full_h, p1_y)
-    svg.append(f'<line x1="{cx - 4:.1f}" y1="{cy:.1f}" x2="{cx + 4:.1f}" y2="{cy:.1f}" stroke="#64748b" stroke-width="1.2" />')
-    svg.append(f'<line x1="{cx:.1f}" y1="{cy - 4:.1f}" x2="{cx:.1f}" y2="{cy + 4:.1f}" stroke="#64748b" stroke-width="1.2" />')
+    svg.append(
+        f'<line x1="{cx - 4:.1f}" y1="{cy:.1f}" x2="{cx + 4:.1f}" y2="{cy:.1f}" stroke="#64748b" stroke-width="1.2" />'
+    )
+    svg.append(
+        f'<line x1="{cx:.1f}" y1="{cy - 4:.1f}" x2="{cx:.1f}" y2="{cy + 4:.1f}" stroke="#64748b" stroke-width="1.2" />'
+    )
 
     ell_pts = [
         (_scale(float(r), lim, -lim, p1_x, p1_x + panel_w), _scale(float(d), -lim, lim, p1_y + full_h, p1_y))
@@ -239,13 +249,17 @@ def render_discovery_svg(
     svg.append(_polyline(ell_pts, stroke="#2563eb", width=2.0))
     px0, py0 = ell_pts[0]
     svg.append(f'<circle cx="{px0:.2f}" cy="{py0:.2f}" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1" />')
-    svg.append(f'<text x="{px0 + 6:.1f}" y="{py0 - 5:.1f}" font-size="9.5" font-weight="600" fill="#dc2626">peri</text>')
+    svg.append(
+        f'<text x="{px0 + 6:.1f}" y="{py0 - 5:.1f}" font-size="9.5" font-weight="600" fill="#dc2626">peri</text>'
+    )
 
     if isinstance(result, OrbitWithAccelResult) and result.accel_mag > 0.0:
         vec_scale = 0.55 * lim / result.accel_mag
         ax_end = _scale(result.accel_ra * vec_scale, lim, -lim, p1_x, p1_x + panel_w)
         ay_end = _scale(result.accel_dec * vec_scale, -lim, lim, p1_y + full_h, p1_y)
-        svg.append(f'<line x1="{cx:.2f}" y1="{cy:.2f}" x2="{ax_end:.2f}" y2="{ay_end:.2f}" stroke="#d97706" stroke-width="2.2" />')
+        svg.append(
+            f'<line x1="{cx:.2f}" y1="{cy:.2f}" x2="{ax_end:.2f}" y2="{ay_end:.2f}" stroke="#d97706" stroke-width="2.2" />'
+        )
         svg.append(f'<circle cx="{ax_end:.2f}" cy="{ay_end:.2f}" r="3.2" fill="#d97706" />')
         svg.append(f'<text x="{ax_end + 5:.1f}" y="{ay_end - 4:.1f}" font-size="9.5" fill="#b45309">outer acc</text>')
 
@@ -259,7 +273,16 @@ def render_discovery_svg(
     err = dt.err.values
     sin_th, cos_th = np.sin(dt.theta.values), np.cos(dt.theta.values)
     t_days = dt.t.values * DAYS_PER_YEAR
-    mat = design(dt, result.period, result.eccentricity, result.t_periastron, base=base, sin_th=sin_th, cos_th=cos_th, t_days=t_days)
+    mat = design(
+        dt,
+        result.period,
+        result.eccentricity,
+        result.t_periastron,
+        base=base,
+        sin_th=sin_th,
+        cos_th=cos_th,
+        t_days=t_days,
+    )
     coef, _ = linear_fit(mat, w, err, result.jitter)
     n_base = base.shape[1]
     w_single = base @ coef[:n_base]
@@ -300,17 +323,25 @@ def render_discovery_svg(
         )
     )
     zero_y2 = _scale(0.0, -y_span, y_span, p2_y + main_h, p2_y)
-    svg.append(f'<line x1="{p2_x:.1f}" y1="{zero_y2:.1f}" x2="{p2_x + panel_w:.1f}" y2="{zero_y2:.1f}" stroke="#cbd5e1" stroke-dasharray="4,3" />')
+    svg.append(
+        f'<line x1="{p2_x:.1f}" y1="{zero_y2:.1f}" x2="{p2_x + panel_w:.1f}" y2="{zero_y2:.1f}" stroke="#cbd5e1" stroke-dasharray="4,3" />'
+    )
     # Periastron epoch marker at phase = 0
-    svg.append(f'<line x1="{p2_x:.1f}" y1="{p2_y:.1f}" x2="{p2_x:.1f}" y2="{p2_y + main_h:.1f}" stroke="#dc2626" stroke-width="1.2" opacity="0.55" />')
+    svg.append(
+        f'<line x1="{p2_x:.1f}" y1="{p2_y:.1f}" x2="{p2_x:.1f}" y2="{p2_y + main_h:.1f}" stroke="#dc2626" stroke-width="1.2" opacity="0.55" />'
+    )
     for ph, yo, ym, sg in zip(phases, w_orb_obs, w_orb_mod, sigma):
         px = _scale(float(ph), 0.0, 1.0, p2_x, p2_x + panel_w)
         py_o = _scale(float(yo), -y_span, y_span, p2_y + main_h, p2_y)
         py_m = _scale(float(ym), -y_span, y_span, p2_y + main_h, p2_y)
         py_hi = _scale(float(yo + sg), -y_span, y_span, p2_y + main_h, p2_y)
         py_lo = _scale(float(yo - sg), -y_span, y_span, p2_y + main_h, p2_y)
-        svg.append(f'<line x1="{px:.2f}" y1="{py_lo:.2f}" x2="{px:.2f}" y2="{py_hi:.2f}" stroke="#94a3b8" stroke-width="1" />')
-        svg.append(f'<line x1="{px:.2f}" y1="{py_o:.2f}" x2="{px:.2f}" y2="{py_m:.2f}" stroke="#cbd5e1" stroke-width="0.9" />')
+        svg.append(
+            f'<line x1="{px:.2f}" y1="{py_lo:.2f}" x2="{px:.2f}" y2="{py_hi:.2f}" stroke="#94a3b8" stroke-width="1" />'
+        )
+        svg.append(
+            f'<line x1="{px:.2f}" y1="{py_o:.2f}" x2="{px:.2f}" y2="{py_m:.2f}" stroke="#cbd5e1" stroke-width="0.9" />'
+        )
         svg.append(f'<circle cx="{px:.2f}" cy="{py_m:.2f}" r="2.1" fill="#2563eb" opacity="0.65" />')
         svg.append(f'<circle cx="{px:.2f}" cy="{py_o:.2f}" r="2.5" fill="#0f172a" />')
 
@@ -399,7 +430,9 @@ def render_discovery_svg(
             py = _scale(float(vo), rv_lo, rv_hi, p3_y + main_h, p3_y)
             py_hi = _scale(float(vo + ve), rv_lo, rv_hi, p3_y + main_h, p3_y)
             py_lo = _scale(float(vo - ve), rv_lo, rv_hi, p3_y + main_h, p3_y)
-            svg.append(f'<line x1="{px:.2f}" y1="{py_lo:.2f}" x2="{px:.2f}" y2="{py_hi:.2f}" stroke="#64748b" stroke-width="1.1" />')
+            svg.append(
+                f'<line x1="{px:.2f}" y1="{py_lo:.2f}" x2="{px:.2f}" y2="{py_hi:.2f}" stroke="#64748b" stroke-width="1.1" />'
+            )
             svg.append(f'<circle cx="{px:.2f}" cy="{py:.2f}" r="2.8" fill="#0f172a" />')
 
         z_rv = (v_obs - v_mod_obs) / np.maximum(np.hypot(v_err, rv_jit), 1e-12)

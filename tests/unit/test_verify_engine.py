@@ -95,7 +95,12 @@ class TestVerificationEngine(unittest.TestCase):
     def test_pillar6_neighbor_blend_risk_and_nss_catalog_mocked(self):
         # Close bright neighbor -> HIGH -> FAIL
         c_hi, _, _ = check_neighbor_and_nss(
-            neighbor_data={"n_neighbors": 1, "nearest_sep_arcsec": 1.4, "nearest_delta_g": 2.0, "neighbors": [{"sep_arcsec": 1.4, "delta_g": 2.0}]},
+            neighbor_data={
+                "n_neighbors": 1,
+                "nearest_sep_arcsec": 1.4,
+                "nearest_delta_g": 2.0,
+                "neighbors": [{"sep_arcsec": 1.4, "delta_g": 2.0}],
+            },
             nss_data={"publication_status": "UNMODELED"},
         )
         self.assertEqual(c_hi.status, "FAIL")
@@ -105,14 +110,24 @@ class TestVerificationEngine(unittest.TestCase):
 
         # Moderate neighbor (3.35", brighter dG=-1.62) -> WARN
         c_mod, _, _ = check_neighbor_and_nss(
-            neighbor_data={"n_neighbors": 1, "nearest_sep_arcsec": 3.35, "nearest_delta_g": -1.62, "neighbors": [{"sep_arcsec": 3.35, "delta_g": -1.62}]},
+            neighbor_data={
+                "n_neighbors": 1,
+                "nearest_sep_arcsec": 3.35,
+                "nearest_delta_g": -1.62,
+                "neighbors": [{"sep_arcsec": 3.35, "delta_g": -1.62}],
+            },
             nss_data={"publication_status": "UNMODELED"},
         )
         self.assertEqual(c_mod.status, "WARN")
 
         # Distant faint neighbor (2.16", +10.07 mag) -> LOW -> PASS
         c_low, _, _ = check_neighbor_and_nss(
-            neighbor_data={"n_neighbors": 1, "nearest_sep_arcsec": 2.16, "nearest_delta_g": 10.07, "neighbors": [{"sep_arcsec": 2.16, "delta_g": 10.07}]},
+            neighbor_data={
+                "n_neighbors": 1,
+                "nearest_sep_arcsec": 2.16,
+                "nearest_delta_g": 10.07,
+                "neighbors": [{"sep_arcsec": 2.16, "delta_g": 10.07}],
+            },
             nss_data={"publication_status": "SB1_UPGRADED"},
         )
         self.assertEqual(c_low.status, "PASS")

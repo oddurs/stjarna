@@ -26,7 +26,12 @@ def _insert_vetted_fit(
     simbad_name: str | None = None,
 ) -> None:
     """Insert a minimal vetted discovery row directly into targets + fits for fast unit testing."""
-    cat.enqueue("hunt", pd.DataFrame([{"source_id": source_id, "ra": 120.0, "dec": -15.0, "parallax": 5.0, "phot_g_mean_mag": 10.5, "m1": 1.0}]))
+    cat.enqueue(
+        "hunt",
+        pd.DataFrame(
+            [{"source_id": source_id, "ra": 120.0, "dec": -15.0, "parallax": 5.0, "phot_g_mean_mag": 10.5, "m1": 1.0}]
+        ),
+    )
     result_payload = {
         "period": period,
         "period_error": 0.1,

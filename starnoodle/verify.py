@@ -115,10 +115,8 @@ def check_scan_law_alias(
     else:
         status = "PASS"
 
-    detail = (
-        f"Nearest alias {nearest_p:g} d ({100.0 * min_frac:.1f}% away); "
-        f"max phase gap {gap:.2f}"
-        + (" [RV/SB1 confirmed]" if externally_confirmed else "")
+    detail = f"Nearest alias {nearest_p:g} d ({100.0 * min_frac:.1f}% away); max phase gap {gap:.2f}" + (
+        " [RV/SB1 confirmed]" if externally_confirmed else ""
     )
     return VerificationCheck(
         name="scan_law_alias",
@@ -239,7 +237,9 @@ def _varpro_train_and_eval(
     t_tr_d = train["t"].values * DAYS_PER_YEAR
 
     def _res_fn(x: np.ndarray) -> np.ndarray:
-        mat = design(train, float(x[0]), float(x[1]), float(x[2]), base=base_tr, sin_th=sin_tr, cos_th=cos_tr, t_days=t_tr_d)
+        mat = design(
+            train, float(x[0]), float(x[1]), float(x[2]), base=base_tr, sin_th=sin_tr, cos_th=cos_tr, t_days=t_tr_d
+        )
         coef, _ = linear_fit(mat, w_tr, err_tr, result.jitter)
         return (w_tr - mat @ coef) / sig_tr
 
@@ -536,10 +536,10 @@ def check_neighbor_and_nss(
         nearest = nb_out.get("nearest_sep_arcsec")
         dg = nb_out.get("nearest_delta_g")
         if n_nb == 0 or nearest is None:
-            nb_detail = "0 Gaia neighbors within 10\""
+            nb_detail = '0 Gaia neighbors within 10"'
         else:
             dg_str = f"dG={float(dg):+.2f}" if dg is not None else "dG=n/a"
-            nb_detail = f"{n_nb} neighbor(s) <10\" (nearest {float(nearest):.2f}\", {dg_str}, risk={risk})"
+            nb_detail = f'{n_nb} neighbor(s) <10" (nearest {float(nearest):.2f}", {dg_str}, risk={risk})'
 
     pub_status = str(nss_out.get("publication_status", "UNKNOWN")) if nss_out else "UNKNOWN"
     if pub_status == "VIM_FLAGGED" and status == "PASS":
@@ -551,7 +551,7 @@ def check_neighbor_and_nss(
             label="Gaia Neighbor Blend & NSS Status",
             status=status,
             value=risk,
-            threshold="No neighbor <2\" (dG<4) or <1\"",
+            threshold='No neighbor <2" (dG<4) or <1"',
             detail=f"{nb_detail}; NSS={pub_status}",
             metrics={
                 "blend_risk": risk,
@@ -660,11 +660,7 @@ def check_multiwavelength_sed_var(
     # AllWISE saturation guard: W1 < 8.0 or W2 < 7.0 saturates on naked-eye stars.
     wise_unsaturated = w1_mag is not None and w2_mag is not None and w1_mag >= 8.0 and w2_mag >= 7.0
     ir_excess = bool(
-        wise_unsaturated
-        and (
-            (w1_w2 is not None and w1_w2 > 0.20)
-            or (w2_w3 is not None and w2_w3 > 0.50)
-        )
+        wise_unsaturated and ((w1_w2 is not None and w1_w2 > 0.20) or (w2_w3 is not None and w2_w3 > 0.50))
     )
 
     excess_gk: float | None = None
@@ -857,7 +853,9 @@ def generate_adversarial_datasets(
 
     # 2. Pure Gaia 63.0-day precession-period systematic alias.
     phase63 = 2.0 * np.pi * (t * DAYS_PER_YEAR) / 63.0
-    w_prec = w_base + 0.40 * np.cos(phase63) * np.cos(theta) + 0.35 * np.sin(phase63) * np.sin(theta) + rng.normal(0.0, err)
+    w_prec = (
+        w_base + 0.40 * np.cos(phase63) * np.cos(theta) + 0.35 * np.sin(phase63) * np.sin(theta) + rng.normal(0.0, err)
+    )
 
     # 3. Single-epoch catastrophic outlier glitch on a single star.
     w_glitch = w_base + rng.normal(0.0, err)
