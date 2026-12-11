@@ -56,6 +56,12 @@ export default function SubmissionPage() {
           >
             Methods &amp; Calibration
           </Link>
+          <Link
+            href="/paper"
+            className="text-xs font-medium text-slate-500 transition-colors hover:text-sky-300"
+          >
+            Paper Preview
+          </Link>
         </div>
         {excludedPayload?.generated_at_utc ? (
           <span className="font-mono-num rounded border border-slate-800 bg-[#0b111d] px-2.5 py-1 text-[11px] text-slate-400">

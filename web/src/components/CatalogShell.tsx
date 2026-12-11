@@ -66,7 +66,7 @@ export function CatalogShell({ initialCatalog }: CatalogShellProps) {
           </div>
           <div className="flex flex-col items-start gap-2 text-xs text-slate-400 sm:items-end">
             <div className="flex flex-wrap items-center gap-2">
-              <nav aria-label="Primary navigation" className="flex items-center gap-1.5">
+              <nav aria-label="Primary navigation" className="flex flex-wrap items-center gap-1.5">
                 <Link
                   href="/"
                   className="rounded border border-sky-500/40 bg-sky-500/10 px-2.5 py-1 text-[11px] font-medium text-sky-200"
@@ -78,6 +78,12 @@ export function CatalogShell({ initialCatalog }: CatalogShellProps) {
                   className="rounded border border-slate-700/80 bg-[#0b111d] px-2.5 py-1 text-[11px] font-medium text-slate-300 transition-colors hover:border-sky-500/50 hover:text-sky-200"
                 >
                   Methods &amp; Calibration
+                </Link>
+                <Link
+                  href="/paper"
+                  className="rounded border border-slate-700/80 bg-[#0b111d] px-2.5 py-1 text-[11px] font-medium text-slate-300 transition-colors hover:border-sky-500/50 hover:text-sky-200"
+                >
+                  Paper Preview
                 </Link>
                 <Link
                   href="/submission"
