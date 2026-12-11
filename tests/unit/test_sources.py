@@ -17,6 +17,9 @@ from spike import fit_orbit as legacy
 from starnoodle import gaia, sources
 from starnoodle.sources import datalink, gaia_tap, http, priority, simbad
 
+_HAS_LOCAL_RAW = Path("data/raw/1457486023639239296.epoch_astrometry.csv").is_file()
+_HAS_LOCAL_RV = Path("data/raw/4318465066420528000.epoch_rv.csv").is_file()
+
 
 class TestSourcesAndGaiaShim(unittest.TestCase):
     def test_subpackage_import_parity_and_niche_registry(self):
@@ -45,6 +48,7 @@ class TestSourcesAndGaiaShim(unittest.TestCase):
             },
         )
 
+    @unittest.skipUnless(_HAS_LOCAL_RAW, "requires local Gaia DR4 data/raw cache")
     def test_list_local_sources(self):
         local = gaia.list_local_sources()
         self.assertIn(1457486023639239296, local)
@@ -55,12 +59,14 @@ class TestSourcesAndGaiaShim(unittest.TestCase):
             self.assertEqual(gaia.list_local_sources(tmp), [])
             self.assertEqual(gaia.list_local_sources(Path(tmp) / "missing"), [])
 
+    @unittest.skipUnless(_HAS_LOCAL_RAW, "requires local Gaia DR4 data/raw cache")
     def test_load_matches_legacy_bit_for_bit(self):
         for sid in (1457486023639239296, 4318465066420528000):
             df_new = gaia.load_epoch_astrometry(sid)
             df_old = legacy.load(sid)
             pd.testing.assert_frame_equal(df_new, df_old, check_dtype=False)
 
+    @unittest.skipUnless(_HAS_LOCAL_RAW, "requires local Gaia DR4 data/raw cache")
     def test_load_flags_and_unused_ccds(self):
         df_used = gaia.load_epoch_astrometry(1457486023639239296, only_agis_used=True)
         df_all = gaia.load_epoch_astrometry(1457486023639239296, only_agis_used=False, include_flags=True)
@@ -96,6 +102,7 @@ class TestSourcesAndGaiaShim(unittest.TestCase):
             with self.assertRaises(FileNotFoundError):
                 gaia.load_epoch_astrometry(tmp_path / "does_not_exist.csv")
 
+    @unittest.skipUnless(_HAS_LOCAL_RV, "requires local Gaia DR4 epoch RV cache")
     def test_load_epoch_rv_real_and_missing(self):
         rv_bh3 = gaia.load_epoch_rv(4318465066420528000)
         self.assertEqual(len(rv_bh3), 17)

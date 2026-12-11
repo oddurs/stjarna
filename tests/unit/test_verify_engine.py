@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import unittest
+from pathlib import Path
 from unittest import mock
 
 import pandas as pd
@@ -64,6 +65,9 @@ def _dummy_result(**overrides) -> OrbitResult:
     )
     base.update(overrides)
     return OrbitResult(**base)
+
+
+_HAS_LOCAL_RAW = Path("data/raw/1457486023639239296.epoch_astrometry.csv").is_file()
 
 
 class TestVerificationEngine(unittest.TestCase):
@@ -158,6 +162,7 @@ class TestVerificationEngine(unittest.TestCase):
         self.assertEqual(check_loto_and_posterior(0.5, 5.0, ess=200.0).status, "FAIL")
         self.assertEqual(check_loto_and_posterior(0.5, 150.0, ess=15.0).status, "FAIL")
 
+    @unittest.skipUnless(_HAS_LOCAL_RAW, "requires local Gaia DR4 data/raw cache")
     def test_clean_gaia4_orbit_passes_all_7_pillars(self):
         df_g4 = gaia.load_epoch_astrometry(1457486023639239296)
         res_g4 = fit_orbit(df_g4, max_period=2500.0)
@@ -176,6 +181,7 @@ class TestVerificationEngine(unittest.TestCase):
         self.assertEqual(rep.n_pass, 7)
         self.assertEqual(rep.n_fail, 0)
 
+    @unittest.skipUnless(_HAS_LOCAL_RAW, "requires local Gaia DR4 data/raw cache")
     def test_adversarial_false_positives_all_fail(self):
         df_g4 = gaia.load_epoch_astrometry(1457486023639239296)
         dt_template = transit_normal_points(df_g4, clip_sigma=3.0)

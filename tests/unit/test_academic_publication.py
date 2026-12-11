@@ -31,6 +31,9 @@ from starnoodle.sources.provenance import (
     format_bibtex,
 )
 
+_HAS_LOCAL_RAW = Path("data/raw/1457486023639239296.epoch_astrometry.csv").is_file()
+_HAS_LOCAL_DB = Path("data/discoveries.db").is_file()
+
 
 class TestAcademicPublicationUnit(unittest.TestCase):
     def test_provenance_and_bibtex_formatting(self):
@@ -119,6 +122,7 @@ class TestAcademicPublicationUnit(unittest.TestCase):
         self.assertAlmostEqual(corr[0][1], corr[1][0], places=4)
         self.assertGreater(corr[0][1], 0.7)
 
+    @unittest.skipUnless(_HAS_LOCAL_RAW, "requires local Gaia DR4 data/raw cache")
     def test_posterior_sampler_12p_fast(self):
         df_g4 = gaia.load_epoch_astrometry(1457486023639239296)
         res = fit_orbit(df_g4, max_period=2500.0)
@@ -136,6 +140,7 @@ class TestAcademicPublicationUnit(unittest.TestCase):
         for i in range(n_p):
             self.assertAlmostEqual(post.correlation_matrix[i][i], 1.0, places=4)
 
+    @unittest.skipUnless(_HAS_LOCAL_DB, "requires local data/discoveries.db cache")
     def test_export_paper_bundle_aastex_bibtex_ecsv_votable_provenance(self):
         # Verify AASTeX asymmetric formatting directly.
         sample_row = {
@@ -201,6 +206,7 @@ class TestAcademicPublicationUnit(unittest.TestCase):
                 SYSTEMATICS_SUMMARY["parallax_sys_sigma_mas"],
             )
 
+    @unittest.skipUnless(_HAS_LOCAL_RAW, "requires local Gaia DR4 data/raw cache")
     def test_benchmark_systematics_and_mini_calibration(self):
         self.assertAlmostEqual(SYSTEMATICS_SUMMARY["parallax_zero_point_mas"], -0.017, places=4)
         self.assertLess(SYSTEMATICS_SUMMARY["perspective_accel_max_displacement_uas_discoveries"], 1.0)
