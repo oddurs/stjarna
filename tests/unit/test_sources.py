@@ -17,6 +17,9 @@ from spike import fit_orbit as legacy
 from starnoodle import gaia, sources
 from starnoodle.sources import datalink, gaia_tap, http, priority, simbad
 
+_HAS_LOCAL_RAW = Path("data/raw/1457486023639239296.epoch_astrometry.csv").is_file()
+_HAS_LOCAL_RV = Path("data/raw/4318465066420528000.epoch_rv.csv").is_file()
+
 
 class TestSourcesAndGaiaShim(unittest.TestCase):
     def test_subpackage_import_parity_and_niche_registry(self):
@@ -31,9 +34,21 @@ class TestSourcesAndGaiaShim(unittest.TestCase):
         self.assertIs(gaia.NICHE_REGISTRY, sources.NICHE_REGISTRY)
         self.assertEqual(
             set(sources.NICHE_REGISTRY),
-            {"unmodeled", "dark", "exoplanet", "halo_bh", "accel_upgrade", "sb1_compact"},
+            {
+                "unmodeled",
+                "dark",
+                "exoplanet",
+                "halo_bh",
+                "accel_upgrade",
+                "sb1_compact",
+                "hunt_wd_companion",
+                "hunt_mdwarf_planet",
+                "hunt_metal_poor_giant",
+                "hunt_unmodeled_rv_astro",
+            },
         )
 
+    @unittest.skipUnless(_HAS_LOCAL_RAW, "requires local Gaia DR4 data/raw cache")
     def test_list_local_sources(self):
         local = gaia.list_local_sources()
         self.assertIn(1457486023639239296, local)
@@ -44,12 +59,14 @@ class TestSourcesAndGaiaShim(unittest.TestCase):
             self.assertEqual(gaia.list_local_sources(tmp), [])
             self.assertEqual(gaia.list_local_sources(Path(tmp) / "missing"), [])
 
+    @unittest.skipUnless(_HAS_LOCAL_RAW, "requires local Gaia DR4 data/raw cache")
     def test_load_matches_legacy_bit_for_bit(self):
         for sid in (1457486023639239296, 4318465066420528000):
             df_new = gaia.load_epoch_astrometry(sid)
             df_old = legacy.load(sid)
             pd.testing.assert_frame_equal(df_new, df_old, check_dtype=False)
 
+    @unittest.skipUnless(_HAS_LOCAL_RAW, "requires local Gaia DR4 data/raw cache")
     def test_load_flags_and_unused_ccds(self):
         df_used = gaia.load_epoch_astrometry(1457486023639239296, only_agis_used=True)
         df_all = gaia.load_epoch_astrometry(1457486023639239296, only_agis_used=False, include_flags=True)
@@ -85,6 +102,7 @@ class TestSourcesAndGaiaShim(unittest.TestCase):
             with self.assertRaises(FileNotFoundError):
                 gaia.load_epoch_astrometry(tmp_path / "does_not_exist.csv")
 
+    @unittest.skipUnless(_HAS_LOCAL_RV, "requires local Gaia DR4 epoch RV cache")
     def test_load_epoch_rv_real_and_missing(self):
         rv_bh3 = gaia.load_epoch_rv(4318465066420528000)
         self.assertEqual(len(rv_bh3), 17)
@@ -191,9 +209,9 @@ class TestSourcesAndGaiaShim(unittest.TestCase):
 
         with mock.patch(
             "starnoodle.gaia.tap_query",
-            side_effect=lambda adql, **_: gs_df.iloc[:1].copy()
-            if "gaia_source" in adql
-            else pd.DataFrame({"source_id": [101]}),
+            side_effect=lambda adql, **_: (
+                gs_df.iloc[:1].copy() if "gaia_source" in adql else pd.DataFrame({"source_id": [101]})
+            ),
         ):
             empty_out = gaia.query_unmodeled_candidates(source_id_ranges=[(100, 200)])
         self.assertTrue(empty_out.empty)
@@ -255,7 +273,12 @@ class TestSourcesAndGaiaShim(unittest.TestCase):
                 return gs_df.copy()
             if "FROM gaiadr4.ap_xp" in adql:
                 return pd.DataFrame(
-                    {"source_id": [201, 202], "mass_flame": [0.65, 0.52], "mass_gspphot": [0.64, 0.50], "teff_gspphot": [4300.0, 3900.0]}
+                    {
+                        "source_id": [201, 202],
+                        "mass_flame": [0.65, 0.52],
+                        "mass_gspphot": [0.64, 0.50],
+                        "teff_gspphot": [4300.0, 3900.0],
+                    }
                 )
             return pd.DataFrame(columns=["source_id"])
 
@@ -308,10 +331,18 @@ class TestSourcesAndGaiaShim(unittest.TestCase):
         with mock.patch("starnoodle.gaia.tap_query", side_effect=fake_tap):
             res = gaia.verify_unmodeled_batch([1, 2, 3, 4])
 
-        self.assertEqual(res[1], {"in_nss_two_body": True, "in_nss_accel": False, "in_bh_two_body": True, "unmodeled": False})
-        self.assertEqual(res[2], {"in_nss_two_body": False, "in_nss_accel": True, "in_bh_two_body": False, "unmodeled": False})
-        self.assertEqual(res[3], {"in_nss_two_body": False, "in_nss_accel": False, "in_bh_two_body": True, "unmodeled": False})
-        self.assertEqual(res[4], {"in_nss_two_body": False, "in_nss_accel": False, "in_bh_two_body": False, "unmodeled": True})
+        self.assertEqual(
+            res[1], {"in_nss_two_body": True, "in_nss_accel": False, "in_bh_two_body": True, "unmodeled": False}
+        )
+        self.assertEqual(
+            res[2], {"in_nss_two_body": False, "in_nss_accel": True, "in_bh_two_body": False, "unmodeled": False}
+        )
+        self.assertEqual(
+            res[3], {"in_nss_two_body": False, "in_nss_accel": False, "in_bh_two_body": True, "unmodeled": False}
+        )
+        self.assertEqual(
+            res[4], {"in_nss_two_body": False, "in_nss_accel": False, "in_bh_two_body": False, "unmodeled": True}
+        )
 
     def test_query_halo_bh_candidates_mocked(self):
         seen_sql: list[str] = []

@@ -3,15 +3,38 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PY="${ROOT}/.venv/bin/python"
+if [ ! -x "$PY" ]; then
+  PY="$(command -v python3 || command -v python)"
+fi
+
+RUFF=""
+if [ -x "${ROOT}/.venv/bin/ruff" ]; then
+  RUFF="${ROOT}/.venv/bin/ruff"
+elif command -v ruff >/dev/null 2>&1; then
+  RUFF="$(command -v ruff)"
+fi
 
 cmd="${1:-check}"
 shift || true
 
 case "$cmd" in
+  fmt)
+    if [ -n "$RUFF" ]; then
+      "$RUFF" check --select I --fix "$ROOT/starnoodle" "$ROOT/tests"
+      "$RUFF" format "$ROOT/starnoodle" "$ROOT/tests"
+    else
+      echo "ruff not installed; skipping fmt" >&2
+    fi
+    ;;
+  fmt:check)
+    if [ -n "$RUFF" ]; then
+      "$RUFF" format --check "$ROOT/starnoodle" "$ROOT/tests"
+    fi
+    ;;
   lint)
     "$PY" -m compileall -q "$ROOT/starnoodle" "$ROOT/tests"
-    if command -v ruff >/dev/null 2>&1; then
-      ruff check "$ROOT/starnoodle" "$ROOT/tests"
+    if [ -n "$RUFF" ]; then
+      "$RUFF" check "$ROOT/starnoodle" "$ROOT/tests"
     fi
     ;;
   test:fast)
@@ -24,19 +47,20 @@ case "$cmd" in
   test)
     "$PY" -W error::ResourceWarning -m unittest discover -s "$ROOT/tests" "$@"
     ;;
-  web:build)
-    (cd "$ROOT/web" && npm run typecheck && npm run build)
+  build|web:build)
+    (cd "$ROOT/web" && npm run sync && npm run typecheck && npm run build)
     ;;
   check)
+    "$0" fmt:check
     "$0" lint
     "$0" test "$@"
-    "$0" web:build
+    "$0" build
     ;;
   status)
     "$PY" -m starnoodle.cli --db "$ROOT/data/discoveries.db" --status "$@"
     ;;
   *)
-    echo "Usage: $0 {lint|test:fast|test|web:build|check|status} [args...]" >&2
+    echo "Usage: $0 {fmt|fmt:check|lint|test:fast|test|build|web:build|check|status} [args...]" >&2
     exit 2
     ;;
 esac

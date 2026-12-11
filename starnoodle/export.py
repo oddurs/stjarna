@@ -129,6 +129,7 @@ def render_aastex_table(discoveries: list[dict[str, Any]]) -> str:
 
 def build_astropy_table(discoveries: list[dict[str, Any]]) -> Table:
     """Build an Astropy Table with explicit physical units and IVOA UCDs for ECSV and VOTable export."""
+
     def _col_float(key: str, *, unit=None, ucd: str | None = None, name: str | None = None) -> Column:
         vals = [float(r[key]) if r.get(key) is not None and np.isfinite(float(r[key])) else np.nan for r in discoveries]
         col = Column(np.array(vals, dtype=float), name=name or key, unit=unit)
@@ -173,8 +174,18 @@ def build_astropy_table(discoveries: list[dict[str, Any]]) -> Table:
             _col_str([str(r.get("mode") or "") for r in discoveries], name="mode", ucd="meta.code"),
             _col_float("period", unit=u.day, ucd="time.period"),
             _col_float("period_error", unit=u.day, ucd="stat.error;time.period"),
-            Column(np.array(_post_delta("period", "plus"), dtype=float), name="period_err_plus", unit=u.day, meta={"ucd": "stat.error;time.period;stat.max"}),
-            Column(np.array(_post_delta("period", "minus"), dtype=float), name="period_err_minus", unit=u.day, meta={"ucd": "stat.error;time.period;stat.min"}),
+            Column(
+                np.array(_post_delta("period", "plus"), dtype=float),
+                name="period_err_plus",
+                unit=u.day,
+                meta={"ucd": "stat.error;time.period;stat.max"},
+            ),
+            Column(
+                np.array(_post_delta("period", "minus"), dtype=float),
+                name="period_err_minus",
+                unit=u.day,
+                meta={"ucd": "stat.error;time.period;stat.min"},
+            ),
             _col_float("eccentricity", ucd="src.orbital.eccentricity"),
             _col_float("eccentricity_error", ucd="stat.error;src.orbital.eccentricity"),
             _col_float("t_periastron", unit=u.day, ucd="time.epoch"),
@@ -190,7 +201,12 @@ def build_astropy_table(discoveries: list[dict[str, Any]]) -> Table:
             _col_float("gamma_kms", unit=u.km / u.s, ucd="spect.dopplerVeloc"),
             _col_float("mass_function", unit=u.Msun, ucd="phys.mass"),
             _col_float("mass_function_error", unit=u.Msun, ucd="stat.error;phys.mass"),
-            Column(np.array(fm_sys, dtype=float), name="mass_function_sys_error", unit=u.Msun, meta={"ucd": "stat.error.sys;phys.mass"}),
+            Column(
+                np.array(fm_sys, dtype=float),
+                name="mass_function_sys_error",
+                unit=u.Msun,
+                meta={"ucd": "stat.error.sys;phys.mass"},
+            ),
             _col_float("m1", unit=u.Msun, ucd="phys.mass"),
             _col_float("m2", unit=u.Msun, ucd="phys.mass"),
             _col_float("m2_dyn_msun", unit=u.Msun, ucd="phys.mass"),
@@ -222,19 +238,27 @@ def build_astropy_table(discoveries: list[dict[str, Any]]) -> Table:
                 meta={"ucd": "meta.number"},
             ),
             _col_str(
-                [str(((r.get("verification") or {}).get("nss_status") or {}).get("publication_status") or "") for r in discoveries],
+                [
+                    str(((r.get("verification") or {}).get("nss_status") or {}).get("publication_status") or "")
+                    for r in discoveries
+                ],
                 name="publication_status",
                 ucd="meta.code.status",
             ),
             _col_str(
-                [str(((r.get("verification") or {}).get("neighbor_blend") or {}).get("blend_risk") or "") for r in discoveries],
+                [
+                    str(((r.get("verification") or {}).get("neighbor_blend") or {}).get("blend_risk") or "")
+                    for r in discoveries
+                ],
                 name="blend_risk",
                 ucd="meta.code.qual",
             ),
             Column(
                 np.array(
                     [
-                        float(((r.get("verification") or {}).get("dark_exclusion") or {}).get("dark_sigma_single", np.nan))
+                        float(
+                            ((r.get("verification") or {}).get("dark_exclusion") or {}).get("dark_sigma_single", np.nan)
+                        )
                         for r in discoveries
                     ],
                     dtype=float,
@@ -245,7 +269,9 @@ def build_astropy_table(discoveries: list[dict[str, Any]]) -> Table:
             Column(
                 np.array(
                     [
-                        float(((r.get("verification") or {}).get("dark_exclusion") or {}).get("dark_sigma_binary", np.nan))
+                        float(
+                            ((r.get("verification") or {}).get("dark_exclusion") or {}).get("dark_sigma_binary", np.nan)
+                        )
                         for r in discoveries
                     ],
                     dtype=float,
@@ -254,14 +280,23 @@ def build_astropy_table(discoveries: list[dict[str, Any]]) -> Table:
                 meta={"ucd": "stat.snr"},
             ),
             _col_str(
-                [str(((r.get("verification") or {}).get("multiwavelength") or {}).get("sed_interpretation") or "") for r in discoveries],
+                [
+                    str(((r.get("verification") or {}).get("multiwavelength") or {}).get("sed_interpretation") or "")
+                    for r in discoveries
+                ],
                 name="sed_interpretation",
                 ucd="src.class",
             ),
             Column(
                 np.array(
                     [
-                        int(bool((((r.get("verification") or {}).get("multiwavelength") or {}).get("flags") or {}).get("xray_detected")))
+                        int(
+                            bool(
+                                (((r.get("verification") or {}).get("multiwavelength") or {}).get("flags") or {}).get(
+                                    "xray_detected"
+                                )
+                            )
+                        )
                         for r in discoveries
                     ],
                     dtype=int,
@@ -272,7 +307,13 @@ def build_astropy_table(discoveries: list[dict[str, Any]]) -> Table:
             Column(
                 np.array(
                     [
-                        int(bool((((r.get("verification") or {}).get("multiwavelength") or {}).get("flags") or {}).get("is_eclipsing_binary")))
+                        int(
+                            bool(
+                                (((r.get("verification") or {}).get("multiwavelength") or {}).get("flags") or {}).get(
+                                    "is_eclipsing_binary"
+                                )
+                            )
+                        )
                         for r in discoveries
                     ],
                     dtype=int,
@@ -543,7 +584,7 @@ def render_rnaas_manuscript(
         inc = float(dc.get("inclination") or 0.0)
         m2d = dc.get("m2_dyn_msun") or dc.get("m2")
         m2_s = f"{float(m2d):.2f}\\,M_\\odot" if m2d is not None else "undetermined"
-        de = ((dc.get("verification") or {}).get("dark_exclusion") or {})
+        de = (dc.get("verification") or {}).get("dark_exclusion") or {}
         dil = de.get("dilution_ratio")
         s1 = de.get("dark_sigma_single")
         s2 = de.get("dark_sigma_binary")
@@ -604,7 +645,11 @@ def render_rnaas_manuscript(
 
     dark_noun = "candidate" if len(dark_cands) == 1 else "candidates"
     triple_noun = "system" if len(triples) == 1 else "systems"
-    overlap_triples = [str(r.get("designation")) for r in triples if r.get("classification") == "dark_compact_candidate" and r.get("designation")]
+    overlap_triples = [
+        str(r.get("designation"))
+        for r in triples
+        if r.get("classification") == "dark_compact_candidate" and r.get("designation")
+    ]
     triple_clause = (
         f"{len(triples)} hierarchical triple {triple_noun} (including {', '.join(overlap_triples)}, also counted among the {len(dark_cands)} detached dark compact-object {dark_noun})"
         if overlap_triples

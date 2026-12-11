@@ -173,12 +173,24 @@ def _summarize_draws(
     if "arg_periastron" in quantiles:
         q = quantiles["arg_periastron"]
         p50 = q["p50"] % 360.0
-        quantiles["arg_periastron"] = {"p16": p50 - q["minus"], "p50": p50, "p84": p50 + q["plus"], "plus": q["plus"], "minus": q["minus"]}
+        quantiles["arg_periastron"] = {
+            "p16": p50 - q["minus"],
+            "p50": p50,
+            "p84": p50 + q["plus"],
+            "plus": q["plus"],
+            "minus": q["minus"],
+        }
     if "pos_ascending_node" in quantiles:
         q = quantiles["pos_ascending_node"]
         mod = 360.0 if method == "goodman_weare_mcmc" else 180.0
         p50 = q["p50"] % mod
-        quantiles["pos_ascending_node"] = {"p16": p50 - q["minus"], "p50": p50, "p84": p50 + q["plus"], "plus": q["plus"], "minus": q["minus"]}
+        quantiles["pos_ascending_node"] = {
+            "p16": p50 - q["minus"],
+            "p50": p50,
+            "p84": p50 + q["plus"],
+            "plus": q["plus"],
+            "minus": q["minus"],
+        }
 
     mat = np.column_stack([param_draws[k] for k in param_names])
     corr = _weighted_corr_matrix(mat, weights)
@@ -212,7 +224,16 @@ def _sample_marginalized_is(
     n_base = base.shape[1]
     n_lin = n_base + 4
 
-    mat0 = design(dt, result.period, result.eccentricity, result.t_periastron, base=base, sin_th=sin_th, cos_th=cos_th, t_days=t_days)
+    mat0 = design(
+        dt,
+        result.period,
+        result.eccentricity,
+        result.t_periastron,
+        base=base,
+        sin_th=sin_th,
+        cos_th=cos_th,
+        t_days=t_days,
+    )
     coef0, _ = linear_fit(mat0, w, err, result.jitter)
     full0 = np.concatenate([[result.period, result.eccentricity, result.t_periastron], coef0])
     jac = full_jacobian(base, sin_th, cos_th, t_days, sigma, full0)
@@ -250,7 +271,9 @@ def _sample_marginalized_is(
     c_w = cos_th / sigma
     s_w = sin_th / sigma
 
-    def _eval_marginalized_3d(per_i: float, ecc_i: float, tp_i: float) -> tuple[float, np.ndarray | None, np.ndarray | None]:
+    def _eval_marginalized_3d(
+        per_i: float, ecc_i: float, tp_i: float
+    ) -> tuple[float, np.ndarray | None, np.ndarray | None]:
         if per_i <= 2.0 or ecc_i < 0.0 or ecc_i >= 0.995:
             return -np.inf, None, None
         x, yk = kepler_xy(t_days, per_i, ecc_i, tp_i)
@@ -533,7 +556,16 @@ def sample_orbit_posterior(
     err = dt.err.values
     sin_th, cos_th = np.sin(dt.theta.values), np.cos(dt.theta.values)
     t_days = dt.t.values * DAYS_PER_YEAR
-    mat0 = design(dt, result.period, result.eccentricity, result.t_periastron, base=base, sin_th=sin_th, cos_th=cos_th, t_days=t_days)
+    mat0 = design(
+        dt,
+        result.period,
+        result.eccentricity,
+        result.t_periastron,
+        base=base,
+        sin_th=sin_th,
+        cos_th=cos_th,
+        t_days=t_days,
+    )
     coef0, _ = linear_fit(mat0, w, err, result.jitter)
     if transit_clip_sigma is not None and len(dt) > result.n_transits:
         inlier = np.abs(w - mat0 @ coef0) <= transit_clip_sigma * np.hypot(err, result.jitter)

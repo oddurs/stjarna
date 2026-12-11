@@ -41,7 +41,16 @@ def loto_stability(
     t_days = dt.t.values * DAYS_PER_YEAR
     base = acceleration_columns(dt) if is_triple else single_star_columns(dt)
 
-    mat0 = design(dt, result.period, result.eccentricity, result.t_periastron, base=base, sin_th=sin_th, cos_th=cos_th, t_days=t_days)
+    mat0 = design(
+        dt,
+        result.period,
+        result.eccentricity,
+        result.t_periastron,
+        base=base,
+        sin_th=sin_th,
+        cos_th=cos_th,
+        t_days=t_days,
+    )
     coef0, _ = linear_fit(mat0, w, err, result.jitter)
     if transit_clip_sigma is not None and len(dt) > result.n_transits:
         inlier = np.abs(w - mat0 @ coef0) <= transit_clip_sigma * np.hypot(err, result.jitter)
@@ -53,7 +62,16 @@ def loto_stability(
             sin_th, cos_th = np.sin(dt.theta.values), np.cos(dt.theta.values)
             t_days = dt.t.values * DAYS_PER_YEAR
             base = acceleration_columns(dt) if is_triple else single_star_columns(dt)
-            mat0 = design(dt, result.period, result.eccentricity, result.t_periastron, base=base, sin_th=sin_th, cos_th=cos_th, t_days=t_days)
+            mat0 = design(
+                dt,
+                result.period,
+                result.eccentricity,
+                result.t_periastron,
+                base=base,
+                sin_th=sin_th,
+                cos_th=cos_th,
+                t_days=t_days,
+            )
             coef0, _ = linear_fit(mat0, w, err, result.jitter)
 
     n = len(dt)

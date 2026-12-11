@@ -113,8 +113,7 @@ def crossmatch_simbad_batch(
         return {}
 
     result: dict[int, dict[str, object]] = {
-        sid: {"main_id": None, "otype": None, "sp_type": None, "known_binary": False}
-        for sid in coords
+        sid: {"main_id": None, "otype": None, "sp_type": None, "known_binary": False} for sid in coords
     }
 
     def _clean_str(val: object) -> str | None:

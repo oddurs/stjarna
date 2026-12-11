@@ -162,9 +162,7 @@ def _normalize_sources(
             sid = int(item["source_id"])
             ra = float(item["ra"])
             dec = float(item["dec"])
-            g_mag = _finite_float(
-                item.get("phot_g_mean_mag") if "phot_g_mean_mag" in item else item.get("g_mag")
-            )
+            g_mag = _finite_float(item.get("phot_g_mean_mag") if "phot_g_mean_mag" in item else item.get("g_mag"))
         else:
             if len(item) < 3:
                 raise ValueError("Each source tuple must have at least (source_id, ra, dec)")
@@ -229,16 +227,10 @@ def _summarize_target_matches(
 
     xray_row = erass_row or rxs2_row
     xray_cat = "eRASS1" if erass_row else ("2RXS" if rxs2_row else None)
-    xray_flux = (
-        _first_float(xray_row, ("MLFlux1", "Flux", "Flux1", "F0.2-2.3", "CRate"))
-        if xray_row
-        else None
-    )
+    xray_flux = _first_float(xray_row, ("MLFlux1", "Flux", "Flux1", "F0.2-2.3", "CRate")) if xray_row else None
 
     asassn_type = _first_str(asassn_row, ("Type", "VarType")) if asassn_row else None
-    is_eb = bool(tess_row) or bool(
-        asassn_type and any(tok in asassn_type.upper() for tok in ("EA", "EB", "EW"))
-    )
+    is_eb = bool(tess_row) or bool(asassn_type and any(tok in asassn_type.upper() for tok in ("EA", "EB", "EW")))
 
     matched_cats = [k for k in queried if matches.get(k)]
 

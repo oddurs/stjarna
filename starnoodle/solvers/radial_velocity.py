@@ -414,7 +414,21 @@ def fit_joint_orbit(
     ]
 
     p_max = max(astro.period * 5.0, search_max_p * 3.0)
-    lo = [0.8 * min_period, 0.0, -np.inf, -np.inf, -np.inf, 1e-4, -np.inf, -np.inf, 1e-6, 0.0, -np.inf, -np.inf, -np.inf]
+    lo = [
+        0.8 * min_period,
+        0.0,
+        -np.inf,
+        -np.inf,
+        -np.inf,
+        1e-4,
+        -np.inf,
+        -np.inf,
+        1e-6,
+        0.0,
+        -np.inf,
+        -np.inf,
+        -np.inf,
+    ]
     hi = [p_max, 0.99, np.inf, np.inf, np.inf, np.inf, np.inf, np.inf, np.inf, np.pi, np.inf, np.inf, np.inf]
 
     def _model_eval(
@@ -593,9 +607,7 @@ def fit_joint_orbit(
     max_phase_gap = float(np.max(np.diff(np.append(phases, phases[0] + 1.0))))
     n_cycles = float((t_days.max() - t_days.min()) / per)
 
-    k1_kms = float(
-        AU_PER_DAY_TO_KM_S * (2.0 * np.pi * (a0 / plx) / (per * np.sqrt(1.0 - ecc**2))) * np.sin(inc_r)
-    )
+    k1_kms = float(AU_PER_DAY_TO_KM_S * (2.0 * np.pi * (a0 / plx) / (per * np.sqrt(1.0 - ecc**2))) * np.sin(inc_r))
     ones_rv = np.ones((n_rv, 1), dtype=float)
     neg2ll_rv_const = _profile_neg2ll(ones_rv, v_obs, v_err)
     neg2ll_rv_orb = _profile_neg2ll(ones_rv, v_obs - (v_mod - gam), v_err)

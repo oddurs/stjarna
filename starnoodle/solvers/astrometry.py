@@ -271,8 +271,7 @@ def grid_search(
     for cand in best_per_period:
         p_cand = cand[1]
         is_distinct = all(
-            (abs(1.0 / p_cand - 1.0 / prev[1]) * baseline_days > 0.5)
-            or (abs(np.log(p_cand / prev[1])) > 0.15)
+            (abs(1.0 / p_cand - 1.0 / prev[1]) * baseline_days > 0.5) or (abs(np.log(p_cand / prev[1])) > 0.15)
             for prev in chosen
         )
         if is_distinct:
@@ -438,14 +437,18 @@ def _compute_alias_dbic(
     """Profile-likelihood -2 ln L margin between best solution and best distinct period alias."""
     baseline = float(t_days.max() - t_days.min())
     p_best = float(best_p[0])
-    mat_best = design(dt, p_best, float(best_p[1]), float(best_p[2]), base=base, sin_th=sin_th, cos_th=cos_th, t_days=t_days)
+    mat_best = design(
+        dt, p_best, float(best_p[1]), float(best_p[2]), base=base, sin_th=sin_th, cos_th=cos_th, t_days=t_days
+    )
     ll_best = _profile_neg2ll(mat_best, w, err)
     best_alt = float("inf")
     for cand in trials:
         p_alt = float(cand[0])
         if abs(1.0 / p_alt - 1.0 / p_best) * baseline <= 0.5:
             continue
-        mat_alt = design(dt, p_alt, float(cand[1]), float(cand[2]), base=base, sin_th=sin_th, cos_th=cos_th, t_days=t_days)
+        mat_alt = design(
+            dt, p_alt, float(cand[1]), float(cand[2]), base=base, sin_th=sin_th, cos_th=cos_th, t_days=t_days
+        )
         ll_alt = _profile_neg2ll(mat_alt, w, err)
         if ll_alt < best_alt:
             best_alt = ll_alt
@@ -693,7 +696,16 @@ def fit_orbit_with_acceleration(
 
     if orbit12 is None:
         orbit12 = fit_orbit(df, min_period=min_period, clip_sigma=clip_sigma, transit_clip_sigma=transit_clip_sigma)
-    mat12 = design(dt, orbit12.period, orbit12.eccentricity, orbit12.t_periastron, base=base5, sin_th=sin_th, cos_th=cos_th, t_days=t_days)
+    mat12 = design(
+        dt,
+        orbit12.period,
+        orbit12.eccentricity,
+        orbit12.t_periastron,
+        base=base5,
+        sin_th=sin_th,
+        cos_th=cos_th,
+        t_days=t_days,
+    )
     neg2ll_orbit12 = _profile_neg2ll(mat12, w, err)
 
     dbic_vs_single = float((neg2ll_single - neg2ll_orbit14) - 9.0 * log_n)
@@ -801,7 +813,16 @@ def screen_residual_orbit(
     err = dt.err.values
     sin_th, cos_th = np.sin(dt.theta.values), np.cos(dt.theta.values)
     t_days = dt.t.values * DAYS_PER_YEAR
-    mat1 = design(dt, orbit1.period, orbit1.eccentricity, orbit1.t_periastron, base=base, sin_th=sin_th, cos_th=cos_th, t_days=t_days)
+    mat1 = design(
+        dt,
+        orbit1.period,
+        orbit1.eccentricity,
+        orbit1.t_periastron,
+        base=base,
+        sin_th=sin_th,
+        cos_th=cos_th,
+        t_days=t_days,
+    )
     coef1, _ = linear_fit(mat1, w, err, orbit1.jitter)
     # Subtract the fitted orbital terms (and outer acceleration for 14p triples), leaving only 5p single-star + residuals.
     w_model_extra = mat1[:, 5:] @ coef1[5:]
@@ -835,7 +856,9 @@ def published_orbit_residual(
         float(pub["arg_periastron"]),
         float(pub["pos_ascending_node"]),
     )
-    x, y = kepler_xy(dt.t.values * DAYS_PER_YEAR, float(pub["period"]), float(pub["eccentricity"]), float(pub["t_periastron"]))
+    x, y = kepler_xy(
+        dt.t.values * DAYS_PER_YEAR, float(pub["period"]), float(pub["eccentricity"]), float(pub["t_periastron"])
+    )
     s, c = np.sin(dt.theta.values), np.cos(dt.theta.values)
     w_shifted = dt.w.values - (b * x + g * y) * s - (a * x + f * y) * c
     base = single_star_columns(dt)

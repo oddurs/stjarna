@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import unittest
+from pathlib import Path
 from unittest import mock
 
 import pandas as pd
@@ -66,6 +67,9 @@ def _dummy_result(**overrides) -> OrbitResult:
     return OrbitResult(**base)
 
 
+_HAS_LOCAL_RAW = Path("data/raw/1457486023639239296.epoch_astrometry.csv").is_file()
+
+
 class TestVerificationEngine(unittest.TestCase):
     def test_pillar1_scan_law_alias_pass_warn_fail_and_sb1_override(self):
         self.assertEqual(check_scan_law_alias(63.02, 0.08).status, "FAIL")
@@ -95,7 +99,12 @@ class TestVerificationEngine(unittest.TestCase):
     def test_pillar6_neighbor_blend_risk_and_nss_catalog_mocked(self):
         # Close bright neighbor -> HIGH -> FAIL
         c_hi, _, _ = check_neighbor_and_nss(
-            neighbor_data={"n_neighbors": 1, "nearest_sep_arcsec": 1.4, "nearest_delta_g": 2.0, "neighbors": [{"sep_arcsec": 1.4, "delta_g": 2.0}]},
+            neighbor_data={
+                "n_neighbors": 1,
+                "nearest_sep_arcsec": 1.4,
+                "nearest_delta_g": 2.0,
+                "neighbors": [{"sep_arcsec": 1.4, "delta_g": 2.0}],
+            },
             nss_data={"publication_status": "UNMODELED"},
         )
         self.assertEqual(c_hi.status, "FAIL")
@@ -105,14 +114,24 @@ class TestVerificationEngine(unittest.TestCase):
 
         # Moderate neighbor (3.35", brighter dG=-1.62) -> WARN
         c_mod, _, _ = check_neighbor_and_nss(
-            neighbor_data={"n_neighbors": 1, "nearest_sep_arcsec": 3.35, "nearest_delta_g": -1.62, "neighbors": [{"sep_arcsec": 3.35, "delta_g": -1.62}]},
+            neighbor_data={
+                "n_neighbors": 1,
+                "nearest_sep_arcsec": 3.35,
+                "nearest_delta_g": -1.62,
+                "neighbors": [{"sep_arcsec": 3.35, "delta_g": -1.62}],
+            },
             nss_data={"publication_status": "UNMODELED"},
         )
         self.assertEqual(c_mod.status, "WARN")
 
         # Distant faint neighbor (2.16", +10.07 mag) -> LOW -> PASS
         c_low, _, _ = check_neighbor_and_nss(
-            neighbor_data={"n_neighbors": 1, "nearest_sep_arcsec": 2.16, "nearest_delta_g": 10.07, "neighbors": [{"sep_arcsec": 2.16, "delta_g": 10.07}]},
+            neighbor_data={
+                "n_neighbors": 1,
+                "nearest_sep_arcsec": 2.16,
+                "nearest_delta_g": 10.07,
+                "neighbors": [{"sep_arcsec": 2.16, "delta_g": 10.07}],
+            },
             nss_data={"publication_status": "SB1_UPGRADED"},
         )
         self.assertEqual(c_low.status, "PASS")
@@ -143,6 +162,7 @@ class TestVerificationEngine(unittest.TestCase):
         self.assertEqual(check_loto_and_posterior(0.5, 5.0, ess=200.0).status, "FAIL")
         self.assertEqual(check_loto_and_posterior(0.5, 150.0, ess=15.0).status, "FAIL")
 
+    @unittest.skipUnless(_HAS_LOCAL_RAW, "requires local Gaia DR4 data/raw cache")
     def test_clean_gaia4_orbit_passes_all_7_pillars(self):
         df_g4 = gaia.load_epoch_astrometry(1457486023639239296)
         res_g4 = fit_orbit(df_g4, max_period=2500.0)
@@ -161,6 +181,7 @@ class TestVerificationEngine(unittest.TestCase):
         self.assertEqual(rep.n_pass, 7)
         self.assertEqual(rep.n_fail, 0)
 
+    @unittest.skipUnless(_HAS_LOCAL_RAW, "requires local Gaia DR4 data/raw cache")
     def test_adversarial_false_positives_all_fail(self):
         df_g4 = gaia.load_epoch_astrometry(1457486023639239296)
         dt_template = transit_normal_points(df_g4, clip_sigma=3.0)

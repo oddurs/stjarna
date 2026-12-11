@@ -144,13 +144,13 @@ class TestSolversAndPlotsUnit(unittest.TestCase):
                 companion_mass(**bad_kwargs)
 
     def test_classify_companion_assign_tier_and_vet_edge_cases(self):
-        self.assertEqual(classify_companion(1.0, 0.005, 1e-6), "exoplanet")
-        self.assertEqual(classify_companion(1.0, 0.04, 1e-4), "brown_dwarf")
+        self.assertEqual(classify_companion(1.0, 0.005, 1e-6), "exoplanet_candidate")
+        self.assertEqual(classify_companion(1.0, 0.04, 1e-4), "brown_dwarf_candidate")
         self.assertEqual(classify_companion(0.9, 8.5, 6.0, ipd_harmonic=0.02), "dark_companion")
         self.assertEqual(classify_companion(0.9, 8.5, 6.0, ipd_harmonic=0.45), "stellar_or_wd_binary")
         self.assertEqual(classify_companion(1.2, 0.65, 0.08, ipd_harmonic=0.03), "stellar_or_wd_binary")
-        self.assertEqual(classify_companion(None, None, 1e-6), "exoplanet")
-        self.assertEqual(classify_companion(None, None, 1e-4), "brown_dwarf")
+        self.assertEqual(classify_companion(None, None, 1e-6), "exoplanet_candidate")
+        self.assertEqual(classify_companion(None, None, 1e-4), "brown_dwarf_candidate")
         self.assertEqual(classify_companion(None, None, 5.0), "dark_companion")
         self.assertEqual(classify_companion(None, None, 0.05), "stellar_or_wd_binary")
 

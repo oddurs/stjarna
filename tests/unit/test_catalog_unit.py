@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import io
-import json
 import sqlite3
 import tempfile
 import unittest
@@ -171,8 +170,12 @@ class TestDiscoveryCatalogUnit(unittest.TestCase):
                 ),
             )
             with (
-                mock.patch.object(cat, "harvest", return_value={"astro_fetched": 0, "rv_fetched": 0, "circuit_broken": False}) as m_harv,
-                mock.patch.object(cat, "screen", return_value={"fitted": 0, "skipped": 0, "passed": 0, "failed": 0}) as m_scr,
+                mock.patch.object(
+                    cat, "harvest", return_value={"astro_fetched": 0, "rv_fetched": 0, "circuit_broken": False}
+                ) as m_harv,
+                mock.patch.object(
+                    cat, "screen", return_value={"fitted": 0, "skipped": 0, "passed": 0, "failed": 0}
+                ) as m_scr,
                 mock.patch.object(cat, "verify_unmodeled", return_value={}) as m_ver,
                 mock.patch.object(cat, "crossmatch_simbad", return_value={}) as m_sim,
             ):

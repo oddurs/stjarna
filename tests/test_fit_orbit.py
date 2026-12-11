@@ -89,7 +89,9 @@ class TestOrbitMath(unittest.TestCase):
         jac_analytic = fo.full_jacobian(base, sin_th, cos_th, t_days, sigma, full)
 
         def full_resid(p):
-            return (d.w.values - fo.design(d, *p[:3], base=base, sin_th=sin_th, cos_th=cos_th, t_days=t_days) @ p[3:]) / sigma
+            return (
+                d.w.values - fo.design(d, *p[:3], base=base, sin_th=sin_th, cos_th=cos_th, t_days=t_days) @ p[3:]
+            ) / sigma
 
         jac_fd = np.empty_like(jac_analytic)
         for k in range(12):

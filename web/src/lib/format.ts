@@ -46,8 +46,30 @@ export function formatClassification(cls: string): string {
     hierarchical_triple: "Hierarchical Triple",
     dark_companion: "Dark Companion",
     dark_compact_candidate: "Dark Compact Candidate",
+    double_degenerate_wd_candidate: "Double-Degenerate WD",
+    wd_substellar_candidate: "WD Substellar",
+    exoplanet_candidate: "Exoplanet Candidate",
+    brown_dwarf_candidate: "Brown Dwarf Candidate",
   };
   return map[cls] ?? cls.replace(/_/g, " ");
+}
+
+export function getClassificationBadgeClass(cls: string): string {
+  const map: Record<string, string> = {
+    dark_compact_candidate:
+      "border-cyan-400/45 bg-cyan-500/15 text-cyan-200",
+    double_degenerate_wd_candidate:
+      "border-indigo-400/45 bg-indigo-500/15 text-indigo-200",
+    wd_substellar_candidate:
+      "border-fuchsia-400/45 bg-fuchsia-500/15 text-fuchsia-200",
+    exoplanet_candidate:
+      "border-emerald-400/45 bg-emerald-500/15 text-emerald-200",
+    brown_dwarf_candidate:
+      "border-orange-400/45 bg-orange-500/15 text-orange-200",
+    hierarchical_triple:
+      "border-violet-400/40 bg-violet-500/15 text-violet-200",
+  };
+  return map[cls] ?? "border-slate-800 bg-[#080d17] text-slate-300";
 }
 
 export function formatMode(mode: string): string {
@@ -197,6 +219,10 @@ export function extractSb1Diagnostics(d: Discovery): {
 export const NICHE_DESCRIPTIONS: Record<string, string> = {
   hunt_v2: "High-RUWE unmodeled stars with epoch astrometry and RV",
   hunt_sb1_compact: "NSS SB1 targets upgraded with full astrometric orbits",
+  hunt_unmodeled_rv_astro: "Completely unmodeled high-RV + high-RUWE joint binaries",
+  hunt_wd_companion: "Gaia DR4 white-dwarf cooling sequence companions",
+  hunt_mdwarf_planet: "Ultra-nearby (<33 pc) spotless-PSF M-dwarf planet search",
+  hunt_metal_poor_giant: "BH3-like metal-poor halo/thick-disk giant search",
   candidates: "Initial blind Gaia DR4 epoch-astrometry candidate set",
   hunt_accel: "Long-period accelerating stars queued for DataLink",
   hunt_exoplanet: "Low-mass companion and brown-dwarf search sample",

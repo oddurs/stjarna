@@ -10,6 +10,10 @@ import type {
 const NICHE_ORDER = [
   "hunt_v2",
   "hunt_sb1_compact",
+  "hunt_unmodeled_rv_astro",
+  "hunt_wd_companion",
+  "hunt_mdwarf_planet",
+  "hunt_metal_poor_giant",
   "candidates",
   "hunt_accel",
   "hunt_exoplanet",

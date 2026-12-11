@@ -18,6 +18,7 @@ import {
   formatMode,
   formatNssBadge,
   formatSimbadBadge,
+  getClassificationBadgeClass,
   getSimbadUrl,
 } from "@/lib/format";
 import { CorrelationHeatmap } from "@/components/CorrelationHeatmap";
@@ -318,7 +319,9 @@ export default async function StarDetailPage(context: {
           <span className="rounded border border-slate-700/80 bg-slate-800/60 px-2 py-0.5 font-mono-num text-xs text-slate-300">
             {d.niche}
           </span>
-          <span className="rounded border border-slate-800 bg-[#0b111d] px-2 py-0.5 text-xs text-slate-300">
+          <span
+            className={`rounded border px-2 py-0.5 text-xs font-medium ${getClassificationBadgeClass(d.classification)}`}
+          >
             {formatClassification(d.classification)}
           </span>
           <span className="rounded border border-slate-800 bg-[#0b111d] px-2 py-0.5 text-xs text-slate-400">

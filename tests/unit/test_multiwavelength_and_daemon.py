@@ -27,7 +27,7 @@ class TestGaiaAuthHelper(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             env_file = Path(tmp) / ".env"
             env_file.write_text(
-                '# comment\nGAIA_USER="astro_user"\nGAIA_PASSWORD=\'s3cr3t_pass\'\n',
+                "# comment\nGAIA_USER=\"astro_user\"\nGAIA_PASSWORD='s3cr3t_pass'\n",
                 encoding="utf-8",
             )
             with mock.patch.dict(os.environ, {}, clear=True):
@@ -176,9 +176,7 @@ class TestMultiWavelengthAndPillar8(unittest.TestCase):
 
         # 7. Eclipsing binary -> WARN on luminous binary, FAIL on dark compact candidate
         eb_mw = {**clean_mw, "variability": {"is_eclipsing_binary": True}}
-        chk_eb_lum, sum_eb_lum = check_multiwavelength_sed_var(
-            eb_mw, bp_rp=0.7, classification="stellar_or_wd_binary"
-        )
+        chk_eb_lum, sum_eb_lum = check_multiwavelength_sed_var(eb_mw, bp_rp=0.7, classification="stellar_or_wd_binary")
         self.assertEqual(chk_eb_lum.status, "WARN")
         self.assertEqual(sum_eb_lum["sed_interpretation"], "eclipsing_binary_detected")
 

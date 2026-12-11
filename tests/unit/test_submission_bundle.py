@@ -182,7 +182,11 @@ def _insert_catalog_row(
             "e_astro_sb1_delta": de,
             "eccentricity_discrepancy": bool(de is not None and de > 0.35),
         },
-        "multiwavelength": {"sed_interpretation": "clean_photosphere", "xray": {"matched": False}, "variability": {"is_eclipsing_binary": False}},
+        "multiwavelength": {
+            "sed_interpretation": "clean_photosphere",
+            "xray": {"matched": False},
+            "variability": {"is_eclipsing_binary": False},
+        },
         "checks": [],
     }
     posterior_json = {

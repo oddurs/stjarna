@@ -199,9 +199,7 @@ def load_epoch_astrometry(
                 transits.loc[mask, "blended"].astype(bool).values if "blended" in transits.columns else False
             )
             df_flat["multipeak"] = (
-                transits.loc[mask, "multipeak"].astype(bool).values
-                if "multipeak" in transits.columns
-                else False
+                transits.loc[mask, "multipeak"].astype(bool).values if "multipeak" in transits.columns else False
             )
         return df_flat.sort_values("t", ignore_index=True)
 

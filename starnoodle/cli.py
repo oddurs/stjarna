@@ -131,9 +131,7 @@ def _print_result(
     print(f"{'element':20s} {'ours':>12s} {'+-':>9s} {'published':>12s} {'+-':>9s} {'diff/sigma':>10s}")
     for key in ELEMENTS:
         r = rows[key]
-        print(
-            f"{key:20s} {r['val']:12.4f} {r['err']:9.4f} {r['ref']:12.4f} {r['ref_err']:9.4f} {r['pull']:10.2f}"
-        )
+        print(f"{key:20s} {r['val']:12.4f} {r['err']:9.4f} {r['ref']:12.4f} {r['ref_err']:9.4f} {r['pull']:10.2f}")
     print(f"largest difference: {worst:.2f} sigma")
     return worst
 
@@ -146,7 +144,9 @@ def build_parser() -> argparse.ArgumentParser:
         help=f"Benchmark keys ({', '.join(BENCHMARKS)}), Gaia source_ids, or CSV paths (default: gaia4, bh3)",
     )
     parser.add_argument("--all", action="store_true", help="Fit all local epoch astrometry CSVs in --raw-dir")
-    parser.add_argument("--hunt", type=Path, default=None, help="Screen and vet all epoch astrometry CSVs in a directory")
+    parser.add_argument(
+        "--hunt", type=Path, default=None, help="Screen and vet all epoch astrometry CSVs in a directory"
+    )
     parser.add_argument(
         "--fetch-hunt",
         choices=("unmodeled", "dark", "exoplanet", "halo_bh", "accel_upgrade", "sb1_compact"),
@@ -177,7 +177,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--report", type=Path, default=None, help="Write markdown discovery dossier")
     parser.add_argument("--json-out", type=Path, default=None, help="Write JSON discovery dossier (used with --db)")
-    parser.add_argument("--plots-dir", type=Path, default=None, help="Directory to write diagnostic SVGs (used with --db)")
+    parser.add_argument(
+        "--plots-dir", type=Path, default=None, help="Directory to write diagnostic SVGs (used with --db)"
+    )
     parser.add_argument("--db", type=Path, default=None, help="Path to persistent SQLite DiscoveryCatalog database")
     parser.add_argument(
         "--ingest",
@@ -189,13 +191,23 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--harvest", action="store_true", help="Fetch pending targets in --db via DataLink")
     parser.add_argument("--screen", action="store_true", help="Run parallel orbit screening on ready targets in --db")
     parser.add_argument("--workers", type=int, default=4, help="Parallel worker processes for --screen")
-    parser.add_argument("--verify-nss", action="store_true", help="Batch-verify passed discoveries against Gaia DR4 NSS")
-    parser.add_argument("--crossmatch-simbad", action="store_true", help="Cross-match passed discoveries against SIMBAD TAP")
-    parser.add_argument("--cycle", action="store_true", help="Run full harvest->screen->verify->simbad->export cycle on --db")
+    parser.add_argument(
+        "--verify-nss", action="store_true", help="Batch-verify passed discoveries against Gaia DR4 NSS"
+    )
+    parser.add_argument(
+        "--crossmatch-simbad", action="store_true", help="Cross-match passed discoveries against SIMBAD TAP"
+    )
+    parser.add_argument(
+        "--cycle", action="store_true", help="Run full harvest->screen->verify->simbad->export cycle on --db"
+    )
     parser.add_argument("--budget", type=float, default=300.0, help="Harvest time budget in seconds for --cycle")
     parser.add_argument("--attach-stellar", type=Path, default=None, help="Attach cached stellar_params.json to --db")
-    parser.add_argument("--sample-posteriors", action="store_true", help="Sample asymmetric posteriors for passed discoveries in --db")
-    parser.add_argument("--verify-all", action="store_true", help="Run 7-pillar verification engine on all passed discoveries in --db")
+    parser.add_argument(
+        "--sample-posteriors", action="store_true", help="Sample asymmetric posteriors for passed discoveries in --db"
+    )
+    parser.add_argument(
+        "--verify-all", action="store_true", help="Run 7-pillar verification engine on all passed discoveries in --db"
+    )
     parser.add_argument(
         "--verify-catalogs",
         type=Path,
@@ -255,8 +267,15 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Set a custom survey designation CODE for SOURCE_ID in --db",
     )
-    parser.add_argument("--calibrate", type=Path, default=None, help="Run FAR + injection-recovery + benchmark calibration and write JSON")
-    parser.add_argument("--export-paper", type=Path, default=None, help="Export AASTeX/BibTeX/ECSV/VOTable/provenance bundle for --db")
+    parser.add_argument(
+        "--calibrate",
+        type=Path,
+        default=None,
+        help="Run FAR + injection-recovery + benchmark calibration and write JSON",
+    )
+    parser.add_argument(
+        "--export-paper", type=Path, default=None, help="Export AASTeX/BibTeX/ECSV/VOTable/provenance bundle for --db"
+    )
     parser.add_argument(
         "--export-submission",
         nargs="?",
@@ -297,7 +316,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.rv_only is not None:
         spec = args.rv_only
-        rv_source: str | int | Path = int(BENCHMARKS[spec].source_id) if spec in BENCHMARKS else (int(spec) if spec.isdigit() else Path(spec))
+        rv_source: str | int | Path = (
+            int(BENCHMARKS[spec].source_id) if spec in BENCHMARKS else (int(spec) if spec.isdigit() else Path(spec))
+        )
         df_rv = load_epoch_rv(rv_source, raw_dir=args.raw_dir)
         t0 = time.perf_counter()
         rv_res = fit_rv_orbit(df_rv, max_period=args.max_period)
@@ -354,7 +375,9 @@ def main(argv: list[str] | None = None) -> int:
             )
         else:
             print(f"\n=== Residual 2nd-Orbit Screen: {info['name']} ===")
-            print(f"orbit1: P={orb1.period:.2f} d, e={orb1.eccentricity:.3f}, a0={orb1.semi_major_axis:.3f} mas, TUWE={orb1.tuwe_orbit:.2f}")
+            print(
+                f"orbit1: P={orb1.period:.2f} d, e={orb1.eccentricity:.3f}, a0={orb1.semi_major_axis:.3f} mas, TUWE={orb1.tuwe_orbit:.2f}"
+            )
             print(
                 f"orbit2: P={orb2.period:.2f} d, e={orb2.eccentricity:.3f}, a0={orb2.semi_major_axis:.3f} mas "
                 f"(a0/err={orb2.significance:.1f}), dBIC_2nd={dbic_2nd:+.1f} -> {'DETECTED' if detected else 'none'}"
@@ -384,7 +407,12 @@ def main(argv: list[str] | None = None) -> int:
                 fetch_live_metadata=not args.no_live_metadata,
             )
             history = run_daemon(cfg)
-            print(json.dumps({"daemon_cycles": len(history), "status_path": str(cfg.resolved_status_path), "history": history}, indent=2))
+            print(
+                json.dumps(
+                    {"daemon_cycles": len(history), "status_path": str(cfg.resolved_status_path), "history": history},
+                    indent=2,
+                )
+            )
             return 0
         if args.cycle:
             summary["cycle"] = cat.cycle(
@@ -460,7 +488,11 @@ def main(argv: list[str] | None = None) -> int:
                 calibration_path=cal_path if cal_path.exists() else None,
             )
         if args.export_submission is not None:
-            cal_path = (args.export_paper / "calibration.json") if args.export_paper is not None else Path("results/paper/calibration.json")
+            cal_path = (
+                (args.export_paper / "calibration.json")
+                if args.export_paper is not None
+                else Path("results/paper/calibration.json")
+            )
             fu_path = args.raw_dir / "followup_audit.json"
             summary["submission_bundle"] = export_submission_bundle(
                 cat,

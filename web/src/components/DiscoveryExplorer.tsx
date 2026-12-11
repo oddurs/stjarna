@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { ArrowDownWideNarrow, ArrowUpNarrowWide, Search } from "lucide-react";
 import type { Discovery, DiscoveryTier } from "@/lib/types";
+import { formatClassification } from "@/lib/format";
 import { DiscoveryCard } from "./DiscoveryCard";
 
 type TierFilter = "ALL" | DiscoveryTier;
@@ -21,6 +22,7 @@ interface DiscoveryExplorerProps {
 export function DiscoveryExplorer({ discoveries }: DiscoveryExplorerProps) {
   const [tierFilter, setTierFilter] = useState<TierFilter>("ALL");
   const [nicheFilter, setNicheFilter] = useState<string>("ALL");
+  const [classFilter, setClassFilter] = useState<string>("ALL");
   const [query, setQuery] = useState<string>("");
   const [sortKey, setSortKey] = useState<SortKey>("default");
   const [sortDir, setSortDir] = useState<"asc" | "desc">("desc");
@@ -32,6 +34,12 @@ export function DiscoveryExplorer({ discoveries }: DiscoveryExplorerProps) {
   const activeNiches = useMemo(() => {
     const set = new Set<string>();
     for (const d of discoveries) set.add(d.niche);
+    return Array.from(set);
+  }, [discoveries]);
+
+  const activeClasses = useMemo(() => {
+    const set = new Set<string>();
+    for (const d of discoveries) set.add(d.classification);
     return Array.from(set);
   }, [discoveries]);
 
@@ -53,6 +61,7 @@ export function DiscoveryExplorer({ discoveries }: DiscoveryExplorerProps) {
     const list = discoveries.filter((d) => {
       if (tierFilter !== "ALL" && d.tier !== tierFilter) return false;
       if (nicheFilter !== "ALL" && d.niche !== nicheFilter) return false;
+      if (classFilter !== "ALL" && d.classification !== classFilter) return false;
       if (q) {
         const haystack = [
           d.designation ?? "",
@@ -102,7 +111,7 @@ export function DiscoveryExplorer({ discoveries }: DiscoveryExplorerProps) {
     });
 
     return sorted;
-  }, [discoveries, tierFilter, nicheFilter, query, sortKey, sortDir]);
+  }, [discoveries, tierFilter, nicheFilter, classFilter, query, sortKey, sortDir]);
 
   const toggleId = (id: string) => {
     setExpandedIds((prev) => {
@@ -197,6 +206,30 @@ export function DiscoveryExplorer({ discoveries }: DiscoveryExplorerProps) {
               );
             })}
           </div>
+        </div>
+
+        {/* Companion Class Pills */}
+        <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-slate-800/70 pt-3">
+          <span className="mr-1 text-[11px] font-medium uppercase tracking-wider text-slate-500">
+            Class
+          </span>
+          {["ALL", ...activeClasses].map((cls) => {
+            const active = classFilter === cls;
+            return (
+              <button
+                key={cls}
+                type="button"
+                onClick={() => setClassFilter(cls)}
+                className={`rounded-md border px-2.5 py-1 text-xs transition-colors ${
+                  active
+                    ? "border-sky-400/60 bg-sky-500/15 text-sky-200"
+                    : "border-slate-800 bg-[#080d17] text-slate-400 hover:border-slate-700 hover:text-slate-200"
+                }`}
+              >
+                {cls === "ALL" ? "ALL" : formatClassification(cls)}
+              </button>
+            );
+          })}
         </div>
 
         {/* Search & Sort Row */}
