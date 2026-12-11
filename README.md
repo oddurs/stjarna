@@ -7,7 +7,8 @@ Stjarna is a Gaia DR4 astrometric and radial-velocity orbit discovery, 8-pillar 
 - `starnoodle/`: Python package implementing Gaia DR4 data access (`gaia.py`, `sources/`), Keplerian and joint astrometric/RV orbit solvers (`orbit.py`, `solvers/`), 8-pillar physical verification (`verify.py`), SQLite discovery catalog (`catalog.py`), automated hunting daemon (`daemon.py`, `hunt.py`), benchmark calibration (`benchmark.py`), SVG orbit plots (`plots.py`), academic export (`export.py`), and the CLI (`cli.py`).
 - `results/`: Tracked verified catalog outputs (`discoveries.json`, `discoveries.md`), orbit SVG plots (`plots/`), paper artifacts (`paper/`), and the publication submission bundle (`submission/`).
 - `web/`: Next.js portal that displays the verified catalog, methods and calibration metrics, and submission bundle downloads.
-- `scripts/task`: Unified task runner (`lint`, `test:fast`, `test`, `web:build`, `check`, `status`) shared by local development, git hooks, and CI.
+- `scripts/task`: Unified task runner (`fmt`, `fmt:check`, `lint`, `test:fast`, `test`, `build`, `check`, `status`) shared by local development, git hooks, and CI.
+- `scripts/agent`: Worktree and pull-request workflow CLI (`doctor`, `start`, `check`, `commit`, `pr`, `sync`, `done`, `list`). See [CONTRIBUTING.md](CONTRIBUTING.md).
 - `tests/`: Unit tests (`tests/unit/`) and local-data integration tests (`tests/integration/`).
 
 ## Quickstart
@@ -26,13 +27,15 @@ python3.13 -m venv .venv
 # 3. Optional: configure ESA Gaia Archive credentials
 cp .env.example .env
 
-# 4. Enable repository git hooks
+# 4. Enable repository git hooks and verify environment
 git config core.hooksPath .githooks
+./scripts/agent doctor
 
-# 5. Run lint, tests, and web build
+# 5. Run formatting, lint, tests, and web build
+./scripts/task fmt:check
 ./scripts/task lint
 ./scripts/task test:fast
-./scripts/task web:build
+./scripts/task build
 ```
 
 Run `./scripts/task check` to execute `lint`, the full test suite (including integration tests when `data/raw/` is populated), and `web:build`.

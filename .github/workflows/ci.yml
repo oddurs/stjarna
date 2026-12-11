@@ -8,7 +8,7 @@ on:
 
 jobs:
   verify:
-    name: Lint, Unit Tests, and Web Build
+    name: Format, Lint, Unit Tests, and Web Build
     runs-on: ubuntu-latest
 
     steps:
@@ -38,6 +38,9 @@ jobs:
         working-directory: web
         run: npm ci
 
+      - name: Check Python formatting
+        run: ./scripts/task fmt:check
+
       - name: Run Python lint
         run: ./scripts/task lint
 
@@ -45,4 +48,4 @@ jobs:
         run: ./scripts/task test:fast
 
       - name: Build web portal
-        run: ./scripts/task web:build
+        run: ./scripts/task build
