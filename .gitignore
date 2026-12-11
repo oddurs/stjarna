@@ -1,0 +1,26 @@
+# Environment and local secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environment and build artifacts
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Raw Gaia archive downloads and local SQLite working database
+data/raw/
+data/discoveries.db*
+
+# Runtime daemon state (keep verified catalog, plots, paper, and submission tracked)
+results/daemon_status.json
+
+# Next.js web portal build and dependency artifacts
+web/.next/
+web/node_modules/
+
+# OS metadata
+.DS_Store

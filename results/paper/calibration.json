@@ -1,0 +1,740 @@
+{
+  "generated_at_utc": "2026-12-11T13:46:51Z",
+  "seed": 42,
+  "elapsed_s": 123.78,
+  "sigma_al_mas": 0.0282,
+  "far": {
+    "n_null": 40,
+    "n_false_positives": 0,
+    "empirical_far": 0.0,
+    "far_upper_95cl": 0.0721575245055146,
+    "by_class": {
+      "single_low_jitter": {
+        "n_trials": 10,
+        "n_false_positives": 0
+      },
+      "single_high_jitter": {
+        "n_trials": 10,
+        "n_false_positives": 0
+      },
+      "pure_accel": {
+        "n_trials": 10,
+        "n_false_positives": 0
+      },
+      "pure_jerk": {
+        "n_trials": 10,
+        "n_false_positives": 0
+      }
+    }
+  },
+  "completeness": {
+    "n_injections": 90,
+    "n_recovered": 46,
+    "overall": 0.5111,
+    "by_snr": {
+      "3.0": 0.3667,
+      "6.0": 0.5333,
+      "12.0": 0.6333
+    },
+    "by_period_d": {
+      "30": 0.7222,
+      "180": 0.7222,
+      "600": 0.7222,
+      "1800": 0.3889,
+      "3200": 0.0
+    },
+    "cells": [
+      {
+        "period_d": 30.0,
+        "eccentricity": 0.05,
+        "snr": 3.0,
+        "n_trials": 2,
+        "n_recovered": 2,
+        "completeness": 1.0
+      },
+      {
+        "period_d": 30.0,
+        "eccentricity": 0.05,
+        "snr": 6.0,
+        "n_trials": 2,
+        "n_recovered": 2,
+        "completeness": 1.0
+      },
+      {
+        "period_d": 30.0,
+        "eccentricity": 0.05,
+        "snr": 12.0,
+        "n_trials": 2,
+        "n_recovered": 2,
+        "completeness": 1.0
+      },
+      {
+        "period_d": 30.0,
+        "eccentricity": 0.5,
+        "snr": 3.0,
+        "n_trials": 2,
+        "n_recovered": 1,
+        "completeness": 0.5
+      },
+      {
+        "period_d": 30.0,
+        "eccentricity": 0.5,
+        "snr": 6.0,
+        "n_trials": 2,
+        "n_recovered": 2,
+        "completeness": 1.0
+      },
+      {
+        "period_d": 30.0,
+        "eccentricity": 0.5,
+        "snr": 12.0,
+        "n_trials": 2,
+        "n_recovered": 2,
+        "completeness": 1.0
+      },
+      {
+        "period_d": 30.0,
+        "eccentricity": 0.85,
+        "snr": 3.0,
+        "n_trials": 2,
+        "n_recovered": 0,
+        "completeness": 0.0
+      },
+      {
+        "period_d": 30.0,
+        "eccentricity": 0.85,
+        "snr": 6.0,
+        "n_trials": 2,
+        "n_recovered": 0,
+        "completeness": 0.0
+      },
+      {
+        "period_d": 30.0,
+        "eccentricity": 0.85,
+        "snr": 12.0,
+        "n_trials": 2,
+        "n_recovered": 2,
+        "completeness": 1.0
+      },
+      {
+        "period_d": 180.0,
+        "eccentricity": 0.05,
+        "snr": 3.0,
+        "n_trials": 2,
+        "n_recovered": 2,
+        "completeness": 1.0
+      },
+      {
+        "period_d": 180.0,
+        "eccentricity": 0.05,
+        "snr": 6.0,
+        "n_trials": 2,
+        "n_recovered": 2,
+        "completeness": 1.0
+      },
+      {
+        "period_d": 180.0,
+        "eccentricity": 0.05,
+        "snr": 12.0,
+        "n_trials": 2,
+        "n_recovered": 2,
+        "completeness": 1.0
+      },
+      {
+        "period_d": 180.0,
+        "eccentricity": 0.5,
+        "snr": 3.0,
+        "n_trials": 2,
+        "n_recovered": 1,
+        "completeness": 0.5
+      },
+      {
+        "period_d": 180.0,
+        "eccentricity": 0.5,
+        "snr": 6.0,
+        "n_trials": 2,
+        "n_recovered": 1,
+        "completeness": 0.5
+      },
+      {
+        "period_d": 180.0,
+        "eccentricity": 0.5,
+        "snr": 12.0,
+        "n_trials": 2,
+        "n_recovered": 2,
+        "completeness": 1.0
+      },
+      {
+        "period_d": 180.0,
+        "eccentricity": 0.85,
+        "snr": 3.0,
+        "n_trials": 2,
+        "n_recovered": 0,
+        "completeness": 0.0
+      },
+      {
+        "period_d": 180.0,
+        "eccentricity": 0.85,
+        "snr": 6.0,
+        "n_trials": 2,
+        "n_recovered": 2,
+        "completeness": 1.0
+      },
+      {
+        "period_d": 180.0,
+        "eccentricity": 0.85,
+        "snr": 12.0,
+        "n_trials": 2,
+        "n_recovered": 1,
+        "completeness": 0.5
+      },
+      {
+        "period_d": 600.0,
+        "eccentricity": 0.05,
+        "snr": 3.0,
+        "n_trials": 2,
+        "n_recovered": 2,
+        "completeness": 1.0
+      },
+      {
+        "period_d": 600.0,
+        "eccentricity": 0.05,
+        "snr": 6.0,
+        "n_trials": 2,
+        "n_recovered": 2,
+        "completeness": 1.0
+      },
+      {
+        "period_d": 600.0,
+        "eccentricity": 0.05,
+        "snr": 12.0,
+        "n_trials": 2,
+        "n_recovered": 2,
+        "completeness": 1.0
+      },
+      {
+        "period_d": 600.0,
+        "eccentricity": 0.5,
+        "snr": 3.0,
+        "n_trials": 2,
+        "n_recovered": 1,
+        "completeness": 0.5
+      },
+      {
+        "period_d": 600.0,
+        "eccentricity": 0.5,
+        "snr": 6.0,
+        "n_trials": 2,
+        "n_recovered": 2,
+        "completeness": 1.0
+      },
+      {
+        "period_d": 600.0,
+        "eccentricity": 0.5,
+        "snr": 12.0,
+        "n_trials": 2,
+        "n_recovered": 2,
+        "completeness": 1.0
+      },
+      {
+        "period_d": 600.0,
+        "eccentricity": 0.85,
+        "snr": 3.0,
+        "n_trials": 2,
+        "n_recovered": 1,
+        "completeness": 0.5
+      },
+      {
+        "period_d": 600.0,
+        "eccentricity": 0.85,
+        "snr": 6.0,
+        "n_trials": 2,
+        "n_recovered": 0,
+        "completeness": 0.0
+      },
+      {
+        "period_d": 600.0,
+        "eccentricity": 0.85,
+        "snr": 12.0,
+        "n_trials": 2,
+        "n_recovered": 1,
+        "completeness": 0.5
+      },
+      {
+        "period_d": 1800.0,
+        "eccentricity": 0.05,
+        "snr": 3.0,
+        "n_trials": 2,
+        "n_recovered": 0,
+        "completeness": 0.0
+      },
+      {
+        "period_d": 1800.0,
+        "eccentricity": 0.05,
+        "snr": 6.0,
+        "n_trials": 2,
+        "n_recovered": 2,
+        "completeness": 1.0
+      },
+      {
+        "period_d": 1800.0,
+        "eccentricity": 0.05,
+        "snr": 12.0,
+        "n_trials": 2,
+        "n_recovered": 2,
+        "completeness": 1.0
+      },
+      {
+        "period_d": 1800.0,
+        "eccentricity": 0.5,
+        "snr": 3.0,
+        "n_trials": 2,
+        "n_recovered": 1,
+        "completeness": 0.5
+      },
+      {
+        "period_d": 1800.0,
+        "eccentricity": 0.5,
+        "snr": 6.0,
+        "n_trials": 2,
+        "n_recovered": 1,
+        "completeness": 0.5
+      },
+      {
+        "period_d": 1800.0,
+        "eccentricity": 0.5,
+        "snr": 12.0,
+        "n_trials": 2,
+        "n_recovered": 1,
+        "completeness": 0.5
+      },
+      {
+        "period_d": 1800.0,
+        "eccentricity": 0.85,
+        "snr": 3.0,
+        "n_trials": 2,
+        "n_recovered": 0,
+        "completeness": 0.0
+      },
+      {
+        "period_d": 1800.0,
+        "eccentricity": 0.85,
+        "snr": 6.0,
+        "n_trials": 2,
+        "n_recovered": 0,
+        "completeness": 0.0
+      },
+      {
+        "period_d": 1800.0,
+        "eccentricity": 0.85,
+        "snr": 12.0,
+        "n_trials": 2,
+        "n_recovered": 0,
+        "completeness": 0.0
+      },
+      {
+        "period_d": 3200.0,
+        "eccentricity": 0.05,
+        "snr": 3.0,
+        "n_trials": 2,
+        "n_recovered": 0,
+        "completeness": 0.0
+      },
+      {
+        "period_d": 3200.0,
+        "eccentricity": 0.05,
+        "snr": 6.0,
+        "n_trials": 2,
+        "n_recovered": 0,
+        "completeness": 0.0
+      },
+      {
+        "period_d": 3200.0,
+        "eccentricity": 0.05,
+        "snr": 12.0,
+        "n_trials": 2,
+        "n_recovered": 0,
+        "completeness": 0.0
+      },
+      {
+        "period_d": 3200.0,
+        "eccentricity": 0.5,
+        "snr": 3.0,
+        "n_trials": 2,
+        "n_recovered": 0,
+        "completeness": 0.0
+      },
+      {
+        "period_d": 3200.0,
+        "eccentricity": 0.5,
+        "snr": 6.0,
+        "n_trials": 2,
+        "n_recovered": 0,
+        "completeness": 0.0
+      },
+      {
+        "period_d": 3200.0,
+        "eccentricity": 0.5,
+        "snr": 12.0,
+        "n_trials": 2,
+        "n_recovered": 0,
+        "completeness": 0.0
+      },
+      {
+        "period_d": 3200.0,
+        "eccentricity": 0.85,
+        "snr": 3.0,
+        "n_trials": 2,
+        "n_recovered": 0,
+        "completeness": 0.0
+      },
+      {
+        "period_d": 3200.0,
+        "eccentricity": 0.85,
+        "snr": 6.0,
+        "n_trials": 2,
+        "n_recovered": 0,
+        "completeness": 0.0
+      },
+      {
+        "period_d": 3200.0,
+        "eccentricity": 0.85,
+        "snr": 12.0,
+        "n_trials": 2,
+        "n_recovered": 0,
+        "completeness": 0.0
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "key": "gaia4",
+      "name": "Gaia-4",
+      "source_id": "1457486023639239296",
+      "period": 579.6824048847584,
+      "period_error": 3.4568658361073727,
+      "eccentricity": 0.42223929571423985,
+      "eccentricity_error": 0.07986012892696247,
+      "semi_major_axis": 0.26264838505637755,
+      "semi_major_axis_error": 0.012730752139932118,
+      "jitter": 0.021681014020205187,
+      "rms_mas": 0.03270108882467865,
+      "tuwe_single": 4.659123563366409,
+      "tuwe_orbit": 1.2958802247503394,
+      "dbic_vs_jerk": 226.56893092522415,
+      "mass_function": 2.8460813798420046e-06,
+      "mass_function_error": 4.031234182109803e-07,
+      "elapsed_s": 1.087,
+      "max_pull_sigma": 0.416,
+      "pulls": {
+        "period": -0.335,
+        "eccentricity": -0.265,
+        "t_periastron": -0.054,
+        "semi_major_axis": -0.066,
+        "inclination": -0.211,
+        "arg_periastron": -0.165,
+        "pos_ascending_node": -0.416,
+        "parallax": -0.078,
+        "pmra": -0.235,
+        "pmdec": -0.1
+      },
+      "verification_status": "PASS",
+      "verification_n_pass": 7,
+      "verification_n_warn": 0,
+      "verification_n_fail": 0
+    },
+    {
+      "key": "bh3",
+      "name": "Gaia BH3 (Gaia-only)",
+      "source_id": "4318465066420528000",
+      "period": 4171.509673919483,
+      "period_error": 101.9059610614073,
+      "eccentricity": 0.7272859466186478,
+      "eccentricity_error": 0.0050635787999785895,
+      "semi_major_axis": 27.023816538985006,
+      "semi_major_axis_error": 0.5193725419970472,
+      "jitter": 0.027469740190977948,
+      "rms_mas": 0.036024377982032944,
+      "tuwe_single": 249.83529944813338,
+      "tuwe_orbit": 1.3742330549863249,
+      "dbic_vs_jerk": 526.6695056973451,
+      "mass_function": 33.086163911800185,
+      "mass_function_error": 0.7023002201422793,
+      "elapsed_s": 0.734,
+      "max_pull_sigma": 0.43,
+      "pulls": {
+        "period": 0.204,
+        "eccentricity": 0.179,
+        "t_periastron": -0.108,
+        "semi_major_axis": 0.194,
+        "inclination": 0.116,
+        "arg_periastron": 0.007,
+        "pos_ascending_node": 0.43,
+        "parallax": -0.005,
+        "pmra": 0.133,
+        "pmdec": -0.211
+      },
+      "verification_status": "WARN",
+      "verification_n_pass": 6,
+      "verification_n_warn": 1,
+      "verification_n_fail": 0
+    },
+    {
+      "key": "bh1",
+      "name": "Gaia BH1",
+      "source_id": "4373465352415301632",
+      "period": 185.38903169651795,
+      "period_error": 0.12372084308417639,
+      "eccentricity": 0.47918781927351434,
+      "eccentricity_error": 0.04748370845351849,
+      "semi_major_axis": 2.705051215195435,
+      "semi_major_axis_error": 0.08753715055099673,
+      "jitter": 0.0,
+      "rms_mas": 0.03452619485130531,
+      "tuwe_single": 26.666516097259144,
+      "tuwe_orbit": 0.8685449308334964,
+      "dbic_vs_jerk": 421.10637292490605,
+      "mass_function": 8.840579126946485,
+      "mass_function_error": 0.8855533643984531,
+      "elapsed_s": 0.79,
+      "max_pull_sigma": 0.335,
+      "pulls": {
+        "period": 0.298,
+        "eccentricity": 0.2,
+        "t_periastron": 0.136,
+        "semi_major_axis": 0.077,
+        "inclination": 0.199,
+        "arg_periastron": 0.155,
+        "pos_ascending_node": 0.208,
+        "parallax": -0.138,
+        "pmra": -0.29,
+        "pmdec": -0.335
+      },
+      "verification_status": "WARN",
+      "verification_n_pass": 6,
+      "verification_n_warn": 1,
+      "verification_n_fail": 0
+    },
+    {
+      "key": "bh16",
+      "name": "Gaia BH16",
+      "source_id": "4235627310590648832",
+      "period": 925.178405297952,
+      "period_error": 0.8506651550947869,
+      "eccentricity": 0.9055804296661846,
+      "eccentricity_error": 0.02109032532850096,
+      "semi_major_axis": 4.228011792935306,
+      "semi_major_axis_error": 0.21140556210404585,
+      "jitter": 0.008014184207130516,
+      "rms_mas": 0.0512252686947851,
+      "tuwe_single": 31.573556003544812,
+      "tuwe_orbit": 1.009929093848795,
+      "dbic_vs_jerk": 376.4839131554352,
+      "mass_function": 7.1744161015552255,
+      "mass_function_error": 1.1294102318328787,
+      "elapsed_s": 0.842,
+      "max_pull_sigma": 0.535,
+      "pulls": {
+        "period": -0.237,
+        "eccentricity": 0.025,
+        "t_periastron": 0.245,
+        "semi_major_axis": 0.157,
+        "inclination": -0.018,
+        "arg_periastron": 0.088,
+        "pos_ascending_node": 0.013,
+        "parallax": -0.167,
+        "pmra": 0.535,
+        "pmdec": -0.021
+      },
+      "verification_status": "PASS",
+      "verification_n_pass": 7,
+      "verification_n_warn": 0,
+      "verification_n_fail": 0
+    },
+    {
+      "key": "bh17",
+      "name": "Gaia BH17",
+      "source_id": "4306674419080509312",
+      "period": 21.64905435510082,
+      "period_error": 0.003525244581284875,
+      "eccentricity": 0.025389663213782603,
+      "eccentricity_error": 0.054911824378261545,
+      "semi_major_axis": 0.3563026578598274,
+      "semi_major_axis_error": 0.01218605516192398,
+      "jitter": 0.017020008618311152,
+      "rms_mas": 0.029865783252652794,
+      "tuwe_single": 5.985384404621378,
+      "tuwe_orbit": 1.164354499896414,
+      "dbic_vs_jerk": 242.83042182673952,
+      "mass_function": 6.937635675036689,
+      "mass_function_error": 0.7011527195993752,
+      "elapsed_s": 0.994,
+      "max_pull_sigma": 0.285,
+      "pulls": {
+        "period": -0.024,
+        "eccentricity": null,
+        "t_periastron": -0.1,
+        "semi_major_axis": -0.069,
+        "inclination": -0.149,
+        "arg_periastron": null,
+        "pos_ascending_node": -0.103,
+        "parallax": -0.268,
+        "pmra": -0.049,
+        "pmdec": 0.285
+      },
+      "verification_status": "PASS",
+      "verification_n_pass": 7,
+      "verification_n_warn": 0,
+      "verification_n_fail": 0
+    },
+    {
+      "key": "bh21",
+      "name": "Gaia BH21",
+      "source_id": "4967649197068254080",
+      "period": 172.68276545137456,
+      "period_error": 0.11486418854489472,
+      "eccentricity": 0.0176953695801892,
+      "eccentricity_error": 0.02139724856509157,
+      "semi_major_axis": 6.414901989177955,
+      "semi_major_axis_error": 0.08804493558572349,
+      "jitter": 0.2814384926084726,
+      "rms_mas": 0.4975093317500954,
+      "tuwe_single": 10.869265964498075,
+      "tuwe_orbit": 1.2060606072076303,
+      "dbic_vs_jerk": 577.4875237878367,
+      "mass_function": 9.45559634435246,
+      "mass_function_error": 0.6927045185728299,
+      "elapsed_s": 1.451,
+      "max_pull_sigma": 0.559,
+      "pulls": {
+        "period": -0.559,
+        "eccentricity": -0.376,
+        "t_periastron": -0.137,
+        "semi_major_axis": -0.361,
+        "inclination": 0.276,
+        "arg_periastron": -0.176,
+        "pos_ascending_node": -0.165,
+        "parallax": 0.239,
+        "pmra": 0.245,
+        "pmdec": 0.384
+      },
+      "verification_status": "WARN",
+      "verification_n_pass": 6,
+      "verification_n_warn": 1,
+      "verification_n_fail": 0
+    },
+    {
+      "key": "exo2748",
+      "name": "Gaia DR4 2748838035046013696",
+      "source_id": "2748838035046013696",
+      "period": 1662.5781635550134,
+      "period_error": 38.974285050801186,
+      "eccentricity": 0.04182483153947303,
+      "eccentricity_error": 0.04971018294292106,
+      "semi_major_axis": 0.5385046032163041,
+      "semi_major_axis_error": 0.014586290421829807,
+      "jitter": 0.027464699273287024,
+      "rms_mas": 0.03816504761700844,
+      "tuwe_single": 7.857209534041624,
+      "tuwe_orbit": 1.314957937471536,
+      "dbic_vs_jerk": 104.30575447145722,
+      "mass_function": 9.763318760647886e-07,
+      "mass_function_error": 7.744711005619523e-08,
+      "elapsed_s": 0.751,
+      "max_pull_sigma": 0.848,
+      "pulls": {
+        "period": 0.848,
+        "eccentricity": -0.471,
+        "t_periastron": -0.192,
+        "semi_major_axis": 0.461,
+        "inclination": 0.027,
+        "arg_periastron": -0.201,
+        "pos_ascending_node": 0.449,
+        "parallax": 0.322,
+        "pmra": -0.658,
+        "pmdec": 0.632
+      },
+      "verification_status": "PASS",
+      "verification_n_pass": 7,
+      "verification_n_warn": 0,
+      "verification_n_fail": 0
+    }
+  ],
+  "adversarial": {
+    "n_adversarial": 4,
+    "n_rejected": 4,
+    "fp_pass_rate": 0.0,
+    "cases": [
+      {
+        "name": "cos2psi_psf_blend",
+        "description": "Elliptical PSF / unresolved blend cos(2*psi) artifact",
+        "fitted_period_d": 28.96,
+        "fitted_a0_mas": 0.823,
+        "overall_status": "FAIL",
+        "rejected": true,
+        "failed_pillars": [
+          "scan_angle_psf",
+          "residual_diagnostics"
+        ],
+        "n_pass": 5,
+        "n_warn": 0,
+        "n_fail": 2
+      },
+      {
+        "name": "precession_63d_alias",
+        "description": "Gaia 63.0 d scanning-law precession alias",
+        "fitted_period_d": 63.02,
+        "fitted_a0_mas": 0.41,
+        "overall_status": "FAIL",
+        "rejected": true,
+        "failed_pillars": [
+          "scan_law_alias"
+        ],
+        "n_pass": 6,
+        "n_warn": 0,
+        "n_fail": 1
+      },
+      {
+        "name": "single_epoch_glitch",
+        "description": "Single-transit catastrophic astrometric glitch",
+        "fitted_period_d": 19.61,
+        "fitted_a0_mas": 0.216,
+        "overall_status": "FAIL",
+        "rejected": true,
+        "failed_pillars": [
+          "scan_angle_psf",
+          "oos_cv"
+        ],
+        "n_pass": 4,
+        "n_warn": 1,
+        "n_fail": 2
+      },
+      {
+        "name": "unmodeled_secular_drift",
+        "description": "Unmodeled quadratic+cubic secular acceleration drift",
+        "fitted_period_d": 3127.38,
+        "fitted_a0_mas": 2.68,
+        "overall_status": "FAIL",
+        "rejected": true,
+        "failed_pillars": [
+          "scan_angle_psf",
+          "residual_diagnostics"
+        ],
+        "n_pass": 5,
+        "n_warn": 0,
+        "n_fail": 2
+      }
+    ],
+    "n_real_benchmarks": 7,
+    "n_real_benchmarks_passed": 7,
+    "real_benchmark_pass_rate": 1.0
+  },
+  "systematics": {
+    "parallax_zero_point_mas": -0.017,
+    "parallax_sys_sigma_mas": 0.017,
+    "parallax_zero_point_ref": "Lindegren et al. (2021, A&A 649, A4)",
+    "perspective_accel_max_displacement_uas_benchmarks": 0.72,
+    "perspective_accel_max_displacement_uas_discoveries": 0.22,
+    "perspective_accel_note": "Below 1 microarcsecond over 5.5 yr DR4 baseline; omitted from model and documented as upper bound."
+  }
+}
