@@ -274,6 +274,12 @@ export default async function StarDetailPage(context: {
             Methods &amp; Calibration
           </Link>
           <Link
+            href="/paper"
+            className="text-xs font-medium text-slate-500 transition-colors hover:text-sky-300"
+          >
+            Paper Preview
+          </Link>
+          <Link
             href="/submission"
             className="text-xs font-medium text-slate-500 transition-colors hover:text-sky-300"
           >
