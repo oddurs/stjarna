@@ -1,9 +1,9 @@
 {
-  "generated_at_utc": "2026-12-11T18:23:52Z",
+  "generated_at_utc": "2026-12-11T20:38:45Z",
   "software": "stjarna",
-  "n_total_vetted": 29,
-  "n_publishable": 22,
-  "n_excluded": 7,
+  "n_total_vetted": 31,
+  "n_publishable": 23,
+  "n_excluded": 8,
   "excluded": [
     {
       "source_id": 3552871134222794880,
@@ -51,6 +51,22 @@
       "e_astro_sb1_delta": 0.104,
       "exclusion_reasons": [
         "verification_fail:residual_diagnostics"
+      ]
+    },
+    {
+      "source_id": 620063608185118464,
+      "designation": "BH-031",
+      "custom_name": null,
+      "simbad_id": "HD  85747",
+      "tier": "VERIFIED",
+      "classification": "stellar_or_wd_binary",
+      "period": 364.9142888153388,
+      "eccentricity": 0.6116727600489895,
+      "verification_status": "WARN",
+      "publication_status": "UNMODELED",
+      "e_astro_sb1_delta": null,
+      "exclusion_reasons": [
+        "one_year_alias_degeneracy_pending_rv"
       ]
     },
     {

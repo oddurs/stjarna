@@ -2,7 +2,7 @@
   "title": "Stjarna: Vetted Unmodeled Gaia DR4 Astrometric and Joint Orbital Catalog",
   "upload_type": "dataset",
   "version": "0.1.0",
-  "description": "Submission-ready Gaia DR4 orbital discovery bundle produced by the stjarna pipeline. Contains 22 publishable unmodeled astrometric, joint astrometry+RV, and hierarchical triple orbits (with 7 transparently excluded systems documented in excluded_systems.json), AASTeX 6.31 RNAAS manuscript draft, BibTeX references, Astropy ECSV and IVOA VOTable 1.4 catalogs, and SHA-256 integrity checksums. Candidates require spectroscopic and photometric follow-up.",
+  "description": "Submission-ready Gaia DR4 orbital discovery bundle produced by the stjarna pipeline. Contains 23 publishable unmodeled astrometric, joint astrometry+RV, and hierarchical triple orbits (with 8 transparently excluded systems documented in excluded_systems.json), AASTeX 6.31 RNAAS manuscript draft, BibTeX references, Astropy ECSV and IVOA VOTable 1.4 catalogs, and SHA-256 integrity checksums. Candidates require spectroscopic and photometric follow-up.",
   "creators": [
     {
       "name": "Oddur Sigurdsson"

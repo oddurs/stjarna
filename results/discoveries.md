@@ -1,8 +1,8 @@
 # Starnoodle Gaia DR4 Consolidated Discovery Dossier
 
-- **Screened**: 80 (29 passed, 51 rejected)
-- **Tiers**: GOLD=8, VERIFIED=13, PROVISIONAL=8
-- **Queued (awaiting DataLink)**: `hunt_accel`: 12, `hunt_dark`: 2, `hunt_exoplanet`: 9, `hunt_halo_bh`: 2, `hunt_sb1_compact`: 7, `hunt_v2`: 8
+- **Screened**: 84 (31 passed, 53 rejected)
+- **Tiers**: GOLD=8, VERIFIED=15, PROVISIONAL=8
+- **Queued (awaiting DataLink)**: `hunt_accel`: 12, `hunt_dark`: 2, `hunt_exoplanet`: 9, `hunt_halo_bh`: 2, `hunt_sb1_compact`: 7, `hunt_unmodeled_rv_astro`: 4, `hunt_v2`: 8
 
 ## Vetted Unmodeled Discoveries
 
@@ -22,8 +22,10 @@
 | `BH-022` | **VERIFIED** | `1949386600828819968` | `hunt_sb1_compact` | stellar_or_wd_binary | 345.44 ± 0.25 | 0.153 | 1.511 | - | 0.745 Ms | 19.2 -> 1.12 | 830.4 | 0.36σ | IN NSS | NEW | [svg](plots/1949386600828819968.svg) |
 | `BH-023` | **VERIFIED** | `1864682733293254016` | `hunt_sb1_compact` | stellar_or_wd_binary | 211.41 ± 0.10 | 0.392 | 0.897 | - | 0.815 Ms | 13.2 -> 1.11 | 730.7 | 0.46σ | IN NSS | NEW (SIMBAD: Gaia DR3 1864682733293254016, *) | [svg](plots/1864682733293254016.svg) |
 | `BH-024` | **VERIFIED** | `1293857493467063168` | `hunt_sb1_compact` | stellar_or_wd_binary | 188.15 ± 0.16 | 0.490 | 0.707 | - | 1.36 Ms | 11.1 -> 1.33 | 466.5 | 0.63σ | IN NSS | SIMBAD: TYC 2560-1313-1 (SB*) | [svg](plots/1293857493467063168.svg) |
+| `BH-030` | **VERIFIED** | `1422607311486149760` | `hunt_unmodeled_rv_astro` | stellar_or_wd_binary | 89.54 ± 0.04 | 0.666 | 0.479 | - | - | 7.1 -> 1.13 | 264.4 | 0.48σ | 0 rows | SIMBAD: AG+58 1091 (SB*) | [svg](plots/1422607311486149760.svg) |
 | `BH-026` | **VERIFIED** | `6569742852554137088` | `hunt_sb1_compact` | dark_compact_candidate | 66.34 ± 0.04 | 0.264 | 0.436 | - | 0.944 Ms | 11.7 -> 1.65 | 238.9 | 2.21σ | IN NSS | NEW | [svg](plots/6569742852554137088.svg) |
 | `BH-007` | **VERIFIED** | `3316078695157768448` | `hunt_sb1_compact` | stellar_or_wd_binary | 1401.37 ± 4.51 | 0.286 | 5.195 | - | 2.22 Ms | 62.6 -> 1.87 | 224.8 | 0.79σ | IN NSS | SIMBAD: BD+01  1148 (**) | [svg](plots/3316078695157768448.svg) |
+| `BH-031` | **VERIFIED** | `620063608185118464` | `hunt_unmodeled_rv_astro` | stellar_or_wd_binary | 364.91 ± 1.25 | 0.612 | 0.558 | - | - | 9.7 -> 0.84 | 220.5 | 0.90σ | 0 rows | NEW (SIMBAD: HD  85747, *) | [svg](plots/620063608185118464.svg) |
 | `BH-008` | **VERIFIED** | `180245178822473344` | `hunt_sb1_compact` | stellar_or_wd_binary | 132.92 ± 0.20 | 0.245 | 0.296 | - | 0.357 Ms | 4.1 -> 1.12 | 174.7 | 0.75σ | IN NSS | NEW (SIMBAD: Gaia DR3 180245178822473344, *) | [svg](plots/180245178822473344.svg) |
 | `BH-025` | **VERIFIED** | `2259369440143024128` | `hunt_sb1_compact` | dark_compact_candidate | 52.94 ± 0.03 | 0.565 | 0.323 | - | 1.28 Ms | 5.0 -> 1.13 | 169.9 | 1.04σ | IN NSS | NEW | [svg](plots/2259369440143024128.svg) |
 | `BH-012` | **VERIFIED** | `1092115045554263296` | `hunt_dark` | stellar_or_wd_binary | 2228.50 ± 232.98 | 0.582 | 5.604 | - | 0.244 Ms | 35.0 -> 1.58 | 163.3 | 0.69σ | 0 rows | NEW (SIMBAD: V* KO UMa, gD*) | [svg](plots/1092115045554263296.svg) |
@@ -48,6 +50,7 @@
 | `5325454233787333632` | `hunt_halo_bh` | 39.59 | 4.9 | -28.0 | -31.5 | dbic_vs_single=-28.0<25, dbic_vs_accel=-35.3<20, dbic_vs_jerk=-31.5<20, a0/err=4.9<5, e=0.990>=0.985, tuwe_orbit=4.39>3 |
 | `2946055236704251520` | `hunt_sb1_compact` | 736.58 | 133.6 | 574.5 | 564.9 | tuwe_orbit=3.16>3 |
 | `1103217119400559104` | `hunt_dark` | 16701.51 | 1.3 | 1418.4 | 511.0 | a0/err=1.3<5, phase_gap=0.89>0.65, n_cycles=0.11<0.4, sigma_P/P=0.90>0.5 |
+| `5379795671838999424` | `hunt_unmodeled_rv_astro` | 3941.49 | 1.1 | 428.2 | 286.8 | a0/err=1.1<5 |
 | `1147945600312900608` | `hunt_dark` | 3326.05 | 3.4 | 606.5 | 196.7 | a0/err=3.4<5 |
 | `997092948579595008` | `hunt_sb1_compact` | 1754.36 | 12.7 | 244.7 | 152.8 | tuwe_orbit=4.18>3 |
 | `4702006058222771072` | `hunt_sb1_compact` | 1684.41 | 23.5 | 314.2 | 146.3 | tuwe_orbit=4.18>3 |
@@ -81,6 +84,7 @@
 | `4006361436628142208` | `candidates` | 18.39 | 0.1 | -15.3 | 1.2 | dbic_vs_single=-15.3<25, dbic_vs_accel=-7.0<20, dbic_vs_jerk=1.2<20, a0/err=0.1<5, e=0.990>=0.985, tuwe_orbit=68.82>3 |
 | `4004727085608871936` | `candidates` | 2929.84 | 0.0 | 235.5 | -1.2 | dbic_vs_jerk=-1.2<20, a0/err=0.0<5, e=0.990>=0.985, tuwe_orbit=7.40>3, sigma_P/P=0.80>0.5 |
 | `2015354309202181760` | `hunt_dark` | 16933.57 | 0.1 | 198.4 | -3.3 | dbic_vs_jerk=-3.3<20, a0/err=0.1<5, tuwe_orbit=3.51>3, phase_gap=0.89>0.65, n_cycles=0.11<0.4, sigma_P/P=14.13>0.5 |
+| `4195413394355137408` | `hunt_unmodeled_rv_astro` | 3068.64 | 0.2 | 299.6 | -4.2 | dbic_vs_jerk=-4.2<20, a0/err=0.2<5, sigma_P/P=1.43>0.5 |
 | `3060709457389900160` | `hunt_sb1_compact` | 15.09 | 0.0 | -18.7 | -5.2 | dbic_vs_single=-18.7<25, dbic_vs_accel=-10.8<20, dbic_vs_jerk=-5.2<20, a0/err=0.0<5, e=0.990>=0.985 |
 | `2391392641718846464` | `hunt_exoplanet` | 13.73 | 0.5 | -18.4 | -5.7 | dbic_vs_single=-18.4<25, dbic_vs_accel=-11.6<20, dbic_vs_jerk=-5.7<20, a0/err=0.5<5, tuwe_orbit=3.05>3 |
 | `4003072286249325056` | `candidates` | 1797.32 | 20.2 | 168.9 | -7.2 | dbic_vs_jerk=-7.2<20, tuwe_orbit=4.95>3 |

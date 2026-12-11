@@ -516,6 +516,24 @@ def filter_publishable_discoveries(
         if de_val is not None and de_val > 0.35:
             reasons.append(f"eccentricity_discrepancy_pending_rv(|de|={de_val:.3f})")
 
+        # Guard against 1-year parallax-orbit degeneracy on astrometry-only fits without RV constraints.
+        n_rv = int(r.get("n_rv") or 0)
+        per_v = r.get("period")
+        inc_err = r.get("inclination_error")
+        post_ess = (r.get("posterior") or {}).get("ess") if isinstance(r.get("posterior"), dict) else None
+        if (
+            n_rv == 0
+            and not r.get("rv_confirmed")
+            and per_v is not None
+            and np.isfinite(float(per_v))
+            and abs(float(per_v) - 365.25) / 365.25 < 0.02
+            and (
+                (inc_err is not None and np.isfinite(float(inc_err)) and float(inc_err) > 45.0)
+                or (post_ess is not None and np.isfinite(float(post_ess)) and float(post_ess) < 100.0)
+            )
+        ):
+            reasons.append("one_year_alias_degeneracy_pending_rv")
+
         if not isinstance(r.get("posterior"), dict) or not r.get("posterior"):
             reasons.append("missing_posterior")
         if not isinstance(r.get("stellar_params"), dict) or not r.get("stellar_params"):
