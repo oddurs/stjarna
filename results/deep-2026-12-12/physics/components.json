@@ -1,0 +1,862 @@
+{
+  "source_id": "4883510895115548928",
+  "input_sha256": {
+    "archive.json": "144c8d560956c037466b86a1309f9afa748c040eeace0c2437f681dce184fd45",
+    "results.json": "c1f3cb3b10bc5a5c85d20987813d8150cab50483b82e4f86435dbfc1ec34bd3d",
+    "catalogs.json": "d1a122a6116bf3e79620daed82c72a95c607734e2da5bbb47dd6d7c5a9585ada",
+    "controls.json": "89e115c84dbd0b34689bbd07a4433284b5dcb164ab7777156dd5aaa5a9f5b624",
+    "ephemeris.json": "02f557ba35a0e306d41387145ce626e8a57c31a65a394fb04e4fb9e9fa3ebc6a",
+    "depths.json": "6121873877525f33ba3467a3c1049cf2e94d7d5c7b390d54bc5e9b570588974d",
+    "comparison.json": "b2bcdd5c2aa9e08d30431b81b10f6e5992ca6678884fff7dad80b2254543a58c",
+    "bootstrap.csv": "461be66317c613c0311fab8fefa2a8e241950c08e0a473283b434764775f606a",
+    "perturb.csv": "a5a42a92e2f5791ff8235ea9fc03f3554a9d050c3e66fea561cfb83c0ea55c2a",
+    "clock.json": "9cd55d88a2cee6b6cbe75357a6ecef950d8739115243215d90b9f07cc5e39317"
+  },
+  "sb1_order": [
+    "center_of_mass_velocity",
+    "period",
+    "semi_amplitude_primary",
+    "eccentricity",
+    "arg_periastron",
+    "t_periastron"
+  ],
+  "sb1_covariance": [
+    [
+      1.424093769316,
+      85.77455754193878,
+      0.22182970366171653,
+      0.06013083657563006,
+      -5.4999652564095465,
+      -18.924231617879883
+    ],
+    [
+      85.77455754193878,
+      17863.6376402064,
+      -4.809944419370961,
+      5.672607651327367,
+      -962.7860285954113,
+      -2570.8604631729245
+    ],
+    [
+      0.22182970366171653,
+      -4.809944419370961,
+      2.3921027134777604,
+      0.05650834523013939,
+      -0.8500170990241034,
+      -14.418186902549088
+    ],
+    [
+      0.06013083657563006,
+      5.672607651327367,
+      0.05650834523013939,
+      0.009299928133738226,
+      -0.4831555811503693,
+      -2.060928914090065
+    ],
+    [
+      -5.4999652564095465,
+      -962.7860285954113,
+      -0.8500170990241033,
+      -0.4831555811503693,
+      254.17985483436098,
+      829.3516286253862
+    ],
+    [
+      -18.924231617879883,
+      -2570.860463172925,
+      -14.418186902549087,
+      -2.060928914090065,
+      829.3516286253862,
+      3159.418630194436
+    ]
+  ],
+  "models": {
+    "moving": {
+      "shape_quadratic": 2.392243393495556,
+      "conditional_sigma_kms": 1.3540387681646415,
+      "single_k_kms": 17.256486270057927,
+      "pair_k_kms": 10.226117299224834,
+      "k_difference_kms": 7.030368970833093,
+      "pair_axis_au": 1.5973435795898763,
+      "pair_ltte_coefficient_s": 772.9474101007173,
+      "pair_ltte_half_range_s": 767.1190492590144,
+      "pair_light_fraction_g": 0.41084903809489565,
+      "pair_mass_fraction": 0.6279058032676882,
+      "pair_mass_solar": 2.0258405771204244,
+      "single_mass_solar": 1.2005041493938646,
+      "relative_axis_au": 4.292847331717514,
+      "relative_axis_mas": 9.420291579693776,
+      "slope_if_pair_sb1": 3.8928183959980736
+    },
+    "moving_static": {
+      "shape_quadratic": 1.8635911278310435,
+      "conditional_sigma_kms": 1.3540387681646415,
+      "single_k_kms": 17.16424323690824,
+      "pair_k_kms": 10.10092396738708,
+      "k_difference_kms": 7.063319269521161,
+      "pair_axis_au": 1.571184397735353,
+      "pair_ltte_coefficient_s": 760.4415784340218,
+      "pair_ltte_half_range_s": 756.2019894778504,
+      "pair_light_fraction_g": 0.4108915229570739,
+      "pair_mass_fraction": 0.6295300926745906,
+      "pair_mass_solar": 1.9974290090102567,
+      "single_mass_solar": 1.1754598365794402,
+      "relative_axis_au": 4.241058090462588,
+      "relative_axis_mas": 9.30518025412194,
+      "slope_if_pair_sb1": 3.8793185643683543
+    },
+    "moving_drift": {
+      "shape_quadratic": 2.120355807443924,
+      "conditional_sigma_kms": 1.3540387681646415,
+      "single_k_kms": 17.203082638267457,
+      "pair_k_kms": 9.929980699751454,
+      "k_difference_kms": 7.273101938516003,
+      "pair_axis_au": 1.5501240903443478,
+      "pair_ltte_coefficient_s": 750.3324259357777,
+      "pair_ltte_half_range_s": 746.0433584268286,
+      "pair_light_fraction_g": 0.41217935224716956,
+      "pair_mass_fraction": 0.634026553653544,
+      "pair_mass_solar": 1.9717423479930716,
+      "single_mass_solar": 1.138131105462485,
+      "relative_axis_au": 4.235619020503725,
+      "relative_axis_mas": 9.25270916190198,
+      "slope_if_pair_sb1": 3.857942537179674
+    },
+    "moving_scan": {
+      "shape_quadratic": 2.4339739853215256,
+      "conditional_sigma_kms": 1.3540387681646415,
+      "single_k_kms": 17.308550715085605,
+      "pair_k_kms": 10.671305024488722,
+      "k_difference_kms": 6.637245690596883,
+      "pair_axis_au": 1.6619089154146403,
+      "pair_ltte_coefficient_s": 803.8581198593112,
+      "pair_ltte_half_range_s": 796.9662376667275,
+      "pair_light_fraction_g": 0.4043929157396203,
+      "pair_mass_fraction": 0.6186075752565309,
+      "pair_mass_solar": 2.091432476037197,
+      "single_mass_solar": 1.2894386281840844,
+      "relative_axis_au": 4.357477515533949,
+      "relative_axis_mas": 9.552360293297207,
+      "slope_if_pair_sb1": 3.887792911332926
+    },
+    "clock_linear": {
+      "shape_quadratic": 2.6254122442686136,
+      "conditional_sigma_kms": 1.3540387681646415,
+      "single_k_kms": 17.30591925738653,
+      "pair_k_kms": 10.49513601988212,
+      "k_difference_kms": 6.8107832375044115,
+      "pair_axis_au": 1.6415244059002216,
+      "pair_ltte_coefficient_s": 794.1118504917331,
+      "pair_ltte_half_range_s": 787.8598429445545,
+      "pair_light_fraction_g": 0.40675848853369045,
+      "pair_mass_fraction": 0.622491451665743,
+      "pair_mass_solar": 2.0658954208783755,
+      "single_mass_solar": 1.2528576565336689,
+      "relative_axis_au": 4.3483105565248525,
+      "relative_axis_mas": 9.536978255846705,
+      "slope_if_pair_sb1": 3.8854721254846383
+    },
+    "clock_quadratic": {
+      "shape_quadratic": 2.458346423480532,
+      "conditional_sigma_kms": 1.3540387681646415,
+      "single_k_kms": 17.308555759850158,
+      "pair_k_kms": 10.686625250284777,
+      "k_difference_kms": 6.621930509565381,
+      "pair_axis_au": 1.665907689219486,
+      "pair_ltte_coefficient_s": 805.706992172673,
+      "pair_ltte_half_range_s": 799.3136932362522,
+      "pair_light_fraction_g": 0.4038041710137328,
+      "pair_mass_fraction": 0.6182691140158744,
+      "pair_mass_solar": 2.093152347342145,
+      "single_mass_solar": 1.2923513110023381,
+      "relative_axis_au": 4.36408933724258,
+      "relative_axis_mas": 9.566423838623844,
+      "slope_if_pair_sb1": 3.8828446521896143
+    },
+    "clock_physical": {
+      "shape_quadratic": 2.0902567519733783,
+      "conditional_sigma_kms": 1.3540387681646415,
+      "single_k_kms": 17.28202409182567,
+      "pair_k_kms": 10.585755882483154,
+      "k_difference_kms": 6.696268209342515,
+      "pair_axis_au": 1.6374904286452536,
+      "pair_ltte_coefficient_s": 792.2516763065554,
+      "pair_ltte_half_range_s": 786.3605247524538,
+      "pair_light_fraction_g": 0.40418357702686747,
+      "pair_mass_fraction": 0.6201435531555756,
+      "pair_mass_solar": 2.0735163697711263,
+      "single_mass_solar": 1.2700907018820764,
+      "relative_axis_au": 4.3108138409874375,
+      "relative_axis_mas": 9.42441191223111,
+      "slope_if_pair_sb1": 3.8715670573420584
+    },
+    "clock_reversed": {
+      "shape_quadratic": 3.4244459472307613,
+      "conditional_sigma_kms": 1.3540387681646415,
+      "single_k_kms": 17.30207046712845,
+      "pair_k_kms": 8.964002290056309,
+      "k_difference_kms": 8.33806817707214,
+      "pair_axis_au": 1.4214871867562056,
+      "pair_ltte_coefficient_s": 687.6769560684675,
+      "pair_ltte_half_range_s": 682.1658368269756,
+      "pair_light_fraction_g": 0.43056627360471017,
+      "pair_mass_fraction": 0.658723160750999,
+      "pair_mass_solar": 1.8552609811040706,
+      "single_mass_solar": 0.9611892238483699,
+      "relative_axis_au": 4.165202625189181,
+      "relative_axis_mas": 9.154513520947969,
+      "slope_if_pair_sb1": 3.887150017648344
+    },
+    "clock_free": {
+      "shape_quadratic": 2.0858318534735165,
+      "conditional_sigma_kms": 1.3540387681646415,
+      "single_k_kms": 17.27800977740413,
+      "pair_k_kms": 10.464218798149204,
+      "k_difference_kms": 6.813790979254925,
+      "pair_axis_au": 1.6188322246600375,
+      "pair_ltte_coefficient_s": 783.2612760928209,
+      "pair_ltte_half_range_s": 777.4908709577132,
+      "pair_light_fraction_g": 0.40580627166727895,
+      "pair_mass_fraction": 0.6228054004511248,
+      "pair_mass_solar": 2.0555756925806055,
+      "single_mass_solar": 1.2449346933146734,
+      "relative_axis_au": 4.291769358830059,
+      "relative_axis_mas": 9.380812213305578,
+      "slope_if_pair_sb1": 3.870082492688278
+    }
+  },
+  "controls_all_then_folds": {
+    "4632931233072288896": {
+      "g_floor": 0.290313196358186,
+      "resolved_flux_fraction": 0.0004386695068815896,
+      "solutions": [
+        {
+          "shape_quadratic": 2.7306281378986195,
+          "conditional_sigma_kms": 1.0072158011975578,
+          "single_k_kms": 15.770363627732644,
+          "pair_k_kms": 10.119133842909859,
+          "k_difference_kms": 5.651229784822785,
+          "pair_axis_au": 1.54978900941271,
+          "pair_ltte_coefficient_s": 737.0366246447293,
+          "pair_ltte_half_range_s": 736.9092424628682,
+          "pair_light_fraction_g": 0.5803583558961577,
+          "pair_mass_fraction": 0.6091413572478767,
+          "pair_mass_solar": 1.6885597572070796,
+          "single_mass_solar": 1.0834729362157665,
+          "relative_axis_au": 3.9650882439244484,
+          "relative_axis_mas": 7.115960853761469,
+          "slope_if_pair_sb1": 22.16323276382363
+        },
+        {
+          "shape_quadratic": 5.600150293495416,
+          "conditional_sigma_kms": 1.0072158011975578,
+          "single_k_kms": 16.160538560723506,
+          "pair_k_kms": 11.542886773063223,
+          "k_difference_kms": 4.617651787660282,
+          "pair_axis_au": 1.7597000681526314,
+          "pair_ltte_coefficient_s": 847.3024710686742,
+          "pair_ltte_half_range_s": 847.1571649914747,
+          "pair_light_fraction_g": 0.5566669703678326,
+          "pair_mass_fraction": 0.5833408095212806,
+          "pair_mass_solar": 1.8004219538634318,
+          "single_mass_solar": 1.28597612505882,
+          "relative_axis_au": 4.223355942613024,
+          "relative_axis_mas": 7.553186321205651,
+          "slope_if_pair_sb1": 22.86939818319611
+        },
+        {
+          "shape_quadratic": 3.5170809082460988,
+          "conditional_sigma_kms": 1.0072158011975578,
+          "single_k_kms": 15.702137406307239,
+          "pair_k_kms": 9.587435433113143,
+          "k_difference_kms": 6.114701973194096,
+          "pair_axis_au": 1.4344990544494653,
+          "pair_ltte_coefficient_s": 682.3188370372595,
+          "pair_ltte_half_range_s": 680.7339033713488,
+          "pair_light_fraction_g": 0.5890474948760688,
+          "pair_mass_fraction": 0.6208937377475736,
+          "pair_mass_solar": 1.5644913804173437,
+          "single_mass_solar": 0.9552495757289926,
+          "relative_axis_au": 3.7838970159092487,
+          "relative_axis_mas": 6.777502896538468,
+          "slope_if_pair_sb1": 20.496608760185456
+        },
+        {
+          "shape_quadratic": 3.6773692812633545,
+          "conditional_sigma_kms": 1.0072158011975578,
+          "single_k_kms": 15.526744916474172,
+          "pair_k_kms": 9.232167162732377,
+          "k_difference_kms": 6.294577753741795,
+          "pair_axis_au": 1.4462438426152224,
+          "pair_ltte_coefficient_s": 682.3189998580135,
+          "pair_ltte_half_range_s": 682.2175884847054,
+          "pair_light_fraction_g": 0.5983777719511887,
+          "pair_mass_fraction": 0.6271174139963164,
+          "pair_mass_solar": 1.6420299412562527,
+          "single_mass_solar": 0.9763472630895634,
+          "relative_axis_au": 3.878550237797737,
+          "relative_axis_mas": 6.967642088319664,
+          "slope_if_pair_sb1": 22.820641085633618
+        },
+        {
+          "shape_quadratic": 2.8326096087965262,
+          "conditional_sigma_kms": 1.0072158011975578,
+          "single_k_kms": 15.809706757024992,
+          "pair_k_kms": 10.170999874225236,
+          "k_difference_kms": 5.638706882799756,
+          "pair_axis_au": 1.562920146058152,
+          "pair_ltte_coefficient_s": 741.4876814473539,
+          "pair_ltte_half_range_s": 741.4141965815443,
+          "pair_light_fraction_g": 0.5797672015098092,
+          "pair_mass_fraction": 0.6085171962955268,
+          "pair_mass_solar": 1.7089030127279836,
+          "single_mass_solar": 1.0994038406054656,
+          "relative_axis_au": 3.9923085542168195,
+          "relative_axis_mas": 7.176668374904878,
+          "slope_if_pair_sb1": 22.165819362089987
+        },
+        {
+          "shape_quadratic": 3.7498126910807086,
+          "conditional_sigma_kms": 1.0072158011975578,
+          "single_k_kms": 15.790623243153878,
+          "pair_k_kms": 10.603016904388081,
+          "k_difference_kms": 5.1876063387657965,
+          "pair_axis_au": 1.5990963542340035,
+          "pair_ltte_coefficient_s": 758.49306893911,
+          "pair_ltte_half_range_s": 758.4073912347857,
+          "pair_light_fraction_g": 0.5722289108270884,
+          "pair_mass_fraction": 0.5982737945536648,
+          "pair_mass_solar": 1.735612927209931,
+          "single_mass_solar": 1.1654215874386085,
+          "relative_axis_au": 3.980562712998368,
+          "relative_axis_mas": 7.1338157806499956,
+          "slope_if_pair_sb1": 23.97087600138447
+        }
+      ]
+    },
+    "4702006058222771072": {
+      "g_floor": 0.2026398188613362,
+      "resolved_flux_fraction": 0.0,
+      "solutions": [
+        {
+          "shape_quadratic": 0.5702809078951863,
+          "conditional_sigma_kms": 1.542119754239168,
+          "single_k_kms": 14.175580455262207,
+          "pair_k_kms": 11.879598048938277,
+          "k_difference_kms": 2.2959824063239296,
+          "pair_axis_au": 1.7695554836803888,
+          "pair_ltte_coefficient_s": 882.9029473318959,
+          "pair_ltte_half_range_s": 841.7895813240613,
+          "pair_light_fraction_g": 0.2735630951066013,
+          "pair_mass_fraction": 0.5440600014686865,
+          "pair_mass_solar": 1.412150868822909,
+          "single_mass_solar": 1.1834284147318768,
+          "relative_axis_au": 3.881114816380511,
+          "relative_axis_mas": 7.436397992461459,
+          "slope_if_pair_sb1": 3.011335393020768
+        },
+        {
+          "shape_quadratic": 2.088257637524943,
+          "conditional_sigma_kms": 1.542119754239168,
+          "single_k_kms": 13.698671264189024,
+          "pair_k_kms": 9.652556223702842,
+          "k_difference_kms": 4.046115040486182,
+          "pair_axis_au": 1.6037497562280836,
+          "pair_ltte_coefficient_s": 800.1995403723901,
+          "pair_ltte_half_range_s": 764.3631053195959,
+          "pair_light_fraction_g": 0.26391031789993413,
+          "pair_mass_fraction": 0.5866360246497574,
+          "pair_mass_solar": 1.2069331899179054,
+          "single_mass_solar": 0.8504467513130948,
+          "relative_axis_au": 3.879752111608731,
+          "relative_axis_mas": 7.418393432337208,
+          "slope_if_pair_sb1": 2.8177542488256666
+        },
+        {
+          "shape_quadratic": 0.5564302527287678,
+          "conditional_sigma_kms": 1.542119754239168,
+          "single_k_kms": 14.1646938203272,
+          "pair_k_kms": 11.9938839073946,
+          "k_difference_kms": 2.170809912932599,
+          "pair_axis_au": 1.8097846901898111,
+          "pair_ltte_coefficient_s": 902.9453585906087,
+          "pair_ltte_half_range_s": 864.0743601687601,
+          "pair_light_fraction_g": 0.27401915462619364,
+          "pair_mass_fraction": 0.5414932710701634,
+          "pair_mass_solar": 1.4412277909884716,
+          "single_mass_solar": 1.220352450147574,
+          "relative_axis_au": 3.9471278740311684,
+          "relative_axis_mas": 7.53387068733959,
+          "slope_if_pair_sb1": 3.0244698001781978
+        },
+        {
+          "shape_quadratic": 0.8811564930440152,
+          "conditional_sigma_kms": 1.542119754239168,
+          "single_k_kms": 14.1462519939157,
+          "pair_k_kms": 12.170462426918272,
+          "k_difference_kms": 1.9757895669974275,
+          "pair_axis_au": 1.8116753861809525,
+          "pair_ltte_coefficient_s": 904.0047721884163,
+          "pair_ltte_half_range_s": 856.476963084631,
+          "pair_light_fraction_g": 0.26773235157303243,
+          "pair_mass_fraction": 0.5375386823636553,
+          "pair_mass_solar": 1.410649944884583,
+          "single_mass_solar": 1.2136262070784698,
+          "relative_axis_au": 3.91746361715286,
+          "relative_axis_mas": 7.498764164313514,
+          "slope_if_pair_sb1": 2.992313081714899
+        },
+        {
+          "shape_quadratic": 0.4855105046651536,
+          "conditional_sigma_kms": 1.542119754239168,
+          "single_k_kms": 14.186145188581047,
+          "pair_k_kms": 12.294266179404286,
+          "k_difference_kms": 1.8918790091767619,
+          "pair_axis_au": 1.8213406461620012,
+          "pair_ltte_coefficient_s": 908.7129935629335,
+          "pair_ltte_half_range_s": 867.2092246540602,
+          "pair_light_fraction_g": 0.27163263772545954,
+          "pair_mass_fraction": 0.5357222360122402,
+          "pair_mass_solar": 1.462949635023625,
+          "single_mass_solar": 1.2678491571142458,
+          "relative_axis_au": 3.9229547211527,
+          "relative_axis_mas": 7.518234894419186,
+          "slope_if_pair_sb1": 3.028562425357199
+        },
+        {
+          "shape_quadratic": 0.7357258277842179,
+          "conditional_sigma_kms": 1.542119754239168,
+          "single_k_kms": 14.346043125943318,
+          "pair_k_kms": 11.480029906138757,
+          "k_difference_kms": 2.866013219804561,
+          "pair_axis_au": 1.64029341287982,
+          "pair_ltte_coefficient_s": 818.3825348528536,
+          "pair_ltte_half_range_s": 788.3127398297279,
+          "pair_light_fraction_g": 0.2820117107884254,
+          "pair_mass_fraction": 0.555486817841882,
+          "pair_mass_solar": 1.3869254499129102,
+          "single_mass_solar": 1.1098492805860865,
+          "relative_axis_au": 3.6900894702743607,
+          "relative_axis_mas": 7.101623836165671,
+          "slope_if_pair_sb1": 3.031215286198974
+        }
+      ]
+    }
+  },
+  "bootstrap_size": 256,
+  "quantile_levels": [
+    0.025,
+    0.16,
+    0.5,
+    0.84,
+    0.975
+  ],
+  "sensitivity": [
+    {
+      "sb1_error_multiplier": 1,
+      "quantiles": {
+        "single_k_kms": [
+          14.524846327822537,
+          15.841118169569388,
+          17.199392489082854,
+          18.554166991023667,
+          19.86273286870459
+        ],
+        "pair_k_kms": [
+          8.18780315049954,
+          9.318708243558694,
+          10.379418804333755,
+          11.074516742993818,
+          11.696042686010465
+        ],
+        "k_difference_kms": [
+          3.854330378136474,
+          5.353561114266736,
+          6.933281253296087,
+          8.566498719092301,
+          10.203146477897471
+        ],
+        "pair_axis_au": [
+          1.202667011063788,
+          1.4569364284323696,
+          1.6156064448190692,
+          1.7068777803020154,
+          1.8021373376369871
+        ],
+        "pair_ltte_coefficient_s": [
+          583.3149540831653,
+          705.3634160544517,
+          781.9591526314197,
+          825.4034781473891,
+          871.1548803794819
+        ],
+        "pair_ltte_half_range_s": [
+          583.0317247619654,
+          700.5049447958896,
+          775.6178609712899,
+          819.4456650700114,
+          866.1550907190534
+        ],
+        "pair_light_fraction_g": [
+          0.3414463356824356,
+          0.3759600742749217,
+          0.4091724915515904,
+          0.44098176325768607,
+          0.47122593328449003
+        ],
+        "pair_mass_fraction": [
+          0.5740865245651804,
+          0.5993047100122478,
+          0.6254876115158907,
+          0.6542773594941722,
+          0.6858284624913998
+        ],
+        "pair_mass_solar": [
+          1.3452706432160506,
+          1.6583100912758502,
+          2.019649578350772,
+          2.4211363467875757,
+          2.852223576141211
+        ],
+        "single_mass_solar": [
+          0.7723782821329728,
+          0.9925021496222903,
+          1.2202029049484249,
+          1.424647043588381,
+          1.6222499518058282
+        ],
+        "relative_axis_au": [
+          3.6967770743170627,
+          4.000022830223891,
+          4.269084538304297,
+          4.512865004958036,
+          4.738961356714947
+        ],
+        "relative_axis_mas": [
+          8.107015562950867,
+          8.76599812541016,
+          9.350319266256555,
+          9.879807570134279,
+          10.374359175996341
+        ],
+        "slope_if_pair_sb1": [
+          3.430870383475419,
+          3.652691616169862,
+          3.882498204280195,
+          4.113880705510935,
+          4.34197927020308
+        ]
+      },
+      "weight_below_g_light_floor": 0.0,
+      "weight_pair_k_ge_sb1": 0.0
+    },
+    {
+      "sb1_error_multiplier": 2,
+      "quantiles": {
+        "single_k_kms": [
+          11.940144760073377,
+          14.532432567040814,
+          17.22643016502427,
+          19.924621447632948,
+          22.51489355908647
+        ],
+        "pair_k_kms": [
+          8.216598758736632,
+          9.32628433061169,
+          10.280331216352259,
+          11.002501839097452,
+          11.666333484078923
+        ],
+        "k_difference_kms": [
+          1.49981452524578,
+          4.215822187684811,
+          7.030549604420978,
+          9.856486915484762,
+          12.612277023970956
+        ],
+        "pair_axis_au": [
+          1.2657587519608342,
+          1.4643524378150252,
+          1.6088268290329761,
+          1.6978669962910393,
+          1.7996223343300366
+        ],
+        "pair_ltte_coefficient_s": [
+          611.0924434395655,
+          708.4900982314373,
+          778.0257926470596,
+          821.1539025674857,
+          870.6528126084477
+        ],
+        "pair_ltte_half_range_s": [
+          608.6881352339069,
+          702.4933938390815,
+          771.289251638389,
+          813.9454253756472,
+          864.7371064514929
+        ],
+        "pair_light_fraction_g": [
+          0.26847285721844233,
+          0.3456083579242556,
+          0.4109533702773108,
+          0.46576670052188074,
+          0.5118340944989466
+        ],
+        "pair_mass_fraction": [
+          0.5327450121372891,
+          0.5836536773588854,
+          0.6278487332035572,
+          0.6668898172382081,
+          0.7023374073823881
+        ],
+        "pair_mass_solar": [
+          0.8938844024708709,
+          1.376881769607066,
+          2.0205057753523326,
+          2.8306870065899146,
+          3.795623755670125
+        ],
+        "single_mass_solar": [
+          0.6845910330404239,
+          0.9228073664421999,
+          1.199317718384645,
+          1.5041355036361406,
+          1.8285037865077134
+        ],
+        "relative_axis_au": [
+          3.389438865247749,
+          3.8296047083437217,
+          4.274530404302764,
+          4.713943330818658,
+          5.134401287468862
+        ],
+        "relative_axis_mas": [
+          7.425847977597368,
+          8.390055784006778,
+          9.363105931779488,
+          10.321405274777034,
+          11.24368048395989
+        ],
+        "slope_if_pair_sb1": [
+          2.9984144676112,
+          3.436903077192144,
+          3.8909478775993747,
+          4.3471864750167235,
+          4.791878348009791
+        ]
+      },
+      "weight_below_g_light_floor": 0.02128687541552364,
+      "weight_pair_k_ge_sb1": 0.005814883264458181
+    }
+  ],
+  "template_minmax": {
+    "shape_quadratic": [
+      2.206675356141961,
+      2.5970588431523414
+    ],
+    "conditional_sigma_kms": [
+      1.3540387681646415,
+      1.3540387681646415
+    ],
+    "single_k_kms": [
+      17.234049167682908,
+      17.29301965156029
+    ],
+    "pair_k_kms": [
+      9.322141043885658,
+      11.228058841329249
+    ],
+    "k_difference_kms": [
+      6.028707169162876,
+      7.933726547384289
+    ],
+    "pair_axis_au": [
+      1.4568340778252484,
+      1.7528873148756812
+    ],
+    "pair_ltte_coefficient_s": [
+      704.9356765627601,
+      848.2382812528468
+    ],
+    "pair_ltte_half_range_s": [
+      699.6295549454499,
+      841.8360687116353
+    ],
+    "pair_light_fraction_g": [
+      0.3964229254895932,
+      0.4247882837227919
+    ],
+    "pair_mass_fraction": [
+      0.6058231391718982,
+      0.6492535926278933
+    ],
+    "pair_mass_solar": [
+      1.8951733094704357,
+      2.175695458540652
+    ],
+    "single_mass_solar": [
+      1.0238298827947112,
+      1.4156091943562605
+    ],
+    "relative_axis_au": [
+      4.153525302626104,
+      4.446956402243269
+    ],
+    "relative_axis_mas": [
+      9.116847165591846,
+      9.755673954979613
+    ],
+    "slope_if_pair_sb1": [
+      3.8838902047619017,
+      3.900940412764489
+    ]
+  },
+  "velocity_extrema": [
+    {
+      "days_after_periastron": 296.757773696636,
+      "single_minus_systemic_kms": 15.141315817573497,
+      "pair_minus_systemic_kms": -8.972676661515704
+    },
+    {
+      "days_after_periastron": 1645.4178422724315,
+      "single_minus_systemic_kms": -19.371656722542358,
+      "pair_minus_systemic_kms": 11.479557936933965
+    }
+  ],
+  "line_blend_tests": {
+    "0.1": {
+      "single_k_kms": 20.310108888867124,
+      "pair_k_kms": 10.226117299224834,
+      "k_difference_kms": 10.08399158964229,
+      "pair_axis_au": 1.5973435795898763,
+      "pair_ltte_coefficient_s": 772.9474101007173,
+      "pair_ltte_half_range_s": 767.1190492590144,
+      "pair_light_fraction_g": 0.46976413428540603,
+      "pair_mass_fraction": 0.6651152229409194,
+      "pair_mass_solar": 2.9436090426060515,
+      "single_mass_solar": 1.482103888140574,
+      "relative_axis_au": 4.769830368575016,
+      "relative_axis_mas": 10.466990644104197,
+      "slope_if_pair_sb1": 4.404717258135168
+    },
+    "0.2": {
+      "single_k_kms": 24.127137162378613,
+      "pair_k_kms": 10.226117299224834,
+      "k_difference_kms": 13.90101986315378,
+      "pair_axis_au": 1.5973435795898763,
+      "pair_ltte_coefficient_s": 772.9474101007173,
+      "pair_ltte_half_range_s": 767.1190492590144,
+      "pair_light_fraction_g": 0.5286792304759164,
+      "pair_mass_fraction": 0.7023246426141505,
+      "pair_mass_solar": 4.425666810545306,
+      "single_mass_solar": 1.8757877334279132,
+      "relative_axis_au": 5.366059164646892,
+      "relative_axis_mas": 11.775364474617218,
+      "slope_if_pair_sb1": 5.044590835806536
+    }
+  },
+  "g_depth_loss": [
+    0.20859571024703805,
+    0.05347181801808942
+  ],
+  "g_floor": 0.26206752826512747,
+  "independently_fitted_templates": {
+    "W1": {
+      "depth_loss": [
+        0.21193499679780992,
+        0.1475985603215486
+      ],
+      "floor": 0.3595335571193585,
+      "band_over_g": [
+        1.0160084142996861,
+        2.7603056299977733
+      ],
+      "possible_light_fraction": [
+        0.5106968229986144,
+        0.7702159963420366
+      ],
+      "signed_axis_mas": [
+        -1.3406035135228802,
+        1.1041427698932498
+      ]
+    },
+    "W2": {
+      "depth_loss": [
+        0.20139748455953344,
+        0.1558436646129734
+      ],
+      "floor": 0.3572411491725068,
+      "band_over_g": [
+        0.9654919764218554,
+        2.9145009537594504
+      ],
+      "possible_light_fraction": [
+        0.5008885031530774,
+        0.7908650014731372
+      ],
+      "signed_axis_mas": [
+        -1.5351231626884405,
+        1.1965400027451052
+      ]
+    },
+    "V": {
+      "depth_loss": [
+        0.20622587973318562,
+        0.045184121952675405
+      ],
+      "floor": 0.25141000168586103,
+      "band_over_g": [
+        0.9886391215282143,
+        0.8450081487296672
+      ],
+      "possible_light_fraction": [
+        0.3771315898723182,
+        0.3985012228636044
+      ],
+      "signed_axis_mas": [
+        2.1610580371237744,
+        2.362366210852734
+      ]
+    }
+  },
+  "earlier_gaia_template_bands": {
+    "W1": {
+      "depth_loss": [
+        0.21909176979699752,
+        0.1354741172523667
+      ],
+      "floor": 0.3545658870493642,
+      "band_over_g": [
+        1.0503177152470158,
+        2.533561084579844
+      ],
+      "possible_light_fraction": [
+        0.5108337425247678,
+        0.7315129304590984
+      ],
+      "signed_axis_mas": [
+        -0.9760093478775035,
+        1.1028529480339315
+      ]
+    },
+    "W2": {
+      "depth_loss": [
+        0.20797881183254574,
+        0.14420843815491735
+      ],
+      "floor": 0.3521872499874631,
+      "band_over_g": [
+        0.9970426121718337,
+        2.6969054634748324
+      ],
+      "possible_light_fraction": [
+        0.5005287551910045,
+        0.7534369167113993
+      ],
+      "signed_axis_mas": [
+        -1.1825396909633763,
+        1.1999289334430328
+      ]
+    }
+  }
+}

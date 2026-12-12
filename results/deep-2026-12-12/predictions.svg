@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 730" width="1040" height="730">
+<title>Predictions of positions withheld in five chronological blocks</title>
+<desc>Bars show pooled prediction RMS; dots show the five individual block scores. Smaller errors are better. External timing does not supply independent position measurements.</desc>
+<rect width="1040" height="730" fill="white"/>
+<g fill="#203447" font-family="Arial, sans-serif">
+<text x="30" y="34" font-size="24" >Do eclipse models predict withheld positions?</text>
+<text x="30" y="62" font-size="14" >Bars: pooled RMS. Dots: five time blocks. All positions are Gaia measurements.</text>
+<text x="30" y="105" font-size="18" >BH-018 / Gaia 4883510895115548928</text>
+<path d="M330.0 123V315" stroke="#e3e8ee"/>
+<path d="M410.0 123V315" stroke="#e3e8ee"/>
+<path d="M490.0 123V315" stroke="#e3e8ee"/>
+<path d="M570.0 123V315" stroke="#e3e8ee"/>
+<path d="M650.0 123V315" stroke="#e3e8ee"/>
+<path d="M730.0 123V315" stroke="#e3e8ee"/>
+<path d="M810.0 123V315" stroke="#e3e8ee"/>
+<path d="M890.0 123V315" stroke="#e3e8ee"/>
+<text x="30" y="142" font-size="14" >Orbit alone</text>
+<rect x="330" y="129" width="286.73593649490084" height="16" fill="#8996a4" opacity="0.55"/>
+<circle cx="779.5144546104408" cy="137" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="434.14640494488907" cy="137" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="541.4972133081985" cy="137" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="537.1423526964653" cy="137" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="658.8084641596672" cy="137" r="3.5" fill="#203447" stroke="white"/>
+<text x="920" y="142" font-size="14" >0.358</text>
+<text x="30" y="174" font-size="14" >Fixed blend</text>
+<rect x="330" y="161" width="364.7750937333607" height="16" fill="#8996a4" opacity="0.55"/>
+<circle cx="843.4691497499599" cy="169" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="430.2385006307137" cy="169" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="715.3806185346818" cy="169" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="535.7856986857696" cy="169" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="777.617265110096" cy="169" r="3.5" fill="#203447" stroke="white"/>
+<text x="920" y="174" font-size="14" >0.456</text>
+<text x="30" y="206" font-size="14" >Drifting blend</text>
+<rect x="330" y="193" width="257.4125007243345" height="16" fill="#8996a4" opacity="0.55"/>
+<circle cx="703.6149612784443" cy="201" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="399.69457062277945" cy="201" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="506.0239489635147" cy="201" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="455.2308794215859" cy="201" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="703.627016341997" cy="201" r="3.5" fill="#203447" stroke="white"/>
+<text x="920" y="206" font-size="14" >0.322</text>
+<text x="30" y="238" font-size="14" >Eclipse motion: Gaia timing</text>
+<rect x="330" y="225" width="56.64037261194107" height="16" fill="#00718b" opacity="0.55"/>
+<circle cx="387.5668985339256" cy="233" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="359.46689784598993" cy="233" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="405.5744343036118" cy="233" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="390.22979555795007" cy="233" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="381.29318343153227" cy="233" r="3.5" fill="#203447" stroke="white"/>
+<text x="920" y="238" font-size="14" >0.071</text>
+<text x="30" y="270" font-size="14" >Eclipse motion: ASAS-SN timing</text>
+<rect x="330" y="257" width="54.035349837110495" height="16" fill="#00718b" opacity="0.55"/>
+<circle cx="373.26000328782163" cy="265" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="363.5937547139331" cy="265" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="396.4549923354325" cy="265" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="383.91200533573027" cy="265" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="396.47059564514166" cy="265" r="3.5" fill="#203447" stroke="white"/>
+<text x="920" y="270" font-size="14" >0.068</text>
+<text x="30" y="302" font-size="14" >Eclipse motion: NEOWISE timing</text>
+<rect x="330" y="289" width="56.89638693351944" height="16" fill="#00718b" opacity="0.55"/>
+<circle cx="369.5576732569973" cy="297" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="360.18208528594005" cy="297" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="396.9561948305834" cy="297" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="382.3405576974882" cy="297" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="411.7770868506373" cy="297" r="3.5" fill="#203447" stroke="white"/>
+<text x="920" y="302" font-size="14" >0.071</text>
+<text x="30" y="345" font-size="18" >TYC 9353-516-1 / Gaia 4632931233072288896</text>
+<path d="M330.0 363V459" stroke="#e3e8ee"/>
+<path d="M410.0 363V459" stroke="#e3e8ee"/>
+<path d="M490.0 363V459" stroke="#e3e8ee"/>
+<path d="M570.0 363V459" stroke="#e3e8ee"/>
+<path d="M650.0 363V459" stroke="#e3e8ee"/>
+<path d="M730.0 363V459" stroke="#e3e8ee"/>
+<path d="M810.0 363V459" stroke="#e3e8ee"/>
+<path d="M890.0 363V459" stroke="#e3e8ee"/>
+<text x="30" y="382" font-size="14" >Orbit alone, expanded search</text>
+<rect x="330" y="369" width="131.47740114896428" height="16" fill="#8996a4" opacity="0.55"/>
+<circle cx="477.44544005538137" cy="377" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="501.4528247123865" cy="377" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="473.24724255141905" cy="377" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="393.7663476311414" cy="377" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="427.69776068120643" cy="377" r="3.5" fill="#203447" stroke="white"/>
+<text x="920" y="382" font-size="14" >0.164</text>
+<text x="30" y="414" font-size="14" >Fixed blend, expanded search</text>
+<rect x="330" y="401" width="165.66298375526583" height="16" fill="#8996a4" opacity="0.55"/>
+<circle cx="545.205558202484" cy="409" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="519.9905305187281" cy="409" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="518.8830879548361" cy="409" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="389.96240320480365" cy="409" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="445.91290187561157" cy="409" r="3.5" fill="#203447" stroke="white"/>
+<text x="920" y="414" font-size="14" >0.207</text>
+<text x="30" y="446" font-size="14" >Eclipse motion, expanded search</text>
+<rect x="330" y="433" width="33.12241295547123" height="16" fill="#00718b" opacity="0.55"/>
+<circle cx="375.8694389630898" cy="441" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="365.29028138382233" cy="441" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="360.6579655543221" cy="441" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="351.53021748799245" cy="441" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="355.9594414892514" cy="441" r="3.5" fill="#203447" stroke="white"/>
+<text x="920" y="446" font-size="14" >0.041</text>
+<text x="30" y="489" font-size="18" >Gaia 4702006058222771072</text>
+<path d="M330.0 507V603" stroke="#e3e8ee"/>
+<path d="M410.0 507V603" stroke="#e3e8ee"/>
+<path d="M490.0 507V603" stroke="#e3e8ee"/>
+<path d="M570.0 507V603" stroke="#e3e8ee"/>
+<path d="M650.0 507V603" stroke="#e3e8ee"/>
+<path d="M730.0 507V603" stroke="#e3e8ee"/>
+<path d="M810.0 507V603" stroke="#e3e8ee"/>
+<path d="M890.0 507V603" stroke="#e3e8ee"/>
+<text x="30" y="526" font-size="14" >Orbit alone</text>
+<rect x="330" y="513" width="130.36584000544426" height="16" fill="#8996a4" opacity="0.55"/>
+<circle cx="458.3127099445528" cy="521" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="417.329341677865" cy="521" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="376.073443782072" cy="521" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="457.3377805360429" cy="521" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="539.7742235960653" cy="521" r="3.5" fill="#203447" stroke="white"/>
+<text x="920" y="526" font-size="14" >0.163</text>
+<text x="30" y="558" font-size="14" >Drifting blend</text>
+<rect x="330" y="545" width="191.1614199267001" height="16" fill="#8996a4" opacity="0.55"/>
+<circle cx="713.5447870933847" cy="553" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="461.6421307031044" cy="553" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="390.8031932836148" cy="553" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="376.38069945054656" cy="553" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="424.80246357675793" cy="553" r="3.5" fill="#203447" stroke="white"/>
+<text x="920" y="558" font-size="14" >0.239</text>
+<text x="30" y="590" font-size="14" >Eclipse motion</text>
+<rect x="330" y="577" width="102.67353365255296" height="16" fill="#00718b" opacity="0.55"/>
+<circle cx="495.35740044812155" cy="585" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="387.12898621180466" cy="585" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="383.09890020609" cy="585" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="367.6853335095806" cy="585" r="3.5" fill="#203447" stroke="white"/>
+<circle cx="463.2549410272021" cy="585" r="3.5" fill="#203447" stroke="white"/>
+<text x="920" y="590" font-size="14" >0.128</text>
+<text x="330.0" y="658" font-size="14" text-anchor="middle">0.0</text>
+<text x="410.0" y="658" font-size="14" text-anchor="middle">0.1</text>
+<text x="490.0" y="658" font-size="14" text-anchor="middle">0.2</text>
+<text x="570.0" y="658" font-size="14" text-anchor="middle">0.3</text>
+<text x="650.0" y="658" font-size="14" text-anchor="middle">0.4</text>
+<text x="730.0" y="658" font-size="14" text-anchor="middle">0.5</text>
+<text x="810.0" y="658" font-size="14" text-anchor="middle">0.6</text>
+<text x="890.0" y="658" font-size="14" text-anchor="middle">0.7</text>
+<text x="610.0" y="684" font-size="14" text-anchor="middle">Prediction RMS (milliarcseconds)</text>
+<text x="30" y="716" font-size="13" >Fits are local and conditional on each light-curve template. See the reports for aliases, bounds and model limits.</text>
+</g></svg>
