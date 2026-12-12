@@ -1,0 +1,301 @@
+{
+  "started_at_utc": "2026-12-12T12:03:17.599082+00:00",
+  "revision": "aec4f0ee50e6fb6367249137c33fe03bc098ad10",
+  "previous_run": "2026-12-11",
+  "baseline_fitted_source_ids": [
+    "106051542927008128",
+    "114832620743735808",
+    "180245178822473344",
+    "211963306146865792",
+    "236674348946904192",
+    "381261811624433664",
+    "620063608185118464",
+    "704967037090946688",
+    "843829411442724864",
+    "969777128375386496",
+    "997092948579595008",
+    "1077943165305533440",
+    "1092115045554263296",
+    "1103217119400559104",
+    "1147945600312900608",
+    "1231853730674378496",
+    "1237090738916392704",
+    "1293857493467063168",
+    "1378163509599547520",
+    "1409536042377187072",
+    "1422607311486149760",
+    "1548104507825815296",
+    "1741667001544338176",
+    "1864682733293254016",
+    "1904755323613463040",
+    "1906892022602372480",
+    "1929242139055896960",
+    "1949386600828819968",
+    "1977099276019785984",
+    "1980105753132084480",
+    "2004420593787924864",
+    "2015354309202181760",
+    "2068391795183876352",
+    "2072289667014545792",
+    "2077494755035436416",
+    "2085303692775557120",
+    "2103564828559484544",
+    "2106240558825758336",
+    "2106590508461039232",
+    "2259369440143024128",
+    "2282249624284239232",
+    "2391392641718846464",
+    "2451150072189347072",
+    "2633584305645296768",
+    "2706471240688162816",
+    "2878280549688490240",
+    "2903230942425903488",
+    "2919620228391326464",
+    "2923950964174723584",
+    "2946055236704251520",
+    "3060709457389900160",
+    "3099085814815953792",
+    "3316078695157768448",
+    "3531960553367496832",
+    "3552871134222794880",
+    "4000255887213884416",
+    "4001290214122781312",
+    "4002255727066067968",
+    "4002709138173500032",
+    "4003072286249325056",
+    "4003117194426649344",
+    "4003416983143535104",
+    "4004727085608871936",
+    "4004983508039683584",
+    "4005663457197960832",
+    "4006361436628142208",
+    "4006823304526521984",
+    "4008066130623105024",
+    "4008797958691669504",
+    "4009121799224513280",
+    "4195413394355137408",
+    "4478420918484111360",
+    "4520630207806279168",
+    "4632931233072288896",
+    "4702006058222771072",
+    "4725889546721486976",
+    "4806196806567227008",
+    "4883510895115548928",
+    "4911306239828325632",
+    "4911306239828325760",
+    "4911326821311168768",
+    "5033362304072191872",
+    "5218112727494813952",
+    "5257513176953227648",
+    "5308601194447335296",
+    "5325454233787333632",
+    "5365624100832577536",
+    "5379795671838999424",
+    "5406412133949551744",
+    "5406865785567348480",
+    "5409048316153889792",
+    "5450806599527252096",
+    "5518145394599285248",
+    "6071009669625828224",
+    "6107842789431593728",
+    "6130018289697379840",
+    "6143989925688152320",
+    "6569212613070467712",
+    "6569742852554137088",
+    "6651702304715212544",
+    "6837921675666763264"
+  ],
+  "remaining_targets": [
+    {
+      "source_id": "277035359214116480",
+      "niche": "hunt_sb1_compact",
+      "astro_status": "pending",
+      "rv_status": "pending",
+      "fetch_attempts": 0
+    },
+    {
+      "source_id": "1278391075717325312",
+      "niche": "hunt_exoplanet",
+      "astro_status": "pending",
+      "rv_status": "pending",
+      "fetch_attempts": 0
+    },
+    {
+      "source_id": "1524467653527815040",
+      "niche": "hunt_accel",
+      "astro_status": "pending",
+      "rv_status": "pending",
+      "fetch_attempts": 0
+    },
+    {
+      "source_id": "1550299304833675392",
+      "niche": "hunt_exoplanet",
+      "astro_status": "pending",
+      "rv_status": "pending",
+      "fetch_attempts": 0
+    },
+    {
+      "source_id": "1633442965379777920",
+      "niche": "hunt_dark",
+      "astro_status": "pending",
+      "rv_status": "pending",
+      "fetch_attempts": 0
+    },
+    {
+      "source_id": "1983779079729325312",
+      "niche": "hunt_sb1_compact",
+      "astro_status": "pending",
+      "rv_status": "pending",
+      "fetch_attempts": 0
+    },
+    {
+      "source_id": "1998097714722354432",
+      "niche": "hunt_accel",
+      "astro_status": "pending",
+      "rv_status": "pending",
+      "fetch_attempts": 0
+    },
+    {
+      "source_id": "2005442589850619520",
+      "niche": "hunt_accel",
+      "astro_status": "pending",
+      "rv_status": "pending",
+      "fetch_attempts": 0
+    },
+    {
+      "source_id": "2027942686579270784",
+      "niche": "hunt_sb1_compact",
+      "astro_status": "pending",
+      "rv_status": "pending",
+      "fetch_attempts": 0
+    },
+    {
+      "source_id": "2059009696849656704",
+      "niche": "hunt_halo_bh",
+      "astro_status": "pending",
+      "rv_status": "pending",
+      "fetch_attempts": 0
+    },
+    {
+      "source_id": "2060523518197844608",
+      "niche": "hunt_exoplanet",
+      "astro_status": "pending",
+      "rv_status": "pending",
+      "fetch_attempts": 0
+    },
+    {
+      "source_id": "2081696259541159680",
+      "niche": "hunt_sb1_compact",
+      "astro_status": "pending",
+      "rv_status": "pending",
+      "fetch_attempts": 0
+    },
+    {
+      "source_id": "2237918758562687616",
+      "niche": "hunt_sb1_compact",
+      "astro_status": "pending",
+      "rv_status": "pending",
+      "fetch_attempts": 0
+    },
+    {
+      "source_id": "2279201086558540544",
+      "niche": "hunt_sb1_compact",
+      "astro_status": "pending",
+      "rv_status": "pending",
+      "fetch_attempts": 0
+    },
+    {
+      "source_id": "2726065534328291840",
+      "niche": "hunt_dark",
+      "astro_status": "pending",
+      "rv_status": "pending",
+      "fetch_attempts": 0
+    },
+    {
+      "source_id": "3031004913818857088",
+      "niche": "hunt_accel",
+      "astro_status": "pending",
+      "rv_status": "pending",
+      "fetch_attempts": 0
+    },
+    {
+      "source_id": "3338444273495299072",
+      "niche": "hunt_sb1_compact",
+      "astro_status": "pending",
+      "rv_status": "pending",
+      "fetch_attempts": 0
+    },
+    {
+      "source_id": "4018109585226717312",
+      "niche": "hunt_accel",
+      "astro_status": "pending",
+      "rv_status": "pending",
+      "fetch_attempts": 0
+    },
+    {
+      "source_id": "4314380689985265536",
+      "niche": "hunt_unmodeled_rv_astro",
+      "astro_status": "pending",
+      "rv_status": "pending",
+      "fetch_attempts": 0
+    },
+    {
+      "source_id": "5091129579844220032",
+      "niche": "hunt_accel",
+      "astro_status": "pending",
+      "rv_status": "pending",
+      "fetch_attempts": 0
+    },
+    {
+      "source_id": "5148044699743469440",
+      "niche": "hunt_accel",
+      "astro_status": "pending",
+      "rv_status": "pending",
+      "fetch_attempts": 0
+    },
+    {
+      "source_id": "5329230403402931968",
+      "niche": "hunt_halo_bh",
+      "astro_status": "pending",
+      "rv_status": "pending",
+      "fetch_attempts": 0
+    },
+    {
+      "source_id": "5535349835294168320",
+      "niche": "hunt_exoplanet",
+      "astro_status": "pending",
+      "rv_status": "pending",
+      "fetch_attempts": 0
+    },
+    {
+      "source_id": "5659933466314188800",
+      "niche": "hunt_accel",
+      "astro_status": "pending",
+      "rv_status": "pending",
+      "fetch_attempts": 0
+    },
+    {
+      "source_id": "5709158842407863552",
+      "niche": "hunt_v2",
+      "astro_status": "pending",
+      "rv_status": "pending",
+      "fetch_attempts": 0
+    },
+    {
+      "source_id": "5779260134681834880",
+      "niche": "hunt_accel",
+      "astro_status": "pending",
+      "rv_status": "pending",
+      "fetch_attempts": 0
+    },
+    {
+      "source_id": "6768008129306747648",
+      "niche": "hunt_accel",
+      "astro_status": "pending",
+      "rv_status": "pending",
+      "fetch_attempts": 0
+    }
+  ],
+  "source_database_sha256": "6d5689f8c5ecbacc0e538b96662d5b82755fc5842cce55d4d2e6f85bfc71df81",
+  "previous_queue_sha256": "908c5b55c54fd2d94d12f0ab3798965a16083d2670658d2df117777c998d8a4e"
+}
