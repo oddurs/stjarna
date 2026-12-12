@@ -1,0 +1,375 @@
+{
+  "all_source_rvs": {
+    "utc": "2026-12-12T16:01:08.534425+00:00",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=select+source_id%2Cradial_velocity_single%2Cradial_velocity_single_error%2Crv_template_teff%2Crv_template_logg%2Cvbroad%2Cvbroad_error%2Crv_assumed_sb2%2Cfraction_double_lined%2Crv_nb_transits%2Crv_nb_deblended_transits+from+gaiadr4.all_source_rvs+where+source_id%3D4883510895115548928",
+    "sha256": "ffba4056d7c8511f57958e2e4e9f4f41dae1d8b875b482362a97686fab18a331",
+    "rows": [
+      {
+        "source_id": "4883510895115548928",
+        "radial_velocity_single": "-36.946007",
+        "radial_velocity_single_error": "0.89352715",
+        "rv_template_teff": "5500.0",
+        "rv_template_logg": "4.0",
+        "vbroad": "47.04255",
+        "vbroad_error": "6.758682",
+        "rv_assumed_sb2": "false",
+        "fraction_double_lined": "0.0",
+        "rv_nb_transits": "48",
+        "rv_nb_deblended_transits": "3"
+      }
+    ]
+  },
+  "ap_xp": {
+    "utc": "2026-12-12T16:01:05.806058+00:00",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=select+source_id%2Cteff_gspphot%2Clogg_gspphot%2Cag_gspphot%2Cmh_gspphot%2Cebpminrp_gspphot%2Cmass_flame%2Cmass_flame_lower%2Cmass_flame_upper%2Cmass_gspphot%2Cdistance_gspphot+from+gaiadr4.ap_xp+where+source_id%3D4883510895115548928",
+    "sha256": "7df4a044d598af4ce9024e38569de1f9b4eadd8987af248fac5a506197852e78",
+    "rows": [
+      {
+        "source_id": "4883510895115548928",
+        "teff_gspphot": "5830.1323",
+        "logg_gspphot": "4.1054",
+        "ag_gspphot": "0.1476",
+        "mh_gspphot": "-0.1751",
+        "ebpminrp_gspphot": "0.0744",
+        "mass_flame": "0.979206",
+        "mass_flame_lower": "0.94829464",
+        "mass_flame_upper": "1.0154799",
+        "mass_gspphot": "0.9389",
+        "distance_gspphot": "435.9735"
+      }
+    ]
+  },
+  "controls_nss_masses": {
+    "utc": "2026-12-12T16:04:33.222778+00:00",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=select+%2A+from+gaiadr4.nss_masses+where+source_id+in+%284632931233072288896%2C4702006058222771072%29",
+    "sha256": "7f64c1ee4d291040019d2f235e3169dcc73e0b0ec8650d0022cb7d98e1dfabc4",
+    "rows": [
+      {
+        "solution_id": "4329405996008407073",
+        "source_id": "4702006058222771072",
+        "m1": "1.0331441",
+        "m1_lower": "1.0005959",
+        "m1_upper": "1.0738178",
+        "m2_lower": "1.0952741",
+        "combination_method": "SB1_M1",
+        "m1_ref": "FLAME_GSPPHOT",
+        "flag": "G"
+      },
+      {
+        "solution_id": "4329405996008407073",
+        "source_id": "4632931233072288896",
+        "m1": "1.3695505",
+        "m1_lower": "1.3449957",
+        "m1_upper": "1.3924818",
+        "m2_lower": "1.5891824",
+        "combination_method": "SB1_M1",
+        "m1_ref": "FLAME_GSPPHOT"
+      }
+    ]
+  },
+  "controls_nss_masses_supp": {
+    "utc": "2026-12-12T16:04:45.859459+00:00",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=select+%2A+from+gaiadr4.nss_masses_supp+where+source_id+in+%284632931233072288896%2C4702006058222771072%29",
+    "sha256": "9fb718eb236582c2a473599811c4c801556e7ba30fa6f96afc00986c2a4100f4",
+    "rows": []
+  },
+  "controls_nss_multiple_orbits": {
+    "utc": "2026-12-12T16:04:54.678677+00:00",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=select+source_id%2Cperiod%2Csolution_type+from+gaiadr4.nss_multiple_orbits+where+source_id+in+%284632931233072288896%2C4702006058222771072%29",
+    "sha256": "5e37e7e0ef7f758011c33cd0307b192701b124b6db4c7fbad12c146db06ac357",
+    "rows": []
+  },
+  "controls_nss_multiplicity": {
+    "utc": "2026-12-12T16:04:51.777293+00:00",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=select+%2A+from+gaiadr4.nss_multiplicity+where+source_id+in+%284632931233072288896%2C4702006058222771072%29",
+    "sha256": "5e0597ca708c88c59ce6e40868519df75d4b4f2f7e58791d2213d6715bfc5624",
+    "rows": [
+      {
+        "solution_id": "4500710454844391424",
+        "source_id": "4632931233072288896",
+        "number_of_pairs": "1",
+        "related_sources": "(4632931233074027008)"
+      }
+    ]
+  },
+  "controls_orbits": {
+    "utc": "2026-12-12T16:07:01.498431+00:00",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=select+%2A+from+gaiadr4.nss_two_body_orbit+where+source_id+in+%284632931233072288896%2C4702006058222771072%29",
+    "sha256": "b60f356b46515623a8558a60d47be22b0beeeecd263de95e50999f7bf4af9099",
+    "rows": [
+      {
+        "solution_id": "4329405996008423489",
+        "source_id": "4632931233072288896",
+        "solution_type": "SB1",
+        "subtype": "Elliptical",
+        "bit_index": "127",
+        "obj_func_value": "91.1927",
+        "gof": "4.603844",
+        "significance": "14.781829",
+        "efficiency": "0.63160586",
+        "bic": "0.0",
+        "flags": "0",
+        "correlations": "(0.45622218, 0.029953353, -0.0919718, 0.24805464, 0.24813849, 0.2705059, 0.27335626, 0.48471153, -0.14129877, 0.13434799, 0.25864974, 0.33569008, -0.05778266, 0.14492466, 0.9197165)",
+        "period": "1728.7811900582522",
+        "period_error": "78.75525",
+        "t_periastron": "-358.0262169121088",
+        "t_periastron_error": "43.65887",
+        "eccentricity": "0.4042100237343255",
+        "eccentricity_error": "0.056347553",
+        "arg_periastron": "70.6445903205669",
+        "arg_periastron_error": "11.423739",
+        "astrometric_jitter": "0.0",
+        "rv_n_obs_primary": "45",
+        "rv_n_good_obs_primary": "43",
+        "rv_n_obs_secondary": "0",
+        "rv_n_good_obs_secondary": "0",
+        "center_of_mass_velocity": "12.528326493419392",
+        "center_of_mass_velocity_error": "0.74876016",
+        "semi_amplitude_primary": "16.006447925191743",
+        "semi_amplitude_primary_error": "1.0828462",
+        "largest_gap_in_phase": "0.09656849930169897",
+        "conf_spectro_period": "1.0",
+        "f_statistics": "1.0",
+        "mass_function": "(0.561961, NaN)",
+        "n_sucessive_empty_bins": "2",
+        "n_edge_observations": "0",
+        "n_significant_periods": "(4, 0)",
+        "highest_peaks_ratio": "(4.0853925, NaN)",
+        "bootstrap_probability": "1.0"
+      },
+      {
+        "solution_id": "4329405996008423489",
+        "source_id": "4702006058222771072",
+        "solution_type": "SB1",
+        "subtype": "Elliptical",
+        "bit_index": "127",
+        "obj_func_value": "134.64517",
+        "gof": "6.7650924",
+        "significance": "8.745853",
+        "efficiency": "0.55700785",
+        "bic": "0.0",
+        "flags": "0",
+        "correlations": "(0.32474896, 0.097724624, -0.14660126, 0.1379996, 0.59484977, -0.019604702, 0.056389228, 0.2243602, 0.15874954, 0.07948281, 0.03163656, 0.19452792, 0.18600748, 0.08082582, 0.96797824)",
+        "period": "1699.458293640888",
+        "period_error": "176.1682",
+        "t_periastron": "-223.33879570267212",
+        "t_periastron_error": "110.64318",
+        "eccentricity": "0.2717712595274689",
+        "eccentricity_error": "0.12347787",
+        "arg_periastron": "206.90424476778227",
+        "arg_periastron_error": "25.586102",
+        "astrometric_jitter": "0.0",
+        "rv_n_obs_primary": "47",
+        "rv_n_good_obs_primary": "46",
+        "rv_n_obs_secondary": "0",
+        "rv_n_good_obs_secondary": "0",
+        "center_of_mass_velocity": "0.043200463456484206",
+        "center_of_mass_velocity_error": "1.1556789",
+        "semi_amplitude_primary": "14.065285851619722",
+        "semi_amplitude_primary_error": "1.6082234",
+        "largest_gap_in_phase": "0.0825447839849403",
+        "conf_spectro_period": "0.99997693",
+        "f_statistics": "1.0",
+        "mass_function": "(0.43658096, NaN)",
+        "n_sucessive_empty_bins": "11",
+        "n_edge_observations": "0",
+        "n_significant_periods": "(2, 0)",
+        "highest_peaks_ratio": "(1.760725, NaN)",
+        "bootstrap_probability": "1.0"
+      }
+    ]
+  },
+  "controls_vari_compact_companion": {
+    "utc": "2026-12-12T16:04:41.094486+00:00",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=select+%2A+from+gaiadr4.vari_compact_companion+where+source_id+in+%284632931233072288896%2C4702006058222771072%29",
+    "sha256": "572151336668deeefd0372fd3e24d684d93329558d312e5393abec6465d2e75a",
+    "rows": []
+  },
+  "gaia_source": {
+    "utc": "2026-12-12T16:01:01.345343+00:00",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=select+source_id%2Cphot_bp_mean_mag%2Cphot_rp_mean_mag%2Cphot_g_mean_mag%2Cbp_rp%2Cparallax%2Cparallax_error%2Cruwe+from+gaiadr4.gaia_source+where+source_id%3D4883510895115548928",
+    "sha256": "2a40539decebb0d4c535a14539157c724f27685309e28a059f6848063cc670ad",
+    "rows": [
+      {
+        "source_id": "4883510895115548928",
+        "phot_bp_mean_mag": "12.547897",
+        "phot_rp_mean_mag": "11.7055025",
+        "phot_g_mean_mag": "12.214138",
+        "bp_rp": "0.8423948",
+        "parallax": "2.2508583560090436",
+        "parallax_error": "0.070726104",
+        "ruwe": "9.211016"
+      }
+    ]
+  },
+  "light_fields": {
+    "utc": "2026-12-12T16:02:32.199264+00:00",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+table_name%2Ccolumn_name+FROM+tap_schema.columns+WHERE+table_name+LIKE+%27gaiadr4.%25%27+AND+%28column_name+LIKE+%27%25third_light%25%27+OR+column_name+LIKE+%27%25third_flux%25%27+OR+column_name+LIKE+%27%25flux_third%25%27+OR+column_name+LIKE+%27%25light_third%25%27%29",
+    "sha256": "b1ea18a9ef06893bd45989ef0baec704850b98a793defa7fb694dc80c4d27565",
+    "rows": [
+      {
+        "table_name": "gaiadr4.crowded_field_source",
+        "column_name": "phot_g_flux_third_quartile"
+      },
+      {
+        "table_name": "gaiadr4.all_source_photometry",
+        "column_name": "phot_bp_flux_third_quartile"
+      },
+      {
+        "table_name": "gaiadr4.all_source_photometry",
+        "column_name": "phot_g_flux_third_quartile"
+      },
+      {
+        "table_name": "gaiadr4.all_source_photometry",
+        "column_name": "phot_rp_flux_third_quartile"
+      }
+    ]
+  },
+  "nss_masses": {
+    "utc": "2026-12-12T16:02:23.135383+00:00",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=select+%2A+from+gaiadr4.nss_masses+where+source_id%3D4883510895115548928",
+    "sha256": "f37e6fdb662cc3d5a5d2d812069b9a50234be4f8e091230888f5803d164d23aa",
+    "rows": [
+      {
+        "solution_id": "4329405996008407073",
+        "source_id": "4883510895115548928",
+        "m1": "0.979206",
+        "m1_lower": "0.94829464",
+        "m1_upper": "1.0154799",
+        "m2_lower": "1.4292858",
+        "combination_method": "SB1_M1",
+        "m1_ref": "FLAME_GSPPHOT",
+        "flag": "G"
+      }
+    ]
+  },
+  "nss_masses_supp": {
+    "utc": "2026-12-12T16:02:27.132499+00:00",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=select+%2A+from+gaiadr4.nss_masses_supp+where+source_id%3D4883510895115548928",
+    "sha256": "9fb718eb236582c2a473599811c4c801556e7ba30fa6f96afc00986c2a4100f4",
+    "rows": []
+  },
+  "nss_two_body_orbit": {
+    "utc": "2026-12-12T16:00:58.595392+00:00",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=select+%2A+from+gaiadr4.nss_two_body_orbit+where+source_id%3D4883510895115548928",
+    "sha256": "8cfd046b75790b62c2fe91f3b56ef9331ebc891e6dfb6a5381b1228fa9fea097",
+    "rows": [
+      {
+        "solution_id": "4329405996008423489",
+        "source_id": "4883510895115548928",
+        "solution_type": "SB1",
+        "subtype": "Elliptical",
+        "bit_index": "127",
+        "obj_func_value": "104.78801",
+        "gof": "5.0617776",
+        "significance": "10.921332",
+        "efficiency": "0.571256",
+        "bic": "0.0",
+        "flags": "0",
+        "correlations": "(0.5377795, 0.12018783, -0.023268329, 0.52250224, 0.44010672, 0.3788636, -0.28908136, -0.45182917, -0.034472056, -0.31425098, -0.28212747, -0.34220785, -0.16585064, -0.38020658, 0.9254747)",
+        "period": "1689.8229237858395",
+        "period_error": "133.65492",
+        "t_periastron": "213.79797823868347",
+        "t_periastron_error": "56.208706",
+        "eccentricity": "0.3766864211404702",
+        "eccentricity_error": "0.096436135",
+        "arg_periastron": "256.3926641320767",
+        "arg_periastron_error": "15.943019",
+        "astrometric_jitter": "0.0",
+        "rv_n_obs_primary": "48",
+        "rv_n_good_obs_primary": "47",
+        "rv_n_obs_secondary": "0",
+        "rv_n_good_obs_secondary": "0",
+        "center_of_mass_velocity": "-38.61884301928341",
+        "center_of_mass_velocity_error": "1.193354",
+        "semi_amplitude_primary": "16.89139542026592",
+        "semi_amplitude_primary_error": "1.5466424",
+        "largest_gap_in_phase": "0.0675036436823605",
+        "conf_spectro_period": "1.0",
+        "f_statistics": "1.0",
+        "mass_function": "(0.6705692, NaN)",
+        "n_sucessive_empty_bins": "6",
+        "n_edge_observations": "0",
+        "n_significant_periods": "(4, 0)",
+        "highest_peaks_ratio": "(2.2716515, NaN)",
+        "bootstrap_probability": "1.0"
+      }
+    ]
+  },
+  "rv": {
+    "utc": "2026-12-12T16:00:42.487203+00:00",
+    "source_id": "4883510895115548928",
+    "endpoint": "https://gea.esac.esa.int/data-server/data",
+    "retrieval": "EPOCH_PARAMETERS_RVS_SINGLE",
+    "timeout_s": 65,
+    "retries": 0,
+    "error": "Gaia DR4 DataLink EPOCH_PARAMETERS_RVS_SINGLE (1 source(s)) failed with HTTP 500: 500"
+  },
+  "schema": {
+    "utc": "2026-12-12T16:02:09.097368+00:00",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+table_name+FROM+tap_schema.tables+WHERE+table_name+LIKE+%27gaiadr4.%25%27+AND+%28table_name+LIKE+%27%25eclips%25%27+OR+table_name+LIKE+%27%25companion%25%27+OR+table_name+LIKE+%27%25binary%25%27+OR+table_name+LIKE+%27%25nss%25%27%29",
+    "sha256": "e01469c3fc1fa58a296e94fcea183f75f135c71d0e1114ecb89d99b8a6f240af",
+    "rows": [
+      {
+        "table_name": "gaiadr4.nss_acceleration_astro"
+      },
+      {
+        "table_name": "gaiadr4.nss_acceleration_astro_supp"
+      },
+      {
+        "table_name": "gaiadr4.nss_masses"
+      },
+      {
+        "table_name": "gaiadr4.nss_masses_supp"
+      },
+      {
+        "table_name": "gaiadr4.nss_multiple_orbits"
+      },
+      {
+        "table_name": "gaiadr4.nss_multiple_orbits_supp"
+      },
+      {
+        "table_name": "gaiadr4.nss_multiplicity"
+      },
+      {
+        "table_name": "gaiadr4.nss_non_linear_spectro"
+      },
+      {
+        "table_name": "gaiadr4.nss_resolved_pair"
+      },
+      {
+        "table_name": "gaiadr4.nss_resolved_pair_supp"
+      },
+      {
+        "table_name": "gaiadr4.nss_two_body_orbit"
+      },
+      {
+        "table_name": "gaiadr4.nss_two_body_orbit_supp"
+      },
+      {
+        "table_name": "gaiadr4.nss_vim_fl"
+      },
+      {
+        "table_name": "gaiadr4.vari_compact_companion"
+      },
+      {
+        "table_name": "gaiadr4.vari_eclipsing_binary"
+      },
+      {
+        "table_name": "gaiadr4.nss_orbital_alternative_validation_criteria_k1_a0"
+      },
+      {
+        "table_name": "gaiadr4.nss_orbital_alternative_validation_criteria_k1_a23"
+      },
+      {
+        "table_name": "gaiadr4.nss_orbital_alternative_validation_criteria_k2_a0"
+      }
+    ]
+  },
+  "vari_compact_companion": {
+    "utc": "2026-12-12T16:02:11.996820+00:00",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+%2A+FROM+gaiadr4.vari_compact_companion+WHERE+source_id%3D4883510895115548928",
+    "sha256": "572151336668deeefd0372fd3e24d684d93329558d312e5393abec6465d2e75a",
+    "rows": []
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "gaia_dr3_source_id": "4632931233072288896",
+  "tic": "50492743",
+  "asassn": "ASASSN-V J022917.55-774521.1",
+  "angular_separation_arcsec": 0.65,
+  "type": "EW",
+  "v_amplitude_mag": 0.23,
+  "period_days": 0.6021495,
+  "epoch_hjd": 2457951.84123,
+  "scope": "Known short-period variability. The catalog amplitude is the full optical variation. Neither record tests the outer photocenter motion.",
+  "sources": [
+    {
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=II%2f366%2fcatv2021%2cJ%2fApJS%2f258%2f16%2ftess-ebs%2cB%2fVSX%2fvsx&-c=37.32360363908611+-77.75601976766897&-c.rs=15&-out.add=_r",
+      "utc": "2026-12-12T16:06:59Z",
+      "sha256": "80321c5f0b187da81304cdd4e06330a048e207c39111ad25538ed41b58542bd5",
+      "fields": [
+        "GaiaDR3",
+        "TIC",
+        "ASASSN-V",
+        "_r",
+        "Type",
+        "Amp"
+      ]
+    },
+    {
+      "url": "https://asas-sn.osu.edu/variables/1a7511a4-df47-5815-93d7-0a2283f33a63",
+      "lookup": "https://asas-sn.osu.edu/variables/lookup?name=ASASSN-V%20J022917.55-774521.1",
+      "utc": "2026-12-12T16:07:05+00:00",
+      "sha256": "d15271119b1985a0cb27a3e99e60261b6c936fe9eed1f645b3483aa64925dc64",
+      "fields": [
+        "__period",
+        "__epochHJD"
+      ]
+    }
+  ]
+}

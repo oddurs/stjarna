@@ -1,0 +1,12 @@
+{
+  "model_type": "TWOGAUSSIANS",
+  "frequency": 0.7344929010523937,
+  "reference_time": 3303.0,
+  "geom_model_gaussian2_phase": 0.003012382057049757,
+  "geom_model_gaussian1_phase": 0.5034516466785518,
+  "geom_model_gaussian2_sigma": 0.01862530764077202,
+  "geom_model_gaussian1_sigma": 0.01994923271453819,
+  "geom_model_gaussian2_depth": 0.25138410579663056,
+  "geom_model_gaussian1_depth": 0.17866617656617023,
+  "derived_primary_ecl_phase": 0.003012382057049757
+}

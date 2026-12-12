@@ -1,0 +1,1034 @@
+[
+  {
+    "source_id": "4883510895115548928",
+    "n": 102,
+    "screening_pass": true,
+    "timing": "fixed published SB1",
+    "eclipse_period_days": 1.3614878983378889,
+    "sb1_period_days": 1689.8229237858395,
+    "baseline": {
+      "held_rms_mas": 0.25812897296039083,
+      "blocks": [
+        {
+          "block": 1,
+          "n": 21,
+          "rms_mas": 0.23908305998887322
+        },
+        {
+          "block": 2,
+          "n": 21,
+          "rms_mas": 0.1396878424058887
+        },
+        {
+          "block": 3,
+          "n": 20,
+          "rms_mas": 0.27056948725728813
+        },
+        {
+          "block": 4,
+          "n": 20,
+          "rms_mas": 0.1631692580350301
+        },
+        {
+          "block": 5,
+          "n": 20,
+          "rms_mas": 0.3993454179524002
+        }
+      ]
+    },
+    "models": {
+      "moving": {
+        "held_rms_mas": 0.10587960398604271,
+        "blocks": [
+          {
+            "block": 1,
+            "n": 21,
+            "rms_mas": 0.10563600676053056
+          },
+          {
+            "block": 2,
+            "n": 21,
+            "rms_mas": 0.04064220692919355
+          },
+          {
+            "block": 3,
+            "n": 20,
+            "rms_mas": 0.08523001764237469
+          },
+          {
+            "block": 4,
+            "n": 20,
+            "rms_mas": 0.07516658293195075
+          },
+          {
+            "block": 5,
+            "n": 20,
+            "rms_mas": 0.1755221866444223
+          }
+        ],
+        "extra_linear_parameters": 4,
+        "dbic_vs_orbit": 287.7854458631072,
+        "nonzero_offsets_as_good": 0
+      },
+      "static": {
+        "held_rms_mas": 0.3470199032413055,
+        "blocks": [
+          {
+            "block": 1,
+            "n": 21,
+            "rms_mas": 0.2618537150215516
+          },
+          {
+            "block": 2,
+            "n": 21,
+            "rms_mas": 0.13074216443445733
+          },
+          {
+            "block": 3,
+            "n": 20,
+            "rms_mas": 0.46300465333506635
+          },
+          {
+            "block": 4,
+            "n": 20,
+            "rms_mas": 0.1595362760201037
+          },
+          {
+            "block": 5,
+            "n": 20,
+            "rms_mas": 0.5332797478464033
+          }
+        ],
+        "extra_linear_parameters": 2,
+        "dbic_vs_orbit": -1.8855555977319227,
+        "nonzero_offsets_as_good": 98
+      },
+      "drifting": {
+        "held_rms_mas": 0.5010694446944546,
+        "blocks": [
+          {
+            "block": 1,
+            "n": 21,
+            "rms_mas": 0.6984591324847258
+          },
+          {
+            "block": 2,
+            "n": 21,
+            "rms_mas": 0.12843714514681526
+          },
+          {
+            "block": 3,
+            "n": 20,
+            "rms_mas": 0.3449178851938912
+          },
+          {
+            "block": 4,
+            "n": 20,
+            "rms_mas": 0.13008845506688618
+          },
+          {
+            "block": 5,
+            "n": 20,
+            "rms_mas": 0.7842259395093686
+          }
+        ],
+        "extra_linear_parameters": 5,
+        "dbic_vs_orbit": 58.569181262082964,
+        "nonzero_offsets_as_good": 96
+      },
+      "scan": {
+        "held_rms_mas": 0.37471227049951183,
+        "blocks": [
+          {
+            "block": 1,
+            "n": 21,
+            "rms_mas": 0.4268032312569116
+          },
+          {
+            "block": 2,
+            "n": 21,
+            "rms_mas": 0.11100421605689344
+          },
+          {
+            "block": 3,
+            "n": 20,
+            "rms_mas": 0.537891668385717
+          },
+          {
+            "block": 4,
+            "n": 20,
+            "rms_mas": 0.1526710097376615
+          },
+          {
+            "block": 5,
+            "n": 20,
+            "rms_mas": 0.4463680004707614
+          }
+        ],
+        "extra_linear_parameters": 3,
+        "dbic_vs_orbit": -7.354739358888054,
+        "nonzero_offsets_as_good": 97
+      }
+    }
+  },
+  {
+    "source_id": "1977099276019785984",
+    "n": 100,
+    "screening_pass": true,
+    "timing": "fixed published SB1",
+    "eclipse_period_days": 1.1035200945183616,
+    "sb1_period_days": 268.88528298507714,
+    "baseline": {
+      "held_rms_mas": 0.15690813247290455,
+      "blocks": [
+        {
+          "block": 1,
+          "n": 20,
+          "rms_mas": 0.22469925797079096
+        },
+        {
+          "block": 2,
+          "n": 20,
+          "rms_mas": 0.058092562998882415
+        },
+        {
+          "block": 3,
+          "n": 20,
+          "rms_mas": 0.12057949928529824
+        },
+        {
+          "block": 4,
+          "n": 20,
+          "rms_mas": 0.07539791499019799
+        },
+        {
+          "block": 5,
+          "n": 20,
+          "rms_mas": 0.22138664489870943
+        }
+      ]
+    },
+    "models": {
+      "moving": {
+        "held_rms_mas": 0.1562337491223749,
+        "blocks": [
+          {
+            "block": 1,
+            "n": 20,
+            "rms_mas": 0.22128053626915925
+          },
+          {
+            "block": 2,
+            "n": 20,
+            "rms_mas": 0.06966345465911185
+          },
+          {
+            "block": 3,
+            "n": 20,
+            "rms_mas": 0.12710908493459455
+          },
+          {
+            "block": 4,
+            "n": 20,
+            "rms_mas": 0.07006145397111896
+          },
+          {
+            "block": 5,
+            "n": 20,
+            "rms_mas": 0.21716703795028353
+          }
+        ],
+        "extra_linear_parameters": 4,
+        "dbic_vs_orbit": -14.378044031337083,
+        "nonzero_offsets_as_good": 38
+      },
+      "static": {
+        "held_rms_mas": 0.15796822969463434,
+        "blocks": [
+          {
+            "block": 1,
+            "n": 20,
+            "rms_mas": 0.22422774070419316
+          },
+          {
+            "block": 2,
+            "n": 20,
+            "rms_mas": 0.05902565331647185
+          },
+          {
+            "block": 3,
+            "n": 20,
+            "rms_mas": 0.12796956205737148
+          },
+          {
+            "block": 4,
+            "n": 20,
+            "rms_mas": 0.0753231636432187
+          },
+          {
+            "block": 5,
+            "n": 20,
+            "rms_mas": 0.2212643503123854
+          }
+        ],
+        "extra_linear_parameters": 2,
+        "dbic_vs_orbit": -8.268017156116173,
+        "nonzero_offsets_as_good": 78
+      },
+      "drifting": {
+        "held_rms_mas": 0.16792901766812604,
+        "blocks": [
+          {
+            "block": 1,
+            "n": 20,
+            "rms_mas": 0.2190352178442268
+          },
+          {
+            "block": 2,
+            "n": 20,
+            "rms_mas": 0.11240269336008818
+          },
+          {
+            "block": 3,
+            "n": 20,
+            "rms_mas": 0.1430229830569691
+          },
+          {
+            "block": 4,
+            "n": 20,
+            "rms_mas": 0.06096088819146508
+          },
+          {
+            "block": 5,
+            "n": 20,
+            "rms_mas": 0.23710373082816022
+          }
+        ],
+        "extra_linear_parameters": 5,
+        "dbic_vs_orbit": -16.3119790939798,
+        "nonzero_offsets_as_good": 90
+      },
+      "scan": {
+        "held_rms_mas": 0.15997770999837466,
+        "blocks": [
+          {
+            "block": 1,
+            "n": 20,
+            "rms_mas": 0.23086833129166334
+          },
+          {
+            "block": 2,
+            "n": 20,
+            "rms_mas": 0.07614707236209357
+          },
+          {
+            "block": 3,
+            "n": 20,
+            "rms_mas": 0.123899441216215
+          },
+          {
+            "block": 4,
+            "n": 20,
+            "rms_mas": 0.07459491745558648
+          },
+          {
+            "block": 5,
+            "n": 20,
+            "rms_mas": 0.2189755744712389
+          }
+        ],
+        "extra_linear_parameters": 3,
+        "dbic_vs_orbit": -11.737736810072306,
+        "nonzero_offsets_as_good": 60
+      }
+    }
+  },
+  {
+    "source_id": "1980105753132084480",
+    "n": 90,
+    "screening_pass": false,
+    "timing": "fixed published SB1",
+    "eclipse_period_days": 0.8520138318129543,
+    "sb1_period_days": 5.711232973618889,
+    "baseline": {
+      "held_rms_mas": 0.04064807020288328,
+      "blocks": [
+        {
+          "block": 1,
+          "n": 18,
+          "rms_mas": 0.027843707106356093
+        },
+        {
+          "block": 2,
+          "n": 18,
+          "rms_mas": 0.04437287710618202
+        },
+        {
+          "block": 3,
+          "n": 18,
+          "rms_mas": 0.03514016808153357
+        },
+        {
+          "block": 4,
+          "n": 18,
+          "rms_mas": 0.04249634825630041
+        },
+        {
+          "block": 5,
+          "n": 18,
+          "rms_mas": 0.04976276499621543
+        }
+      ]
+    },
+    "models": {
+      "moving": {
+        "held_rms_mas": 0.04373444176034452,
+        "blocks": [
+          {
+            "block": 1,
+            "n": 18,
+            "rms_mas": 0.03281521932296567
+          },
+          {
+            "block": 2,
+            "n": 18,
+            "rms_mas": 0.04509685213585169
+          },
+          {
+            "block": 3,
+            "n": 18,
+            "rms_mas": 0.03911534158209524
+          },
+          {
+            "block": 4,
+            "n": 18,
+            "rms_mas": 0.04827127079858258
+          },
+          {
+            "block": 5,
+            "n": 18,
+            "rms_mas": 0.05091970892565614
+          }
+        ],
+        "extra_linear_parameters": 4,
+        "dbic_vs_orbit": -14.412312573289682,
+        "nonzero_offsets_as_good": 74
+      },
+      "static": {
+        "held_rms_mas": 0.04171899105596737,
+        "blocks": [
+          {
+            "block": 1,
+            "n": 18,
+            "rms_mas": 0.02910638034836982
+          },
+          {
+            "block": 2,
+            "n": 18,
+            "rms_mas": 0.0448086331977404
+          },
+          {
+            "block": 3,
+            "n": 18,
+            "rms_mas": 0.036364207890535044
+          },
+          {
+            "block": 4,
+            "n": 18,
+            "rms_mas": 0.04520336810953217
+          },
+          {
+            "block": 5,
+            "n": 18,
+            "rms_mas": 0.04981642283076829
+          }
+        ],
+        "extra_linear_parameters": 2,
+        "dbic_vs_orbit": -8.503332190580693,
+        "nonzero_offsets_as_good": 52
+      },
+      "drifting": {
+        "held_rms_mas": 0.051833250239476866,
+        "blocks": [
+          {
+            "block": 1,
+            "n": 18,
+            "rms_mas": 0.03926243880471014
+          },
+          {
+            "block": 2,
+            "n": 18,
+            "rms_mas": 0.06083060294590931
+          },
+          {
+            "block": 3,
+            "n": 18,
+            "rms_mas": 0.037318381141152206
+          },
+          {
+            "block": 4,
+            "n": 18,
+            "rms_mas": 0.04656353250144274
+          },
+          {
+            "block": 5,
+            "n": 18,
+            "rms_mas": 0.06804927381152164
+          }
+        ],
+        "extra_linear_parameters": 5,
+        "dbic_vs_orbit": -19.979486372620272,
+        "nonzero_offsets_as_good": 94
+      },
+      "scan": {
+        "held_rms_mas": 0.04585979544579349,
+        "blocks": [
+          {
+            "block": 1,
+            "n": 18,
+            "rms_mas": 0.028208512107037235
+          },
+          {
+            "block": 2,
+            "n": 18,
+            "rms_mas": 0.046404485136836496
+          },
+          {
+            "block": 3,
+            "n": 18,
+            "rms_mas": 0.03413059629447439
+          },
+          {
+            "block": 4,
+            "n": 18,
+            "rms_mas": 0.04588820511997189
+          },
+          {
+            "block": 5,
+            "n": 18,
+            "rms_mas": 0.065542984544445
+          }
+        ],
+        "extra_linear_parameters": 3,
+        "dbic_vs_orbit": -9.881140374041195,
+        "nonzero_offsets_as_good": 88
+      }
+    }
+  },
+  {
+    "source_id": "4632931233072288896",
+    "n": 88,
+    "screening_pass": false,
+    "timing": "fixed published SB1",
+    "eclipse_period_days": 0.6021613871754248,
+    "sb1_period_days": 1728.7811900582522,
+    "baseline": {
+      "held_rms_mas": 0.10759127957264601,
+      "blocks": [
+        {
+          "block": 1,
+          "n": 18,
+          "rms_mas": 0.08210128804964166
+        },
+        {
+          "block": 2,
+          "n": 18,
+          "rms_mas": 0.1051171751585346
+        },
+        {
+          "block": 3,
+          "n": 18,
+          "rms_mas": 0.16251160179743057
+        },
+        {
+          "block": 4,
+          "n": 17,
+          "rms_mas": 0.08065937977992972
+        },
+        {
+          "block": 5,
+          "n": 17,
+          "rms_mas": 0.08133883714221132
+        }
+      ]
+    },
+    "models": {
+      "moving": {
+        "held_rms_mas": 0.048489476888454404,
+        "blocks": [
+          {
+            "block": 1,
+            "n": 18,
+            "rms_mas": 0.07252667011972516
+          },
+          {
+            "block": 2,
+            "n": 18,
+            "rms_mas": 0.04754827270568547
+          },
+          {
+            "block": 3,
+            "n": 18,
+            "rms_mas": 0.03889769711091257
+          },
+          {
+            "block": 4,
+            "n": 17,
+            "rms_mas": 0.025381334023754063
+          },
+          {
+            "block": 5,
+            "n": 17,
+            "rms_mas": 0.04428836871731686
+          }
+        ],
+        "extra_linear_parameters": 4,
+        "dbic_vs_orbit": 168.68514154629622,
+        "nonzero_offsets_as_good": 1
+      },
+      "static": {
+        "held_rms_mas": 0.13778569555875328,
+        "blocks": [
+          {
+            "block": 1,
+            "n": 18,
+            "rms_mas": 0.10477840191151967
+          },
+          {
+            "block": 2,
+            "n": 18,
+            "rms_mas": 0.12133079250893973
+          },
+          {
+            "block": 3,
+            "n": 18,
+            "rms_mas": 0.2344185729426495
+          },
+          {
+            "block": 4,
+            "n": 17,
+            "rms_mas": 0.07260984725179281
+          },
+          {
+            "block": 5,
+            "n": 17,
+            "rms_mas": 0.08721590167907077
+          }
+        ],
+        "extra_linear_parameters": 2,
+        "dbic_vs_orbit": -4.719999811331036,
+        "nonzero_offsets_as_good": 98
+      },
+      "drifting": {
+        "held_rms_mas": 0.17971079320262096,
+        "blocks": [
+          {
+            "block": 1,
+            "n": 18,
+            "rms_mas": 0.18028013263491258
+          },
+          {
+            "block": 2,
+            "n": 18,
+            "rms_mas": 0.10933320271813907
+          },
+          {
+            "block": 3,
+            "n": 18,
+            "rms_mas": 0.23252996634032205
+          },
+          {
+            "block": 4,
+            "n": 17,
+            "rms_mas": 0.06085508331970806
+          },
+          {
+            "block": 5,
+            "n": 17,
+            "rms_mas": 0.2432187343871809
+          }
+        ],
+        "extra_linear_parameters": 5,
+        "dbic_vs_orbit": -7.663256061877007,
+        "nonzero_offsets_as_good": 95
+      },
+      "scan": {
+        "held_rms_mas": 0.10860680448533531,
+        "blocks": [
+          {
+            "block": 1,
+            "n": 18,
+            "rms_mas": 0.08411501523522397
+          },
+          {
+            "block": 2,
+            "n": 18,
+            "rms_mas": 0.10602231352197551
+          },
+          {
+            "block": 3,
+            "n": 18,
+            "rms_mas": 0.16397488344404804
+          },
+          {
+            "block": 4,
+            "n": 17,
+            "rms_mas": 0.08252406145465378
+          },
+          {
+            "block": 5,
+            "n": 17,
+            "rms_mas": 0.07991019419166466
+          }
+        ],
+        "extra_linear_parameters": 3,
+        "dbic_vs_orbit": -11.980046233829569,
+        "nonzero_offsets_as_good": 37
+      }
+    }
+  },
+  {
+    "source_id": "4702006058222771072",
+    "n": 88,
+    "screening_pass": false,
+    "timing": "fixed published SB1",
+    "eclipse_period_days": 0.2717563316547048,
+    "sb1_period_days": 1699.458293640888,
+    "baseline": {
+      "held_rms_mas": 0.14429520344557306,
+      "blocks": [
+        {
+          "block": 1,
+          "n": 18,
+          "rms_mas": 0.14960429900475547
+        },
+        {
+          "block": 2,
+          "n": 18,
+          "rms_mas": 0.11091925107229403
+        },
+        {
+          "block": 3,
+          "n": 18,
+          "rms_mas": 0.06856301669904873
+        },
+        {
+          "block": 4,
+          "n": 17,
+          "rms_mas": 0.15780456458275222
+        },
+        {
+          "block": 5,
+          "n": 17,
+          "rms_mas": 0.20291712105210247
+        }
+      ]
+    },
+    "models": {
+      "moving": {
+        "held_rms_mas": 0.07817746996792792,
+        "blocks": [
+          {
+            "block": 1,
+            "n": 18,
+            "rms_mas": 0.06860999868922064
+          },
+          {
+            "block": 2,
+            "n": 18,
+            "rms_mas": 0.09290610865629394
+          },
+          {
+            "block": 3,
+            "n": 18,
+            "rms_mas": 0.07524262199387073
+          },
+          {
+            "block": 4,
+            "n": 17,
+            "rms_mas": 0.06227258648066309
+          },
+          {
+            "block": 5,
+            "n": 17,
+            "rms_mas": 0.08741425374660486
+          }
+        ],
+        "extra_linear_parameters": 4,
+        "dbic_vs_orbit": 103.11795607471635,
+        "nonzero_offsets_as_good": 1
+      },
+      "static": {
+        "held_rms_mas": 0.13863746979192543,
+        "blocks": [
+          {
+            "block": 1,
+            "n": 18,
+            "rms_mas": 0.13306468183170433
+          },
+          {
+            "block": 2,
+            "n": 18,
+            "rms_mas": 0.18202962980844714
+          },
+          {
+            "block": 3,
+            "n": 18,
+            "rms_mas": 0.07781407154722468
+          },
+          {
+            "block": 4,
+            "n": 17,
+            "rms_mas": 0.11699080041241851
+          },
+          {
+            "block": 5,
+            "n": 17,
+            "rms_mas": 0.15988704906698695
+          }
+        ],
+        "extra_linear_parameters": 2,
+        "dbic_vs_orbit": 20.418037146708116,
+        "nonzero_offsets_as_good": 0
+      },
+      "drifting": {
+        "held_rms_mas": 0.16706073896675774,
+        "blocks": [
+          {
+            "block": 1,
+            "n": 18,
+            "rms_mas": 0.2745020872987963
+          },
+          {
+            "block": 2,
+            "n": 18,
+            "rms_mas": 0.16378831119502008
+          },
+          {
+            "block": 3,
+            "n": 18,
+            "rms_mas": 0.09259945768649179
+          },
+          {
+            "block": 4,
+            "n": 17,
+            "rms_mas": 0.09099539627151829
+          },
+          {
+            "block": 5,
+            "n": 17,
+            "rms_mas": 0.13756427655076345
+          }
+        ],
+        "extra_linear_parameters": 5,
+        "dbic_vs_orbit": 27.651344753299043,
+        "nonzero_offsets_as_good": 55
+      },
+      "scan": {
+        "held_rms_mas": 0.15237120960984185,
+        "blocks": [
+          {
+            "block": 1,
+            "n": 18,
+            "rms_mas": 0.14816262701449198
+          },
+          {
+            "block": 2,
+            "n": 18,
+            "rms_mas": 0.11962904488819713
+          },
+          {
+            "block": 3,
+            "n": 18,
+            "rms_mas": 0.07943127469447898
+          },
+          {
+            "block": 4,
+            "n": 17,
+            "rms_mas": 0.16893860401398822
+          },
+          {
+            "block": 5,
+            "n": 17,
+            "rms_mas": 0.2157890644885781
+          }
+        ],
+        "extra_linear_parameters": 3,
+        "dbic_vs_orbit": -13.187120084336954,
+        "nonzero_offsets_as_good": 78
+      }
+    }
+  },
+  {
+    "source_id": "997092948579595008",
+    "n": 68,
+    "screening_pass": false,
+    "timing": "fixed published SB1",
+    "eclipse_period_days": 0.29038989595475356,
+    "sb1_period_days": 1737.0500864353999,
+    "baseline": {
+      "held_rms_mas": 0.19100799556142603,
+      "blocks": [
+        {
+          "block": 1,
+          "n": 14,
+          "rms_mas": 0.26237766875375573
+        },
+        {
+          "block": 2,
+          "n": 14,
+          "rms_mas": 0.1531782568316393
+        },
+        {
+          "block": 3,
+          "n": 14,
+          "rms_mas": 0.20337233869891422
+        },
+        {
+          "block": 4,
+          "n": 13,
+          "rms_mas": 0.08226742744424392
+        },
+        {
+          "block": 5,
+          "n": 13,
+          "rms_mas": 0.20030930428290886
+        }
+      ]
+    },
+    "models": {
+      "moving": {
+        "held_rms_mas": 0.13646100840983502,
+        "blocks": [
+          {
+            "block": 1,
+            "n": 14,
+            "rms_mas": 0.14378278895549584
+          },
+          {
+            "block": 2,
+            "n": 14,
+            "rms_mas": 0.061221283612481615
+          },
+          {
+            "block": 3,
+            "n": 14,
+            "rms_mas": 0.061035916720018304
+          },
+          {
+            "block": 4,
+            "n": 13,
+            "rms_mas": 0.033077007463704164
+          },
+          {
+            "block": 5,
+            "n": 13,
+            "rms_mas": 0.25690304167018474
+          }
+        ],
+        "extra_linear_parameters": 4,
+        "dbic_vs_orbit": 112.43797904333533,
+        "nonzero_offsets_as_good": 17
+      },
+      "static": {
+        "held_rms_mas": 0.21062893541545222,
+        "blocks": [
+          {
+            "block": 1,
+            "n": 14,
+            "rms_mas": 0.20814004687202378
+          },
+          {
+            "block": 2,
+            "n": 14,
+            "rms_mas": 0.09074300726710825
+          },
+          {
+            "block": 3,
+            "n": 14,
+            "rms_mas": 0.135085614306529
+          },
+          {
+            "block": 4,
+            "n": 13,
+            "rms_mas": 0.12604733756197153
+          },
+          {
+            "block": 5,
+            "n": 13,
+            "rms_mas": 0.3754976643512356
+          }
+        ],
+        "extra_linear_parameters": 2,
+        "dbic_vs_orbit": 39.08725413605171,
+        "nonzero_offsets_as_good": 45
+      },
+      "drifting": {
+        "held_rms_mas": 0.1448989610405335,
+        "blocks": [
+          {
+            "block": 1,
+            "n": 14,
+            "rms_mas": 0.14758810301120906
+          },
+          {
+            "block": 2,
+            "n": 14,
+            "rms_mas": 0.0789932593041496
+          },
+          {
+            "block": 3,
+            "n": 14,
+            "rms_mas": 0.07376500154324442
+          },
+          {
+            "block": 4,
+            "n": 13,
+            "rms_mas": 0.06880918129144438
+          },
+          {
+            "block": 5,
+            "n": 13,
+            "rms_mas": 0.26277639524478713
+          }
+        ],
+        "extra_linear_parameters": 5,
+        "dbic_vs_orbit": 85.5926297377955,
+        "nonzero_offsets_as_good": 8
+      },
+      "scan": {
+        "held_rms_mas": 0.36073135480181706,
+        "blocks": [
+          {
+            "block": 1,
+            "n": 14,
+            "rms_mas": 0.250696015947507
+          },
+          {
+            "block": 2,
+            "n": 14,
+            "rms_mas": 0.13802575616609392
+          },
+          {
+            "block": 3,
+            "n": 14,
+            "rms_mas": 0.21049540036101835
+          },
+          {
+            "block": 4,
+            "n": 13,
+            "rms_mas": 0.09286040103841943
+          },
+          {
+            "block": 5,
+            "n": 13,
+            "rms_mas": 0.7322059916638007
+          }
+        ],
+        "extra_linear_parameters": 3,
+        "dbic_vs_orbit": -7.733458523679161,
+        "nonzero_offsets_as_good": 84
+      }
+    }
+  }
+]
