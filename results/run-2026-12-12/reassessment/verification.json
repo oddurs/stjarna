@@ -1,0 +1,678 @@
+{
+  "date_utc": "2026-12-12",
+  "revision": "aec4f0ee50e6fb6367249137c33fe03bc098ad10",
+  "previous_results": "results/screening-2026-12-11/verification.json",
+  "previous_sha256": "3a6fb3267c1d270bc6ac1b963d5f342312e9e47aa2fd7cb286c8d7eb4978bf98",
+  "cache_date_utc": "2026-12-11",
+  "cache_sha256": {
+    "catalogs.json": "2ce03be60ad1b4878e38b34d0137ddc5a03d1e1878c90d68a0a2eb9eccfde9af",
+    "mw.json": "37d3e76dc67a1f5f6ae560447321b332a056e7931a3535fd1d6f9aef026a555f"
+  },
+  "tap_url": "https://gea.esac.esa.int/tap-server/tap/sync",
+  "queries": [
+    "select source_id, parallax_error, parallax, phot_g_mean_mag, bp_rp from gaiadr4.gaia_source where source_id in (106051542927008128,1409536042377187072,1741667001544338176,2106590508461039232,4003416983143535104,4520630207806279168,4806196806567227008)",
+    "select source_id, ag_gspphot, ebpminrp_gspphot, logg_gspphot from gaiadr4.ap_xp where source_id in (106051542927008128,1409536042377187072,1741667001544338176,2106590508461039232,4003416983143535104,4520630207806279168,4806196806567227008)"
+  ],
+  "tap_query_errors": [],
+  "counts": {
+    "PASS": 3,
+    "WARN": 1,
+    "FAIL": 3
+  },
+  "sources": {
+    "106051542927008128": {
+      "posterior_method": "goodman_weare_mcmc",
+      "previous_status": "WARN",
+      "changed_original_checks": {},
+      "mode": "joint",
+      "rv_file": true,
+      "rv_or_sb1_assessed": true,
+      "sb1_period": null,
+      "sb1_eccentricity": null,
+      "period_days": 2006.5975385864244,
+      "period_error_days": 189.93919750343062,
+      "ess": 76.71227813632113,
+      "posterior_sha256": "330069798c1598428891f0027720f63779c4d439485a34d6c9d87274ac203377",
+      "stellar_inputs": {
+        "parallax_error": 0.03395655,
+        "parallax": 24.265216217762557,
+        "phot_g_mean_mag": 5.6984596,
+        "bp_rp": 0.5726166,
+        "ag_gspphot": 0.0,
+        "ebpminrp_gspphot": 0.0,
+        "logg_gspphot": 4.0249
+      },
+      "vizier_matches": [
+        "tmass",
+        "allwise",
+        "rxs2"
+      ],
+      "vizier_errors": {},
+      "n_neighbors": 0,
+      "blend_risk": "NONE",
+      "overall_status": "FAIL",
+      "n_pass": 7,
+      "n_warn": 2,
+      "n_fail": 1,
+      "checks": {
+        "scan_law_alias": "PASS",
+        "scan_angle_psf": "WARN",
+        "oos_cv": "PASS",
+        "residual_diagnostics": "PASS",
+        "dark_companion_exclusion": "PASS",
+        "neighbor_and_nss": "PASS",
+        "loto_and_posterior": "PASS",
+        "multiwavelength_sed_var": "WARN",
+        "rv_astro_consistency": "FAIL",
+        "cmd_and_degeneracy": "PASS"
+      },
+      "earlier_checks_with_issues": [
+        {
+          "name": "scan_angle_psf",
+          "label": "Scan-Angle PSF Ellipticity & Coverage",
+          "status": "WARN",
+          "value": 928.68,
+          "threshold": "dBIC >= 15, dchi2_res <= 15, R2psi < 0.85",
+          "detail": "dBIC(orb vs cos2psi)=+928.7, dchi2_res=1.3, R2_orb=0.09, R2psi=0.441, ipd_harm=0.104",
+          "metrics": {
+            "dbic_vs_scan2": 928.682,
+            "dchi2_res_scan2": 1.337,
+            "r2_orb_scan2": 0.0947,
+            "rayleigh_r2psi": 0.4411,
+            "ipd_harmonic": 0.1042
+          }
+        },
+        {
+          "name": "multiwavelength_sed_var",
+          "label": "Multi-Wavelength SED & Variability",
+          "status": "WARN",
+          "value": "xray_active_binary",
+          "threshold": "No EB on dark cand; no UV/IR/X-ray anomaly",
+          "detail": "xray_active_binary; J-Ks=+0.45; W1-W2=+0.226 (sat); d(G-Ks)=-0.01; X-ray=2RXS",
+          "metrics": {
+            "wise_unsaturated": false,
+            "ir_excess": false,
+            "optical_ir_blend": false,
+            "excess_gk": -0.011,
+            "uv_excess": false,
+            "xray_detected": true,
+            "is_eclipsing_binary": false,
+            "sb9_matched": false
+          }
+        }
+      ],
+      "extended_checks": [
+        {
+          "name": "rv_astro_consistency",
+          "label": "RV & SB1 Orbit Consistency",
+          "status": "FAIL",
+          "value": 1.332,
+          "threshold": "|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+          "detail": "RV(n=35) dBIC=+6.4, rms/K1=1.33",
+          "metrics": {
+            "rv_dbic_vs_const": 6.36,
+            "rv_rms_over_k1": 1.332,
+            "n_rv": 35
+          }
+        },
+        {
+          "name": "cmd_and_degeneracy",
+          "label": "CMD Binary-Lift & Parallax Degeneracy",
+          "status": "PASS",
+          "value": 0.6,
+          "threshold": "|corr| <= 0.85, sig_plx_ratio <= 5x, no 1yr degen",
+          "detail": "dM_G=-0.94 mag; |corr(plx,a0)|=0.00; sig_plx_ratio=0.60x",
+          "metrics": {
+            "cmd_delta_mg": -0.935,
+            "cmd_bp_rp0": 0.573,
+            "cmd_mg0": 2.623,
+            "corr_plx_a0": 0.0046,
+            "plx_err_ratio": 0.601,
+            "one_year_frac": 4.4938
+          }
+        }
+      ]
+    },
+    "1409536042377187072": {
+      "posterior_method": "goodman_weare_mcmc",
+      "previous_status": "FAIL",
+      "changed_original_checks": {},
+      "mode": "joint",
+      "rv_file": true,
+      "rv_or_sb1_assessed": true,
+      "sb1_period": null,
+      "sb1_eccentricity": null,
+      "period_days": 2051.8197100912867,
+      "period_error_days": 210.2384956975549,
+      "ess": 75.12334607451639,
+      "posterior_sha256": "666d24d008115e7ee320b7925a6712ea2ba20baab03414dee15689b6940eeca9",
+      "stellar_inputs": {
+        "parallax_error": 0.044582523,
+        "parallax": 2.4045961237478974,
+        "phot_g_mean_mag": 10.965807,
+        "bp_rp": 0.6935663,
+        "ag_gspphot": -0.0109,
+        "ebpminrp_gspphot": -0.0055,
+        "logg_gspphot": 3.948
+      },
+      "vizier_matches": [
+        "tmass",
+        "allwise"
+      ],
+      "vizier_errors": {},
+      "n_neighbors": 1,
+      "blend_risk": "LOW",
+      "overall_status": "FAIL",
+      "n_pass": 7,
+      "n_warn": 1,
+      "n_fail": 2,
+      "checks": {
+        "scan_law_alias": "PASS",
+        "scan_angle_psf": "FAIL",
+        "oos_cv": "PASS",
+        "residual_diagnostics": "FAIL",
+        "dark_companion_exclusion": "PASS",
+        "neighbor_and_nss": "PASS",
+        "loto_and_posterior": "PASS",
+        "multiwavelength_sed_var": "PASS",
+        "rv_astro_consistency": "WARN",
+        "cmd_and_degeneracy": "PASS"
+      },
+      "earlier_checks_with_issues": [
+        {
+          "name": "scan_angle_psf",
+          "label": "Scan-Angle PSF Ellipticity & Coverage",
+          "status": "FAIL",
+          "value": 7165.32,
+          "threshold": "dBIC >= 15, dchi2_res <= 15, R2psi < 0.85",
+          "detail": "dBIC(orb vs cos2psi)=+7165.3, dchi2_res=17.6, R2_orb=0.01, R2psi=0.047, ipd_harm=0.028",
+          "metrics": {
+            "dbic_vs_scan2": 7165.319,
+            "dchi2_res_scan2": 17.602,
+            "r2_orb_scan2": 0.0096,
+            "rayleigh_r2psi": 0.0467,
+            "ipd_harmonic": 0.0279
+          }
+        },
+        {
+          "name": "residual_diagnostics",
+          "label": "Residual Normality & Autocorrelation",
+          "status": "FAIL",
+          "value": 1.291,
+          "threshold": "1.30 <= DW <= 2.75, lag1 <= 0.35",
+          "detail": "DW=1.29, lag1=+0.29, Shapiro p=0.335, kurt=-0.85",
+          "metrics": {
+            "durbin_watson": 1.2913,
+            "lag1_autocorr": 0.287,
+            "shapiro_p": 0.33453,
+            "excess_kurtosis": -0.8451
+          }
+        }
+      ],
+      "extended_checks": [
+        {
+          "name": "rv_astro_consistency",
+          "label": "RV & SB1 Orbit Consistency",
+          "status": "WARN",
+          "value": 0.873,
+          "threshold": "|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+          "detail": "RV(n=32) dBIC=+12.6, rms/K1=0.87",
+          "metrics": {
+            "rv_dbic_vs_const": 12.63,
+            "rv_rms_over_k1": 0.873,
+            "n_rv": 32
+          }
+        },
+        {
+          "name": "cmd_and_degeneracy",
+          "label": "CMD Binary-Lift & Parallax Degeneracy",
+          "status": "PASS",
+          "value": 0.32,
+          "threshold": "|corr| <= 0.85, sig_plx_ratio <= 5x, no 1yr degen",
+          "detail": "dM_G=-1.21 mag; |corr(plx,a0)|=0.07; sig_plx_ratio=0.32x",
+          "metrics": {
+            "cmd_delta_mg": -1.214,
+            "cmd_bp_rp0": 0.699,
+            "cmd_mg0": 2.882,
+            "corr_plx_a0": 0.0681,
+            "plx_err_ratio": 0.316,
+            "one_year_frac": 4.6176
+          }
+        }
+      ]
+    },
+    "1741667001544338176": {
+      "posterior_method": "marginalized_student_t_is",
+      "previous_status": "PASS",
+      "changed_original_checks": {},
+      "mode": "astro",
+      "rv_file": false,
+      "rv_or_sb1_assessed": false,
+      "sb1_period": null,
+      "sb1_eccentricity": null,
+      "period_days": 93.38503856156628,
+      "period_error_days": 0.08318152003309112,
+      "ess": 3014.4120615067923,
+      "posterior_sha256": "7be01f9a112422f4382a63c71539c31168ffc8b728cd36e126720edeaa29e9b2",
+      "stellar_inputs": {
+        "parallax_error": 0.034039076,
+        "parallax": 4.116379510627997,
+        "phot_g_mean_mag": 10.823826,
+        "bp_rp": 0.8270073,
+        "ag_gspphot": 0.1173,
+        "ebpminrp_gspphot": 0.0585,
+        "logg_gspphot": 4.1516
+      },
+      "vizier_matches": [
+        "tmass",
+        "allwise"
+      ],
+      "vizier_errors": {},
+      "n_neighbors": 1,
+      "blend_risk": "LOW",
+      "overall_status": "PASS",
+      "n_pass": 10,
+      "n_warn": 0,
+      "n_fail": 0,
+      "checks": {
+        "scan_law_alias": "PASS",
+        "scan_angle_psf": "PASS",
+        "oos_cv": "PASS",
+        "residual_diagnostics": "PASS",
+        "dark_companion_exclusion": "PASS",
+        "neighbor_and_nss": "PASS",
+        "loto_and_posterior": "PASS",
+        "multiwavelength_sed_var": "PASS",
+        "rv_astro_consistency": "PASS",
+        "cmd_and_degeneracy": "PASS"
+      },
+      "earlier_checks_with_issues": [],
+      "extended_checks": [
+        {
+          "name": "rv_astro_consistency",
+          "label": "RV & SB1 Orbit Consistency",
+          "status": "PASS",
+          "value": "N/A",
+          "threshold": "|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+          "detail": "Astrometry-only orbit; no RV or SB1 cross-check available",
+          "metrics": {}
+        },
+        {
+          "name": "cmd_and_degeneracy",
+          "label": "CMD Binary-Lift & Parallax Degeneracy",
+          "status": "PASS",
+          "value": 0.58,
+          "threshold": "|corr| <= 0.85, sig_plx_ratio <= 5x, no 1yr degen",
+          "detail": "dM_G=-0.62 mag; |corr(plx,a0)|=0.60; sig_plx_ratio=0.58x",
+          "metrics": {
+            "cmd_delta_mg": -0.618,
+            "cmd_bp_rp0": 0.769,
+            "cmd_mg0": 3.779,
+            "corr_plx_a0": 0.6019,
+            "plx_err_ratio": 0.581,
+            "one_year_frac": 0.7443
+          }
+        }
+      ],
+      "rv_followup": {
+        "date_utc": "2026-12-12",
+        "endpoint": "https://gea.esac.esa.int/data-server/data",
+        "retrieval_type": "EPOCH_PARAMETERS_RVS_SINGLE",
+        "timeout_seconds": 75,
+        "retries": 0,
+        "manifest_rv_nb_transits": 32,
+        "status": "retrieval_failed",
+        "http_status": 500,
+        "error": "Gaia DR4 DataLink EPOCH_PARAMETERS_RVS_SINGLE (1 source(s)) failed with HTTP 500: 500"
+      }
+    },
+    "2106590508461039232": {
+      "posterior_method": "marginalized_student_t_is",
+      "previous_status": "FAIL",
+      "changed_original_checks": {},
+      "mode": "triple",
+      "rv_file": true,
+      "rv_or_sb1_assessed": false,
+      "sb1_period": null,
+      "sb1_eccentricity": null,
+      "period_days": 303.1900814734491,
+      "period_error_days": 0.8638437333896595,
+      "ess": 691.7133571550013,
+      "posterior_sha256": "32636f5f0ef4e7640837634c22c7052f50e8417a09f5e09b351f78ef7d0e35a9",
+      "stellar_inputs": {
+        "parallax_error": 0.03387153,
+        "parallax": 4.089561564473529,
+        "phot_g_mean_mag": 10.882179,
+        "bp_rp": 0.67230034,
+        "ag_gspphot": 0.0581,
+        "ebpminrp_gspphot": 0.0292,
+        "logg_gspphot": 4.3246
+      },
+      "vizier_matches": [
+        "tmass",
+        "allwise",
+        "lamost"
+      ],
+      "vizier_errors": {},
+      "n_neighbors": 3,
+      "blend_risk": "LOW",
+      "overall_status": "FAIL",
+      "n_pass": 9,
+      "n_warn": 0,
+      "n_fail": 1,
+      "checks": {
+        "scan_law_alias": "PASS",
+        "scan_angle_psf": "PASS",
+        "oos_cv": "PASS",
+        "residual_diagnostics": "FAIL",
+        "dark_companion_exclusion": "PASS",
+        "neighbor_and_nss": "PASS",
+        "loto_and_posterior": "PASS",
+        "multiwavelength_sed_var": "PASS",
+        "rv_astro_consistency": "PASS",
+        "cmd_and_degeneracy": "PASS"
+      },
+      "earlier_checks_with_issues": [
+        {
+          "name": "residual_diagnostics",
+          "label": "Residual Normality & Autocorrelation",
+          "status": "FAIL",
+          "value": 1.285,
+          "threshold": "1.30 <= DW <= 2.75, lag1 <= 0.35",
+          "detail": "DW=1.28, lag1=+0.33, Shapiro p=0.597, kurt=-0.58",
+          "metrics": {
+            "durbin_watson": 1.2847,
+            "lag1_autocorr": 0.327,
+            "shapiro_p": 0.59676,
+            "excess_kurtosis": -0.5777
+          }
+        }
+      ],
+      "extended_checks": [
+        {
+          "name": "rv_astro_consistency",
+          "label": "RV & SB1 Orbit Consistency",
+          "status": "PASS",
+          "value": "N/A",
+          "threshold": "|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+          "detail": "Astrometry-only orbit; no RV or SB1 cross-check available",
+          "metrics": {}
+        },
+        {
+          "name": "cmd_and_degeneracy",
+          "label": "CMD Binary-Lift & Parallax Degeneracy",
+          "status": "PASS",
+          "value": 0.34,
+          "threshold": "|corr| <= 0.85, sig_plx_ratio <= 5x, no 1yr degen",
+          "detail": "dM_G=+0.02 mag; |corr(plx,a0)|=0.15; sig_plx_ratio=0.34x",
+          "metrics": {
+            "cmd_delta_mg": 0.024,
+            "cmd_bp_rp0": 0.643,
+            "cmd_mg0": 3.882,
+            "corr_plx_a0": 0.1484,
+            "plx_err_ratio": 0.342,
+            "one_year_frac": 0.1699
+          }
+        }
+      ]
+    },
+    "4003416983143535104": {
+      "posterior_method": "goodman_weare_mcmc",
+      "previous_status": "PASS",
+      "changed_original_checks": {},
+      "mode": "joint",
+      "rv_file": true,
+      "rv_or_sb1_assessed": true,
+      "sb1_period": null,
+      "sb1_eccentricity": null,
+      "period_days": 631.5869027590667,
+      "period_error_days": 0.9638803862253943,
+      "ess": 75.8240023354293,
+      "posterior_sha256": "ed92973454bf041593cade44d413ab4a4df86ce5c1793d4a669cf042b0f541e7",
+      "stellar_inputs": {
+        "parallax_error": 0.13367812,
+        "parallax": 3.796483131827739,
+        "phot_g_mean_mag": 7.164663,
+        "bp_rp": 1.1126661,
+        "ag_gspphot": 0.0001,
+        "ebpminrp_gspphot": 0.0,
+        "logg_gspphot": 2.4587
+      },
+      "vizier_matches": [
+        "tmass",
+        "allwise"
+      ],
+      "vizier_errors": {},
+      "n_neighbors": 0,
+      "blend_risk": "NONE",
+      "overall_status": "PASS",
+      "n_pass": 10,
+      "n_warn": 0,
+      "n_fail": 0,
+      "checks": {
+        "scan_law_alias": "PASS",
+        "scan_angle_psf": "PASS",
+        "oos_cv": "PASS",
+        "residual_diagnostics": "PASS",
+        "dark_companion_exclusion": "PASS",
+        "neighbor_and_nss": "PASS",
+        "loto_and_posterior": "PASS",
+        "multiwavelength_sed_var": "PASS",
+        "rv_astro_consistency": "PASS",
+        "cmd_and_degeneracy": "PASS"
+      },
+      "earlier_checks_with_issues": [],
+      "extended_checks": [
+        {
+          "name": "rv_astro_consistency",
+          "label": "RV & SB1 Orbit Consistency",
+          "status": "PASS",
+          "value": 0.158,
+          "threshold": "|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+          "detail": "RV(n=28) dBIC=+70.9, rms/K1=0.16",
+          "metrics": {
+            "rv_dbic_vs_const": 70.9,
+            "rv_rms_over_k1": 0.158,
+            "n_rv": 28
+          }
+        },
+        {
+          "name": "cmd_and_degeneracy",
+          "label": "CMD Binary-Lift & Parallax Degeneracy",
+          "status": "PASS",
+          "value": 0.14,
+          "threshold": "|corr| <= 0.85, sig_plx_ratio <= 5x, no 1yr degen",
+          "detail": "|corr(plx,a0)|=0.21; sig_plx_ratio=0.14x",
+          "metrics": {
+            "corr_plx_a0": 0.2088,
+            "plx_err_ratio": 0.14,
+            "one_year_frac": 0.7292
+          }
+        }
+      ]
+    },
+    "4520630207806279168": {
+      "posterior_method": "goodman_weare_mcmc",
+      "previous_status": "WARN",
+      "changed_original_checks": {},
+      "mode": "joint",
+      "rv_file": true,
+      "rv_or_sb1_assessed": true,
+      "sb1_period": null,
+      "sb1_eccentricity": null,
+      "period_days": 137.31197016216797,
+      "period_error_days": 0.02549076678697401,
+      "ess": 82.46697283955834,
+      "posterior_sha256": "e6f8e99db41ee1917b896349ac9d9ba04c1f517944e98e1d843b75b4536370a2",
+      "stellar_inputs": {
+        "parallax_error": 0.038873196,
+        "parallax": 3.0911175408627627,
+        "phot_g_mean_mag": 7.6941924,
+        "bp_rp": 1.5605001,
+        "ag_gspphot": 0.5827,
+        "ebpminrp_gspphot": 0.2865,
+        "logg_gspphot": 2.1344
+      },
+      "vizier_matches": [
+        "tmass",
+        "allwise"
+      ],
+      "vizier_errors": {},
+      "n_neighbors": 1,
+      "blend_risk": "MODERATE",
+      "overall_status": "WARN",
+      "n_pass": 8,
+      "n_warn": 2,
+      "n_fail": 0,
+      "checks": {
+        "scan_law_alias": "PASS",
+        "scan_angle_psf": "PASS",
+        "oos_cv": "PASS",
+        "residual_diagnostics": "WARN",
+        "dark_companion_exclusion": "PASS",
+        "neighbor_and_nss": "WARN",
+        "loto_and_posterior": "PASS",
+        "multiwavelength_sed_var": "PASS",
+        "rv_astro_consistency": "PASS",
+        "cmd_and_degeneracy": "PASS"
+      },
+      "earlier_checks_with_issues": [
+        {
+          "name": "residual_diagnostics",
+          "label": "Residual Normality & Autocorrelation",
+          "status": "WARN",
+          "value": 2.247,
+          "threshold": "1.30 <= DW <= 2.75, lag1 <= 0.35",
+          "detail": "DW=2.25, lag1=-0.13, Shapiro p=0.003, kurt=+1.92",
+          "metrics": {
+            "durbin_watson": 2.2472,
+            "lag1_autocorr": -0.1307,
+            "shapiro_p": 0.00337,
+            "excess_kurtosis": 1.9163
+          }
+        },
+        {
+          "name": "neighbor_and_nss",
+          "label": "Gaia Neighbor Blend & NSS Status",
+          "status": "WARN",
+          "value": "MODERATE",
+          "threshold": "No neighbor <2\" (dG<4) or <1\"",
+          "detail": "1 neighbor(s) <10\" (nearest 1.99\", dG=+6.18, risk=MODERATE); NSS=UNMODELED",
+          "metrics": {
+            "blend_risk": "MODERATE",
+            "publication_status": "UNMODELED",
+            "n_neighbors": 1,
+            "nearest_sep_arcsec": 1.9866,
+            "nearest_delta_g": 6.1815
+          }
+        }
+      ],
+      "extended_checks": [
+        {
+          "name": "rv_astro_consistency",
+          "label": "RV & SB1 Orbit Consistency",
+          "status": "PASS",
+          "value": 0.033,
+          "threshold": "|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+          "detail": "RV(n=80) dBIC=+446.3, rms/K1=0.03",
+          "metrics": {
+            "rv_dbic_vs_const": 446.3,
+            "rv_rms_over_k1": 0.0332,
+            "n_rv": 80
+          }
+        },
+        {
+          "name": "cmd_and_degeneracy",
+          "label": "CMD Binary-Lift & Parallax Degeneracy",
+          "status": "PASS",
+          "value": 0.31,
+          "threshold": "|corr| <= 0.85, sig_plx_ratio <= 5x, no 1yr degen",
+          "detail": "|corr(plx,a0)|=0.13; sig_plx_ratio=0.31x",
+          "metrics": {
+            "corr_plx_a0": 0.127,
+            "plx_err_ratio": 0.311,
+            "one_year_frac": 0.6241
+          }
+        }
+      ]
+    },
+    "4806196806567227008": {
+      "posterior_method": "goodman_weare_mcmc",
+      "previous_status": "PASS",
+      "changed_original_checks": {},
+      "mode": "joint",
+      "rv_file": true,
+      "rv_or_sb1_assessed": true,
+      "sb1_period": null,
+      "sb1_eccentricity": null,
+      "period_days": 2665.883741626055,
+      "period_error_days": 241.27787122818842,
+      "ess": 74.69716628222756,
+      "posterior_sha256": "5f2557a3508f7d7519e807dcefdb147d807db90afe165c68bdc182e3372738c3",
+      "stellar_inputs": {
+        "parallax_error": 0.019332573,
+        "parallax": 5.419090040621536,
+        "phot_g_mean_mag": 12.179084,
+        "bp_rp": 1.1677732,
+        "ag_gspphot": 0.3754,
+        "ebpminrp_gspphot": 0.1863,
+        "logg_gspphot": 4.49
+      },
+      "vizier_matches": [
+        "tmass",
+        "allwise"
+      ],
+      "vizier_errors": {},
+      "n_neighbors": 0,
+      "blend_risk": "NONE",
+      "overall_status": "PASS",
+      "n_pass": 10,
+      "n_warn": 0,
+      "n_fail": 0,
+      "checks": {
+        "scan_law_alias": "PASS",
+        "scan_angle_psf": "PASS",
+        "oos_cv": "PASS",
+        "residual_diagnostics": "PASS",
+        "dark_companion_exclusion": "PASS",
+        "neighbor_and_nss": "PASS",
+        "loto_and_posterior": "PASS",
+        "multiwavelength_sed_var": "PASS",
+        "rv_astro_consistency": "PASS",
+        "cmd_and_degeneracy": "PASS"
+      },
+      "earlier_checks_with_issues": [],
+      "extended_checks": [
+        {
+          "name": "rv_astro_consistency",
+          "label": "RV & SB1 Orbit Consistency",
+          "status": "PASS",
+          "value": 0.262,
+          "threshold": "|de| <= 0.35, dP/P <= 15%, rv_dBIC >= 0",
+          "detail": "RV(n=40) dBIC=+35.8, rms/K1=0.26",
+          "metrics": {
+            "rv_dbic_vs_const": 35.8,
+            "rv_rms_over_k1": 0.2617,
+            "n_rv": 40
+          }
+        },
+        {
+          "name": "cmd_and_degeneracy",
+          "label": "CMD Binary-Lift & Parallax Degeneracy",
+          "status": "PASS",
+          "value": 0.3,
+          "threshold": "|corr| <= 0.85, sig_plx_ratio <= 5x, no 1yr degen",
+          "detail": "dM_G=+0.11 mag; |corr(plx,a0)|=0.06; sig_plx_ratio=0.30x",
+          "metrics": {
+            "cmd_delta_mg": 0.11,
+            "cmd_bp_rp0": 0.981,
+            "cmd_mg0": 5.473,
+            "corr_plx_a0": 0.0585,
+            "plx_err_ratio": 0.303,
+            "one_year_frac": 6.2988
+          }
+        }
+      ]
+    }
+  }
+}

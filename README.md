@@ -40,7 +40,9 @@ git config core.hooksPath .githooks
 
 Run `./scripts/task check` to execute `lint`, the full test suite (including integration tests when `data/raw/` is populated), and `web:build`.
 
-## Discovery search record
+## Discovery search records
+
+The [12 December run](results/run-2026-12-12/README.md) produced no new fits because epoch downloads failed. It preserves a 33-target retry queue, six new metadata selections, broader prior-catalog checks and a ten-check reassessment of the earlier candidates.
 
 The [11 December search report](results/search-2026-12-11.md) records 17 newly screened targets, seven screening passes, and two leads without a prior orbit found in the checked catalogs. It includes verification results, prior-catalog matches, input hashes, and diagnostic plots. The leads remain unconfirmed.
 
