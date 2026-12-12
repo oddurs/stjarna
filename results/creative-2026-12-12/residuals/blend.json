@@ -1,0 +1,18 @@
+{
+  "exclude_bit56": {
+    "n": 21,
+    "blind_days": 93.92261173790307,
+    "blind_dbic": 37.73192121588564,
+    "refit_from_blind_days": 93.92400129552823,
+    "refit_from_94_days": 93.92400126490118,
+    "bic_blind_minus_94": -8.305391929752659e-10
+  },
+  "exclude_both": {
+    "n": 20,
+    "blind_days": 8.044321931066253,
+    "blind_dbic": 25.155641120336647,
+    "refit_from_blind_days": 8.044325012707342,
+    "refit_from_94_days": 93.63987450544934,
+    "bic_blind_minus_94": 0.17454954814898826
+  }
+}

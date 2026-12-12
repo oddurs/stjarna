@@ -1,0 +1,58 @@
+[
+  {
+    "source_id": "1741667001544338176",
+    "ra": 325.1633313193324,
+    "dec": 10.064162081235121,
+    "period": 93.38503856156628,
+    "tp": 6.513958242160291,
+    "url": "https://irsa.ipac.caltech.edu/cgi-bin/Gator/nph-query?catalog=neowiser_p1bs_psd&spatial=cone&objstr=325.1633313193324+10.064162081235121&radius=3&radunits=arcsec&outfmt=1&selcols=ra%2Cdec%2Cmjd%2Cw1mpro%2Cw1sigmpro%2Cw2mpro%2Cw2sigmpro%2Cqual_frame%2Ccc_flags%2Cph_qual%2Cqi_fact%2Csaa_sep%2Cmoon_masked%2Cw1rchi2%2Cw2rchi2%2Cnb%2Cna%2Cscan_id%2Cframe_num",
+    "utc": "2026-12-12T12:59:04+00:00",
+    "sha256": "01b1dc11d5a1fb3a56194a2d4effcea6a791532fbf1cf727c7ecc5168a2276b3",
+    "eccentricity": 0.6768123786800302,
+    "period_error": 0.08318152003309112,
+    "fit_sha256": "7ac4f75a0d6a3f07086008db3dbb4b960d9cf5785d6f8074f7e4a716f8dd4e2f",
+    "measurement_sha256": "bdeea9a58360d428102d98696b6b63fdda0f2e3b4e0541783009f32bb0568008"
+  },
+  {
+    "source_id": "4806196806567227008",
+    "ra": 82.90046189787604,
+    "dec": -42.230323687309415,
+    "period": 2665.883741626055,
+    "tp": 932.7280993963114,
+    "url": "https://irsa.ipac.caltech.edu/cgi-bin/Gator/nph-query?catalog=neowiser_p1bs_psd&spatial=cone&objstr=82.90046189787604+-42.230323687309415&radius=3&radunits=arcsec&outfmt=1&selcols=ra%2Cdec%2Cmjd%2Cw1mpro%2Cw1sigmpro%2Cw2mpro%2Cw2sigmpro%2Cqual_frame%2Ccc_flags%2Cph_qual%2Cqi_fact%2Csaa_sep%2Cmoon_masked%2Cw1rchi2%2Cw2rchi2%2Cnb%2Cna%2Cscan_id%2Cframe_num",
+    "utc": "2026-12-12T12:59:09+00:00",
+    "sha256": "e0950643b32b6486da527148926db2183e64b71c980fa2fd9c14f92fdcf3016d",
+    "eccentricity": 0.8594603252484541,
+    "period_error": 241.27787122818842,
+    "fit_sha256": "ac029592e414e11f25984c5c3ef183b4ade15a82854c07808d625aafff992d47",
+    "measurement_sha256": "5d89bd2405b1672d83fc0a0189b8f18cfcb93105cc97a02a5b2a6fee17d54bb6"
+  },
+  {
+    "source_id": "5406865785567348480",
+    "ra": 151.2582271542894,
+    "dec": -50.035076830665766,
+    "period": 529.8549776914211,
+    "tp": 439.0119795684568,
+    "url": "https://irsa.ipac.caltech.edu/cgi-bin/Gator/nph-query?catalog=neowiser_p1bs_psd&spatial=cone&objstr=151.2582271542894+-50.035076830665766&radius=3&radunits=arcsec&outfmt=1&selcols=ra%2Cdec%2Cmjd%2Cw1mpro%2Cw1sigmpro%2Cw2mpro%2Cw2sigmpro%2Cqual_frame%2Ccc_flags%2Cph_qual%2Cqi_fact%2Csaa_sep%2Cmoon_masked%2Cw1rchi2%2Cw2rchi2%2Cnb%2Cna%2Cscan_id%2Cframe_num",
+    "utc": "2026-12-12T12:59:15+00:00",
+    "sha256": "3d814d083e849eb5c39190b8789a276326d715f32fd224506c87aa54275267c0",
+    "eccentricity": 0.9781736512352093,
+    "period_error": 0.6029810727928575,
+    "fit_sha256": "fd908923f8fefa55b322c8b5819c2cedd56e2db9ea6e7cb61e7bb2069b5517a8",
+    "measurement_sha256": "a619b87c873a02bfc65eee9d0a31aa2bea01235119d1d07514dfdd6a9bcb8f3f"
+  },
+  {
+    "source_id": "5409048316153889792",
+    "ra": 145.55326458335554,
+    "dec": -49.70599139069163,
+    "period": 215.11896997158414,
+    "tp": 134.78677909756462,
+    "url": "https://irsa.ipac.caltech.edu/cgi-bin/Gator/nph-query?catalog=neowiser_p1bs_psd&spatial=cone&objstr=145.55326458335554+-49.70599139069163&radius=3&radunits=arcsec&outfmt=1&selcols=ra%2Cdec%2Cmjd%2Cw1mpro%2Cw1sigmpro%2Cw2mpro%2Cw2sigmpro%2Cqual_frame%2Ccc_flags%2Cph_qual%2Cqi_fact%2Csaa_sep%2Cmoon_masked%2Cw1rchi2%2Cw2rchi2%2Cnb%2Cna%2Cscan_id%2Cframe_num",
+    "utc": "2026-12-12T12:59:19+00:00",
+    "sha256": "da3eb1e9a3671baf65877a784546e7aba17efb2663e2563456cbe34f9697b7c0",
+    "eccentricity": 0.936259343527027,
+    "period_error": 0.11320403668627242,
+    "fit_sha256": "d08a5dc3dea1b7e4d71fa6f9c588fbba7764329e7a014b9f49f4b95dda7363a5",
+    "measurement_sha256": "2ef04cec2eaff2e333a4fc72b8963765bc256a717b3456c11845dae9b1e221cd"
+  }
+]
