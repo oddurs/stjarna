@@ -1,0 +1,2636 @@
+{
+  "aliases": {
+    "utc": "2026-12-12T13:01:33.390778+00:00",
+    "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+    "adql": "SELECT b.main_id,i.id FROM basic AS b JOIN ident AS i ON b.oid=i.oidref WHERE b.main_id IN ('TYC 3143-2169-1','HD 174983')",
+    "rows": [
+      {
+        "main_id": "HD 174983",
+        "id": "TIC 377729474"
+      },
+      {
+        "main_id": "HD 174983",
+        "id": "AP J18512773+4024092"
+      },
+      {
+        "main_id": "HD 174983",
+        "id": "HIP 92539"
+      },
+      {
+        "main_id": "HD 174983",
+        "id": "Gaia DR3 2103564828559484544"
+      },
+      {
+        "main_id": "HD 174983",
+        "id": "AG+40 1739"
+      },
+      {
+        "main_id": "HD 174983",
+        "id": "BD+40  3505"
+      },
+      {
+        "main_id": "HD 174983",
+        "id": "GSC 03123-00309"
+      },
+      {
+        "main_id": "HD 174983",
+        "id": "HD 174983"
+      },
+      {
+        "main_id": "HD 174983",
+        "id": "HIC  92539"
+      },
+      {
+        "main_id": "HD 174983",
+        "id": "PPM  57563"
+      },
+      {
+        "main_id": "HD 174983",
+        "id": "SAO  47861"
+      },
+      {
+        "main_id": "HD 174983",
+        "id": "TD1 23407"
+      },
+      {
+        "main_id": "HD 174983",
+        "id": "TYC 3123-309-1"
+      },
+      {
+        "main_id": "HD 174983",
+        "id": "2MASS J18512773+4024092"
+      },
+      {
+        "main_id": "HD 174983",
+        "id": "Gaia DR1 2103564824259605888"
+      },
+      {
+        "main_id": "HD 174983",
+        "id": "Gaia DR2 2103564828559484544"
+      },
+      {
+        "main_id": "TYC 3143-2169-1",
+        "id": "TIC 271264793"
+      },
+      {
+        "main_id": "TYC 3143-2169-1",
+        "id": "Gaia DR3 2077494755035436416"
+      },
+      {
+        "main_id": "TYC 3143-2169-1",
+        "id": "GSC 03143-02169"
+      },
+      {
+        "main_id": "TYC 3143-2169-1",
+        "id": "TYC 3143-2169-1"
+      },
+      {
+        "main_id": "TYC 3143-2169-1",
+        "id": "2MASS J19392264+4205424"
+      },
+      {
+        "main_id": "TYC 3143-2169-1",
+        "id": "Gaia DR1 2077494750732658560"
+      },
+      {
+        "main_id": "TYC 3143-2169-1",
+        "id": "Gaia DR2 2077494755035436416"
+      }
+    ],
+    "sha256": "b58112a5fcf57c5dc4bd8dd98c8418cd1bcb5a19c5051c1096e745316b855bb4"
+  },
+  "all_source_rvs": {
+    "utc": "2026-12-12T12:59:30.906654+00:00",
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "adql": "SELECT source_id, rv_assumed_sb2,fraction_double_lined,rv_nb_transits,rv_nb_deblended_transits,rv_amplitude_robust,rv_std_dev_robust,vbroad,scan_angle_signal_significance FROM gaiadr4.all_source_rvs WHERE source_id IN (180245178822473344,211963306146865792,236674348946904192,843829411442724864,969777128375386496,997092948579595008,1293857493467063168,1864682733293254016,1949386600828819968,1977099276019785984,1980105753132084480,2015354309202181760,2072289667014545792,2077494755035436416,2085303692775557120,2103564828559484544,2259369440143024128,2282249624284239232,2923950964174723584,2946055236704251520,3060709457389900160,3099085814815953792,3316078695157768448,3552871134222794880,4478420918484111360,4632931233072288896,4702006058222771072,4883510895115548928,5033362304072191872,5218112727494813952,5257513176953227648,5308601194447335296,5518145394599285248,6071009669625828224,6569742852554137088)",
+    "rows": [
+      {
+        "source_id": "1980105753132084480",
+        "rv_assumed_sb2": "false",
+        "fraction_double_lined": "0.0",
+        "rv_nb_transits": "31",
+        "rv_nb_deblended_transits": "15",
+        "rv_amplitude_robust": "380.81644",
+        "rv_std_dev_robust": "94.73329",
+        "vbroad": "",
+        "scan_angle_signal_significance": "1.3668672"
+      },
+      {
+        "source_id": "1977099276019785984",
+        "rv_assumed_sb2": "false",
+        "fraction_double_lined": "0.0",
+        "rv_nb_transits": "34",
+        "rv_nb_deblended_transits": "2",
+        "rv_amplitude_robust": "76.38481",
+        "rv_std_dev_robust": "21.189936",
+        "vbroad": "99.66476",
+        "scan_angle_signal_significance": "0.57157516"
+      },
+      {
+        "source_id": "4883510895115548928",
+        "rv_assumed_sb2": "false",
+        "fraction_double_lined": "0.0",
+        "rv_nb_transits": "48",
+        "rv_nb_deblended_transits": "3",
+        "rv_amplitude_robust": "55.08542",
+        "rv_std_dev_robust": "13.039951",
+        "vbroad": "47.04255",
+        "scan_angle_signal_significance": "0.90427595"
+      },
+      {
+        "source_id": "5257513176953227648",
+        "rv_assumed_sb2": "false",
+        "fraction_double_lined": "0.018867925",
+        "rv_nb_transits": "52",
+        "rv_nb_deblended_transits": "0",
+        "rv_amplitude_robust": "37.10824",
+        "rv_std_dev_robust": "10.083593",
+        "vbroad": "7.84456",
+        "scan_angle_signal_significance": "0.9824337"
+      },
+      {
+        "source_id": "2077494755035436416",
+        "rv_assumed_sb2": "false",
+        "fraction_double_lined": "0.0",
+        "rv_nb_transits": "27",
+        "rv_nb_deblended_transits": "6",
+        "rv_amplitude_robust": "55.170273",
+        "rv_std_dev_robust": "12.279074",
+        "vbroad": "23.67264",
+        "scan_angle_signal_significance": "1.5507894"
+      },
+      {
+        "source_id": "6071009669625828224",
+        "rv_assumed_sb2": "false",
+        "fraction_double_lined": "0.0",
+        "rv_nb_transits": "31",
+        "rv_nb_deblended_transits": "8",
+        "rv_amplitude_robust": "108.42615",
+        "rv_std_dev_robust": "29.608232",
+        "vbroad": "57.805637",
+        "scan_angle_signal_significance": "0.90156734"
+      },
+      {
+        "source_id": "6569742852554137088",
+        "rv_assumed_sb2": "false",
+        "fraction_double_lined": "0.0",
+        "rv_nb_transits": "48",
+        "rv_nb_deblended_transits": "4",
+        "rv_amplitude_robust": "85.19925",
+        "rv_std_dev_robust": "26.735868",
+        "vbroad": "36.27073",
+        "scan_angle_signal_significance": "3.542981"
+      },
+      {
+        "source_id": "4478420918484111360",
+        "rv_assumed_sb2": "false",
+        "fraction_double_lined": "0.0",
+        "rv_nb_transits": "45",
+        "rv_nb_deblended_transits": "0",
+        "rv_amplitude_robust": "48.878895",
+        "rv_std_dev_robust": "14.373936",
+        "vbroad": "9.877142",
+        "scan_angle_signal_significance": "3.6120584"
+      },
+      {
+        "source_id": "3060709457389900160",
+        "rv_assumed_sb2": "false",
+        "fraction_double_lined": "0.0",
+        "rv_nb_transits": "20",
+        "rv_nb_deblended_transits": "7",
+        "rv_amplitude_robust": "94.023476",
+        "rv_std_dev_robust": "25.117077",
+        "vbroad": "177.80406",
+        "scan_angle_signal_significance": "0.8343938"
+      },
+      {
+        "source_id": "2923950964174723584",
+        "rv_assumed_sb2": "false",
+        "fraction_double_lined": "0.0",
+        "rv_nb_transits": "86",
+        "rv_nb_deblended_transits": "0",
+        "rv_amplitude_robust": "54.59618",
+        "rv_std_dev_robust": "20.065405",
+        "vbroad": "11.070007",
+        "scan_angle_signal_significance": "1.0504624"
+      },
+      {
+        "source_id": "3552871134222794880",
+        "rv_assumed_sb2": "false",
+        "fraction_double_lined": "0.0",
+        "rv_nb_transits": "72",
+        "rv_nb_deblended_transits": "3",
+        "rv_amplitude_robust": "163.19983",
+        "rv_std_dev_robust": "21.309326",
+        "vbroad": "",
+        "scan_angle_signal_significance": "1.2734115"
+      },
+      {
+        "source_id": "4702006058222771072",
+        "rv_assumed_sb2": "false",
+        "fraction_double_lined": "0.0",
+        "rv_nb_transits": "47",
+        "rv_nb_deblended_transits": "1",
+        "rv_amplitude_robust": "84.4008",
+        "rv_std_dev_robust": "14.317353",
+        "vbroad": "22.57131",
+        "scan_angle_signal_significance": "1.8316481"
+      },
+      {
+        "source_id": "2259369440143024128",
+        "rv_assumed_sb2": "false",
+        "fraction_double_lined": "0.0",
+        "rv_nb_transits": "31",
+        "rv_nb_deblended_transits": "4",
+        "rv_amplitude_robust": "136.34929",
+        "rv_std_dev_robust": "35.73001",
+        "vbroad": "",
+        "scan_angle_signal_significance": "1.3090329"
+      },
+      {
+        "source_id": "1293857493467063168",
+        "rv_assumed_sb2": "false",
+        "fraction_double_lined": "0.0",
+        "rv_nb_transits": "52",
+        "rv_nb_deblended_transits": "8",
+        "rv_amplitude_robust": "68.61709",
+        "rv_std_dev_robust": "20.11283",
+        "vbroad": "11.606948",
+        "scan_angle_signal_significance": "2.3867269"
+      },
+      {
+        "source_id": "843829411442724864",
+        "rv_assumed_sb2": "false",
+        "fraction_double_lined": "0.0",
+        "rv_nb_transits": "64",
+        "rv_nb_deblended_transits": "0",
+        "rv_amplitude_robust": "101.538605",
+        "rv_std_dev_robust": "39.02423",
+        "vbroad": "6.026261",
+        "scan_angle_signal_significance": "3.9824727"
+      },
+      {
+        "source_id": "2015354309202181760",
+        "rv_assumed_sb2": "false",
+        "fraction_double_lined": "0.0",
+        "rv_nb_transits": "39",
+        "rv_nb_deblended_transits": "8",
+        "rv_amplitude_robust": "243.35062",
+        "rv_std_dev_robust": "41.945484",
+        "vbroad": "188.52258",
+        "scan_angle_signal_significance": "1.3305415"
+      },
+      {
+        "source_id": "5218112727494813952",
+        "rv_assumed_sb2": "false",
+        "fraction_double_lined": "0.0",
+        "rv_nb_transits": "31",
+        "rv_nb_deblended_transits": "5",
+        "rv_amplitude_robust": "66.80794",
+        "rv_std_dev_robust": "23.16291",
+        "vbroad": "21.614151",
+        "scan_angle_signal_significance": "1.4921318"
+      },
+      {
+        "source_id": "4632931233072288896",
+        "rv_assumed_sb2": "false",
+        "fraction_double_lined": "0.0",
+        "rv_nb_transits": "45",
+        "rv_nb_deblended_transits": "6",
+        "rv_amplitude_robust": "40.887604",
+        "rv_std_dev_robust": "11.175984",
+        "vbroad": "60.31062",
+        "scan_angle_signal_significance": "0.64133435"
+      },
+      {
+        "source_id": "2103564828559484544",
+        "rv_assumed_sb2": "false",
+        "fraction_double_lined": "0.0",
+        "rv_nb_transits": "26",
+        "rv_nb_deblended_transits": "2",
+        "rv_amplitude_robust": "12.501099",
+        "rv_std_dev_robust": "3.6298525",
+        "vbroad": "50.07236",
+        "scan_angle_signal_significance": "0.8817175"
+      },
+      {
+        "source_id": "1864682733293254016",
+        "rv_assumed_sb2": "false",
+        "fraction_double_lined": "0.0",
+        "rv_nb_transits": "76",
+        "rv_nb_deblended_transits": "19",
+        "rv_amplitude_robust": "89.40751",
+        "rv_std_dev_robust": "21.165956",
+        "vbroad": "",
+        "scan_angle_signal_significance": "1.0748371"
+      },
+      {
+        "source_id": "211963306146865792",
+        "rv_assumed_sb2": "false",
+        "fraction_double_lined": "0.0",
+        "rv_nb_transits": "36",
+        "rv_nb_deblended_transits": "16",
+        "rv_amplitude_robust": "395.9498",
+        "rv_std_dev_robust": "69.71134",
+        "vbroad": "",
+        "scan_angle_signal_significance": "0.28729597"
+      },
+      {
+        "source_id": "2072289667014545792",
+        "rv_assumed_sb2": "false",
+        "fraction_double_lined": "0.0",
+        "rv_nb_transits": "32",
+        "rv_nb_deblended_transits": "10",
+        "rv_amplitude_robust": "408.4041",
+        "rv_std_dev_robust": "96.68479",
+        "vbroad": "",
+        "scan_angle_signal_significance": "3.0382175"
+      },
+      {
+        "source_id": "5518145394599285248",
+        "rv_assumed_sb2": "false",
+        "fraction_double_lined": "0.0",
+        "rv_nb_transits": "21",
+        "rv_nb_deblended_transits": "2",
+        "rv_amplitude_robust": "93.15387",
+        "rv_std_dev_robust": "31.42268",
+        "vbroad": "11.046494",
+        "scan_angle_signal_significance": "2.424057"
+      },
+      {
+        "source_id": "997092948579595008",
+        "rv_assumed_sb2": "false",
+        "fraction_double_lined": "0.0",
+        "rv_nb_transits": "32",
+        "rv_nb_deblended_transits": "5",
+        "rv_amplitude_robust": "38.602676",
+        "rv_std_dev_robust": "8.924474",
+        "vbroad": "15.387776",
+        "scan_angle_signal_significance": "0.1891663"
+      },
+      {
+        "source_id": "236674348946904192",
+        "rv_assumed_sb2": "false",
+        "fraction_double_lined": "0.0",
+        "rv_nb_transits": "14",
+        "rv_nb_deblended_transits": "1",
+        "rv_amplitude_robust": "46.919937",
+        "rv_std_dev_robust": "15.661858",
+        "vbroad": "10.429134",
+        "scan_angle_signal_significance": "1.4488368"
+      },
+      {
+        "source_id": "3316078695157768448",
+        "rv_assumed_sb2": "false",
+        "fraction_double_lined": "0.0",
+        "rv_nb_transits": "36",
+        "rv_nb_deblended_transits": "0",
+        "rv_amplitude_robust": "49.15444",
+        "rv_std_dev_robust": "15.559325",
+        "vbroad": "7.599686",
+        "scan_angle_signal_significance": "0.69884837"
+      },
+      {
+        "source_id": "969777128375386496",
+        "rv_assumed_sb2": "false",
+        "fraction_double_lined": "0.0",
+        "rv_nb_transits": "26",
+        "rv_nb_deblended_transits": "0",
+        "rv_amplitude_robust": "57.149303",
+        "rv_std_dev_robust": "18.537754",
+        "vbroad": "16.239435",
+        "scan_angle_signal_significance": "5.4872494"
+      },
+      {
+        "source_id": "5033362304072191872",
+        "rv_assumed_sb2": "false",
+        "fraction_double_lined": "0.0",
+        "rv_nb_transits": "65",
+        "rv_nb_deblended_transits": "6",
+        "rv_amplitude_robust": "212.24054",
+        "rv_std_dev_robust": "23.522623",
+        "vbroad": "",
+        "scan_angle_signal_significance": "0.7397796"
+      },
+      {
+        "source_id": "180245178822473344",
+        "rv_assumed_sb2": "false",
+        "fraction_double_lined": "0.0",
+        "rv_nb_transits": "29",
+        "rv_nb_deblended_transits": "4",
+        "rv_amplitude_robust": "112.87744",
+        "rv_std_dev_robust": "23.390934",
+        "vbroad": "",
+        "scan_angle_signal_significance": "1.1591616"
+      },
+      {
+        "source_id": "3099085814815953792",
+        "rv_assumed_sb2": "false",
+        "fraction_double_lined": "0.0",
+        "rv_nb_transits": "33",
+        "rv_nb_deblended_transits": "12",
+        "rv_amplitude_robust": "55.106495",
+        "rv_std_dev_robust": "18.448977",
+        "vbroad": "32.93709",
+        "scan_angle_signal_significance": "1.5833356"
+      },
+      {
+        "source_id": "1949386600828819968",
+        "rv_assumed_sb2": "false",
+        "fraction_double_lined": "0.0",
+        "rv_nb_transits": "78",
+        "rv_nb_deblended_transits": "18",
+        "rv_amplitude_robust": "150.28131",
+        "rv_std_dev_robust": "23.296816",
+        "vbroad": "",
+        "scan_angle_signal_significance": "1.5248232"
+      },
+      {
+        "source_id": "2085303692775557120",
+        "rv_assumed_sb2": "false",
+        "fraction_double_lined": "0.0",
+        "rv_nb_transits": "36",
+        "rv_nb_deblended_transits": "3",
+        "rv_amplitude_robust": "83.2666",
+        "rv_std_dev_robust": "27.241138",
+        "vbroad": "14.144634",
+        "scan_angle_signal_significance": "3.0350606"
+      },
+      {
+        "source_id": "2946055236704251520",
+        "rv_assumed_sb2": "false",
+        "fraction_double_lined": "0.0",
+        "rv_nb_transits": "60",
+        "rv_nb_deblended_transits": "0",
+        "rv_amplitude_robust": "39.181046",
+        "rv_std_dev_robust": "10.545647",
+        "vbroad": "8.134842",
+        "scan_angle_signal_significance": "1.2836753"
+      },
+      {
+        "source_id": "2282249624284239232",
+        "rv_assumed_sb2": "false",
+        "fraction_double_lined": "0.0",
+        "rv_nb_transits": "39",
+        "rv_nb_deblended_transits": "5",
+        "rv_amplitude_robust": "55.64481",
+        "rv_std_dev_robust": "13.455508",
+        "vbroad": "",
+        "scan_angle_signal_significance": "2.146888"
+      },
+      {
+        "source_id": "5308601194447335296",
+        "rv_assumed_sb2": "false",
+        "fraction_double_lined": "0.0",
+        "rv_nb_transits": "39",
+        "rv_nb_deblended_transits": "4",
+        "rv_amplitude_robust": "41.45913",
+        "rv_std_dev_robust": "13.5539055",
+        "vbroad": "37.76421",
+        "scan_angle_signal_significance": "0.16419865"
+      }
+    ],
+    "sha256": "985e4c09b5902e4c39a6ec373934724161f2a45a138836352313e907711ffbdd"
+  },
+  "ap_xp": {
+    "utc": "2026-12-12T12:59:30.965237+00:00",
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "adql": "SELECT source_id, logg_gspphot,ag_gspphot,ebpminrp_gspphot,teff_gspphot,mass_flame,mass_gspphot FROM gaiadr4.ap_xp WHERE source_id IN (180245178822473344,211963306146865792,236674348946904192,843829411442724864,969777128375386496,997092948579595008,1293857493467063168,1864682733293254016,1949386600828819968,1977099276019785984,1980105753132084480,2015354309202181760,2072289667014545792,2077494755035436416,2085303692775557120,2103564828559484544,2259369440143024128,2282249624284239232,2923950964174723584,2946055236704251520,3060709457389900160,3099085814815953792,3316078695157768448,3552871134222794880,4478420918484111360,4632931233072288896,4702006058222771072,4883510895115548928,5033362304072191872,5218112727494813952,5257513176953227648,5308601194447335296,5518145394599285248,6071009669625828224,6569742852554137088)",
+    "rows": [
+      {
+        "source_id": "969777128375386496",
+        "logg_gspphot": "3.9713",
+        "ag_gspphot": "0.4555",
+        "ebpminrp_gspphot": "0.2284",
+        "teff_gspphot": "9786.965",
+        "mass_flame": "2.8238292",
+        "mass_gspphot": "2.7892"
+      },
+      {
+        "source_id": "5033362304072191872",
+        "logg_gspphot": "4.2996",
+        "ag_gspphot": "0.2287",
+        "ebpminrp_gspphot": "0.116",
+        "teff_gspphot": "5905.782",
+        "mass_flame": "0.8954912",
+        "mass_gspphot": "0.8588"
+      },
+      {
+        "source_id": "1949386600828819968",
+        "logg_gspphot": "4.4423",
+        "ag_gspphot": "0.9531",
+        "ebpminrp_gspphot": "0.4716",
+        "teff_gspphot": "5165.582",
+        "mass_flame": "0.90935075",
+        "mass_gspphot": "0.8659"
+      },
+      {
+        "source_id": "2085303692775557120",
+        "logg_gspphot": "3.3436",
+        "ag_gspphot": "0.3764",
+        "ebpminrp_gspphot": "0.1886",
+        "teff_gspphot": "5917.2285",
+        "mass_flame": "2.0182307",
+        "mass_gspphot": "1.8795"
+      },
+      {
+        "source_id": "4883510895115548928",
+        "logg_gspphot": "4.1054",
+        "ag_gspphot": "0.1476",
+        "ebpminrp_gspphot": "0.0744",
+        "teff_gspphot": "5830.1323",
+        "mass_flame": "0.979206",
+        "mass_gspphot": "0.9389"
+      },
+      {
+        "source_id": "2015354309202181760",
+        "logg_gspphot": "3.9377",
+        "ag_gspphot": "1.0647",
+        "ebpminrp_gspphot": "0.5407",
+        "teff_gspphot": "7605.117",
+        "mass_flame": "1.4659109",
+        "mass_gspphot": "1.3288"
+      },
+      {
+        "source_id": "5218112727494813952",
+        "logg_gspphot": "3.9723",
+        "ag_gspphot": "0.5379",
+        "ebpminrp_gspphot": "0.2724",
+        "teff_gspphot": "6193.776",
+        "mass_flame": "1.2139146",
+        "mass_gspphot": "1.183"
+      },
+      {
+        "source_id": "4632931233072288896",
+        "logg_gspphot": "3.7503",
+        "ag_gspphot": "0.1969",
+        "ebpminrp_gspphot": "0.099",
+        "teff_gspphot": "5863.9775",
+        "mass_flame": "1.3695505",
+        "mass_gspphot": "1.3334"
+      },
+      {
+        "source_id": "2103564828559484544",
+        "logg_gspphot": "4.2505",
+        "ag_gspphot": "0.2856",
+        "ebpminrp_gspphot": "0.1432",
+        "teff_gspphot": "10446.4",
+        "mass_flame": "2.306199",
+        "mass_gspphot": "2.3124"
+      },
+      {
+        "source_id": "1864682733293254016",
+        "logg_gspphot": "4.3719",
+        "ag_gspphot": "0.4784",
+        "ebpminrp_gspphot": "0.238",
+        "teff_gspphot": "5464.732",
+        "mass_flame": "0.9530951",
+        "mass_gspphot": "0.8799"
+      },
+      {
+        "source_id": "211963306146865792",
+        "logg_gspphot": "3.829",
+        "ag_gspphot": "0.835",
+        "ebpminrp_gspphot": "0.425",
+        "teff_gspphot": "6742.2",
+        "mass_flame": "1.5239232",
+        "mass_gspphot": "1.3768"
+      },
+      {
+        "source_id": "2072289667014545792",
+        "logg_gspphot": "4.0686",
+        "ag_gspphot": "0.3908",
+        "ebpminrp_gspphot": "0.1964",
+        "teff_gspphot": "7778.6704",
+        "mass_flame": "1.5803183",
+        "mass_gspphot": "1.5281"
+      },
+      {
+        "source_id": "5518145394599285248",
+        "logg_gspphot": "2.0346",
+        "ag_gspphot": "0.855",
+        "ebpminrp_gspphot": "0.4287",
+        "teff_gspphot": "4614.6226",
+        "mass_flame": "1.2591931",
+        "mass_gspphot": "1.3003"
+      },
+      {
+        "source_id": "3552871134222794880",
+        "logg_gspphot": "4.4729",
+        "ag_gspphot": "0.1448",
+        "ebpminrp_gspphot": "0.0733",
+        "teff_gspphot": "6104.415",
+        "mass_flame": "0.99256426",
+        "mass_gspphot": "0.9965"
+      },
+      {
+        "source_id": "4702006058222771072",
+        "logg_gspphot": "4.156",
+        "ag_gspphot": "0.243",
+        "ebpminrp_gspphot": "0.1203",
+        "teff_gspphot": "5534.334",
+        "mass_flame": "1.0331441",
+        "mass_gspphot": "0.9856"
+      },
+      {
+        "source_id": "180245178822473344",
+        "logg_gspphot": "4.2305",
+        "ag_gspphot": "0.5704",
+        "ebpminrp_gspphot": "0.2829",
+        "teff_gspphot": "5634.798",
+        "mass_flame": "1.0615447",
+        "mass_gspphot": "1.0449"
+      },
+      {
+        "source_id": "3099085814815953792",
+        "logg_gspphot": "3.9656",
+        "ag_gspphot": "0.355",
+        "ebpminrp_gspphot": "0.1793",
+        "teff_gspphot": "6048.991",
+        "mass_flame": "1.1751573",
+        "mass_gspphot": "1.1305"
+      },
+      {
+        "source_id": "4478420918484111360",
+        "logg_gspphot": "1.7551",
+        "ag_gspphot": "-0.0298",
+        "ebpminrp_gspphot": "-0.0149",
+        "teff_gspphot": "4704.846",
+        "mass_flame": "2.85168",
+        "mass_gspphot": "2.8185"
+      },
+      {
+        "source_id": "3060709457389900160",
+        "logg_gspphot": "4.2781",
+        "ag_gspphot": "0.2557",
+        "ebpminrp_gspphot": "0.1277",
+        "teff_gspphot": "9429.543",
+        "mass_flame": "2.1427271",
+        "mass_gspphot": "2.1075"
+      },
+      {
+        "source_id": "2923950964174723584",
+        "logg_gspphot": "2.7367",
+        "ag_gspphot": "0.6088",
+        "ebpminrp_gspphot": "0.3051",
+        "teff_gspphot": "6353.895",
+        "mass_flame": "3.479645",
+        "mass_gspphot": "3.2448"
+      },
+      {
+        "source_id": "2077494755035436416",
+        "logg_gspphot": "4.0717",
+        "ag_gspphot": "0.1616",
+        "ebpminrp_gspphot": "0.0813",
+        "teff_gspphot": "6657.1587",
+        "mass_flame": "1.4447633",
+        "mass_gspphot": "1.4069"
+      },
+      {
+        "source_id": "6071009669625828224",
+        "logg_gspphot": "4.1915",
+        "ag_gspphot": "0.5312",
+        "ebpminrp_gspphot": "0.2692",
+        "teff_gspphot": "6229.9883",
+        "mass_flame": "1.1342279",
+        "mass_gspphot": "1.0886"
+      },
+      {
+        "source_id": "6569742852554137088",
+        "logg_gspphot": "4.2014",
+        "ag_gspphot": "0.1994",
+        "ebpminrp_gspphot": "0.1011",
+        "teff_gspphot": "6159.545",
+        "mass_flame": "1.0285964",
+        "mass_gspphot": "0.9984"
+      },
+      {
+        "source_id": "2946055236704251520",
+        "logg_gspphot": "1.278",
+        "ag_gspphot": "0.2995",
+        "ebpminrp_gspphot": "0.1461",
+        "teff_gspphot": "4275.3877",
+        "mass_flame": "3.9996276",
+        "mass_gspphot": "5.0353"
+      },
+      {
+        "source_id": "2282249624284239232",
+        "logg_gspphot": "4.1874",
+        "ag_gspphot": "0.4074",
+        "ebpminrp_gspphot": "0.2033",
+        "teff_gspphot": "5597.4736",
+        "mass_flame": "1.0306952",
+        "mass_gspphot": "0.9266"
+      },
+      {
+        "source_id": "5308601194447335296",
+        "logg_gspphot": "4.0599",
+        "ag_gspphot": "0.2481",
+        "ebpminrp_gspphot": "0.1247",
+        "teff_gspphot": "6033.808",
+        "mass_flame": "1.1585163",
+        "mass_gspphot": "1.1092"
+      },
+      {
+        "source_id": "236674348946904192",
+        "logg_gspphot": "2.8168",
+        "ag_gspphot": "0.9393",
+        "ebpminrp_gspphot": "0.4699",
+        "teff_gspphot": "6404.327",
+        "mass_flame": "3.3703227",
+        "mass_gspphot": "3.1863"
+      },
+      {
+        "source_id": "3316078695157768448",
+        "logg_gspphot": "1.0315",
+        "ag_gspphot": "-0.0747",
+        "ebpminrp_gspphot": "-0.0376",
+        "teff_gspphot": "4695.392",
+        "mass_flame": "1.2324175",
+        "mass_gspphot": "2.2192"
+      },
+      {
+        "source_id": "5257513176953227648",
+        "logg_gspphot": "1.7605",
+        "ag_gspphot": "0.2827",
+        "ebpminrp_gspphot": "0.138",
+        "teff_gspphot": "4353.7964",
+        "mass_flame": "1.8988179",
+        "mass_gspphot": "2.228"
+      },
+      {
+        "source_id": "1977099276019785984",
+        "logg_gspphot": "3.9423",
+        "ag_gspphot": "0.3904",
+        "ebpminrp_gspphot": "0.1978",
+        "teff_gspphot": "6043.1826",
+        "mass_flame": "1.1395851",
+        "mass_gspphot": "1.1032"
+      },
+      {
+        "source_id": "997092948579595008",
+        "logg_gspphot": "4.1299",
+        "ag_gspphot": "0.413",
+        "ebpminrp_gspphot": "0.2085",
+        "teff_gspphot": "6426.1377",
+        "mass_flame": "1.3064613",
+        "mass_gspphot": "1.283"
+      },
+      {
+        "source_id": "1980105753132084480",
+        "logg_gspphot": "3.9027",
+        "ag_gspphot": "0.318",
+        "ebpminrp_gspphot": "0.1613",
+        "teff_gspphot": "6185.661",
+        "mass_flame": "1.2842531",
+        "mass_gspphot": "1.1884"
+      },
+      {
+        "source_id": "843829411442724864",
+        "logg_gspphot": "4.0525",
+        "ag_gspphot": "0.0703",
+        "ebpminrp_gspphot": "0.0355",
+        "teff_gspphot": "6209.9243",
+        "mass_flame": "1.1611391",
+        "mass_gspphot": "1.1328"
+      },
+      {
+        "source_id": "1293857493467063168",
+        "logg_gspphot": "3.5673",
+        "ag_gspphot": "0.1422",
+        "ebpminrp_gspphot": "0.0708",
+        "teff_gspphot": "5174.1816",
+        "mass_flame": "1.3724984",
+        "mass_gspphot": "1.3791"
+      },
+      {
+        "source_id": "2259369440143024128",
+        "logg_gspphot": "4.3628",
+        "ag_gspphot": "0.1531",
+        "ebpminrp_gspphot": "0.0758",
+        "teff_gspphot": "5728.8394",
+        "mass_flame": "1.0722116",
+        "mass_gspphot": "1.0595"
+      }
+    ],
+    "sha256": "aeaf294ca6820b146ac484625ad67817e2b1a17b841ec9e2edbc3d401dca02c2"
+  },
+  "bh_two_body_orbit": {
+    "utc": "2026-12-12T12:59:28.820958+00:00",
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "adql": "SELECT source_id FROM gaiadr4.bh_two_body_orbit WHERE source_id IN (180245178822473344,211963306146865792,236674348946904192,843829411442724864,969777128375386496,997092948579595008,1293857493467063168,1864682733293254016,1949386600828819968,1977099276019785984,1980105753132084480,2015354309202181760,2072289667014545792,2077494755035436416,2085303692775557120,2103564828559484544,2259369440143024128,2282249624284239232,2923950964174723584,2946055236704251520,3060709457389900160,3099085814815953792,3316078695157768448,3552871134222794880,4478420918484111360,4632931233072288896,4702006058222771072,4883510895115548928,5033362304072191872,5218112727494813952,5257513176953227648,5308601194447335296,5518145394599285248,6071009669625828224,6569742852554137088)",
+    "rows": [],
+    "sha256": "f6db5247aff1b01ec5aa88f24c7204a524a23efcdf81fb1bd13ca234533c090f"
+  },
+  "dr3_2015354309202181760": {
+    "utc": "2026-12-12T12:59:31.141548+00:00",
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "adql": "SELECT source_id,ra,dec,non_single_star FROM gaiadr3.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',349.8017025693084,63.1920527946174,0.001389))",
+    "rows": [
+      {
+        "source_id": "2015354309202181760",
+        "ra": "349.801704096546",
+        "dec": "63.192054018372374",
+        "non_single_star": "0"
+      },
+      {
+        "source_id": "2015354309197824640",
+        "ra": "349.8011143403745",
+        "dec": "63.19089595330753",
+        "non_single_star": "0"
+      }
+    ],
+    "sha256": "bb6e4c23fd3f888e1c9f5a97f04bb39929a99566a54eebbc062728cb480eaf99"
+  },
+  "dr3_2077494755035436416": {
+    "utc": "2026-12-12T12:59:32.235694+00:00",
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "adql": "SELECT source_id,ra,dec,non_single_star FROM gaiadr3.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',294.84438459030713,42.09522200689712,0.001389))",
+    "rows": [
+      {
+        "source_id": "2077494755029839616",
+        "ra": "294.8437713635339",
+        "dec": "42.09433049537212",
+        "non_single_star": "0"
+      },
+      {
+        "source_id": "2077494755035436416",
+        "ra": "294.84438162284624",
+        "dec": "42.09521592633685",
+        "non_single_star": "0"
+      }
+    ],
+    "sha256": "8aac0ab1724ac008d630c56f485659675478f42303481c2d6c38342edaa4e682"
+  },
+  "dr3_2103564828559484544": {
+    "utc": "2026-12-12T12:59:33.379844+00:00",
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "adql": "SELECT source_id,ra,dec,non_single_star FROM gaiadr3.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',282.86556547773836,40.40258690580788,0.001389))",
+    "rows": [
+      {
+        "source_id": "2103564828559484544",
+        "ra": "282.86556820221097",
+        "dec": "40.40258621374382",
+        "non_single_star": "0"
+      }
+    ],
+    "sha256": "5fec19baf621f296403c3c9b33127086af86348e75dd8b30c8f8746baab015ce"
+  },
+  "dr3_6071009669625828224": {
+    "utc": "2026-12-12T12:59:33.565356+00:00",
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "adql": "SELECT source_id,ra,dec,non_single_star FROM gaiadr3.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',183.0672578298236,-59.20840180017089,0.001389))",
+    "rows": [
+      {
+        "source_id": "6071009669625828224",
+        "ra": "183.06727120646067",
+        "dec": "-59.20840231993384",
+        "non_single_star": "0"
+      },
+      {
+        "source_id": "6071009669599347072",
+        "ra": "183.06676632030235",
+        "dec": "-59.207051560125585",
+        "non_single_star": "0"
+      },
+      {
+        "source_id": "6071009669625827200",
+        "ra": "183.06646551237682",
+        "dec": "-59.20963081188618",
+        "non_single_star": "0"
+      },
+      {
+        "source_id": "6071009669597762176",
+        "ra": "183.06726285206895",
+        "dec": "-59.209728523606145",
+        "non_single_star": "0"
+      }
+    ],
+    "sha256": "d977edc42f6d12d8d821482420a2376d3c75f536ff4259b78d40564222716763"
+  },
+  "dr3_eb": {
+    "utc": "2026-12-12T13:02:08.775905+00:00",
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "adql": "SELECT source_id,frequency,frequency_error,global_ranking FROM gaiadr3.vari_eclipsing_binary WHERE source_id IN (1980105753132084480,4702006058222771072,997092948579595008,4883510895115548928,4632931233072288896,1977099276019785984)",
+    "rows": [
+      {
+        "source_id": "1980105753132084480",
+        "frequency": "1.173689511376856",
+        "frequency_error": "1.422705E-6",
+        "global_ranking": "0.6727218"
+      },
+      {
+        "source_id": "1977099276019785984",
+        "frequency": "0.9061881072533962",
+        "frequency_error": "8.970884E-6",
+        "global_ranking": "0.47886327"
+      },
+      {
+        "source_id": "4632931233072288896",
+        "frequency": "1.6606938919193752",
+        "frequency_error": "1.9058807E-5",
+        "global_ranking": "0.4996946"
+      },
+      {
+        "source_id": "4883510895115548928",
+        "frequency": "0.7344937318327702",
+        "frequency_error": "4.8041006E-6",
+        "global_ranking": "0.5360824"
+      },
+      {
+        "source_id": "4702006058222771072",
+        "frequency": "3.6797281179717936",
+        "frequency_error": "2.7940214E-5",
+        "global_ranking": "0.53265065"
+      }
+    ],
+    "sha256": "6172c4928942bbc4e14c4bd93a04e1f3fb7f38c13800ef8e107f3c47f7420c24"
+  },
+  "eb_blends": {
+    "utc": "2026-12-12T13:02:10.386523+00:00",
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "adql": "SELECT source_id,ipd_frac_multi_peak,ipd_gof_harmonic_amplitude,ruwe,phot_g_mean_mag,bp_rp FROM gaiadr4.gaia_source WHERE source_id IN (1980105753132084480,4702006058222771072,997092948579595008,4883510895115548928,4632931233072288896,1977099276019785984)",
+    "rows": [
+      {
+        "source_id": "4883510895115548928",
+        "ipd_frac_multi_peak": "0",
+        "ipd_gof_harmonic_amplitude": "0.02666475",
+        "ruwe": "9.211016",
+        "phot_g_mean_mag": "12.214138",
+        "bp_rp": "0.8423948"
+      },
+      {
+        "source_id": "1980105753132084480",
+        "ipd_frac_multi_peak": "0",
+        "ipd_gof_harmonic_amplitude": "0.04582659",
+        "ruwe": "0.9715495",
+        "phot_g_mean_mag": "12.89767",
+        "bp_rp": "0.81177425"
+      },
+      {
+        "source_id": "1977099276019785984",
+        "ipd_frac_multi_peak": "0",
+        "ipd_gof_harmonic_amplitude": "0.0271567",
+        "ruwe": "2.4195096",
+        "phot_g_mean_mag": "12.347358",
+        "bp_rp": "0.90349865"
+      },
+      {
+        "source_id": "4702006058222771072",
+        "ipd_frac_multi_peak": "0",
+        "ipd_gof_harmonic_amplitude": "0.051543806",
+        "ruwe": "7.527972",
+        "phot_g_mean_mag": "12.776553",
+        "bp_rp": "1.0074959"
+      },
+      {
+        "source_id": "997092948579595008",
+        "ipd_frac_multi_peak": "0",
+        "ipd_gof_harmonic_amplitude": "0.059967183",
+        "ruwe": "4.281545",
+        "phot_g_mean_mag": "10.950718",
+        "bp_rp": "0.8150501"
+      },
+      {
+        "source_id": "4632931233072288896",
+        "ipd_frac_multi_peak": "0",
+        "ipd_gof_harmonic_amplitude": "0.04469741",
+        "ruwe": "1.3379471",
+        "phot_g_mean_mag": "11.33025",
+        "bp_rp": "0.85877514"
+      }
+    ],
+    "sha256": "b56933d853d42c05c1b6b3df7f61971a932314326cac836d3235c0bab4c6a344"
+  },
+  "eb_priors": {
+    "utc": "2026-12-12T13:02:10.239453+00:00",
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "adql": "SELECT source_id,period,nss_solution_type FROM gaiadr3.nss_two_body_orbit WHERE source_id IN (1980105753132084480,4702006058222771072,997092948579595008,4883510895115548928,4632931233072288896,1977099276019785984)",
+    "rows": [
+      {
+        "source_id": "1980105753132084480",
+        "period": "0.8520140647888184",
+        "nss_solution_type": "EclipsingBinary"
+      },
+      {
+        "source_id": "1977099276019785984",
+        "period": "269.41305633257366",
+        "nss_solution_type": "Orbital"
+      }
+    ],
+    "sha256": "5c0a1bb7719a5a523f6db539b5a971775c756c08cfea026a759292903b0e11c2"
+  },
+  "eb_units": {
+    "utc": "2026-12-12T13:02:08.776253+00:00",
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "adql": "SELECT column_name,description,unit FROM tap_schema.columns WHERE table_name='gaiadr4.vari_eclipsing_binary' AND column_name IN ('frequency','derived_primary_ecl_depth','derived_secondary_ecl_depth')",
+    "rows": [
+      {
+        "column_name": "derived_primary_ecl_depth",
+        "description": "Primary eclipse: depth",
+        "unit": "mag"
+      },
+      {
+        "column_name": "frequency",
+        "description": "Frequency of geometric model of the eclipsing binary light curve",
+        "unit": "d**-1"
+      },
+      {
+        "column_name": "derived_secondary_ecl_depth",
+        "description": "Secondary eclipse: depth",
+        "unit": "mag"
+      }
+    ],
+    "sha256": "643e6692c4d2eefd2a968fecfa9c44c83e935dde7261cc3fa69d7352f09ec581"
+  },
+  "eph_units": {
+    "utc": "2026-12-12T13:02:45.720165+00:00",
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "adql": "SELECT column_name,description,unit FROM tap_schema.columns WHERE table_name='gaiadr4.vari_eclipsing_binary' AND column_name IN ('reference_time','derived_primary_ecl_phase','derived_primary_ecl_duration')",
+    "rows": [
+      {
+        "column_name": "reference_time",
+        "description": "Reference time used for the geometric model fit",
+        "unit": "d"
+      },
+      {
+        "column_name": "derived_primary_ecl_duration",
+        "description": "Primary eclipse: duration [phase fraction]",
+        "unit": ""
+      },
+      {
+        "column_name": "derived_primary_ecl_phase",
+        "description": "Primary eclipse: phase at geometrically deepest point",
+        "unit": ""
+      }
+    ],
+    "sha256": "dc059af0ac630518c44d17592560a922074dfbf93c0002b7a1e0d9a09857e156"
+  },
+  "gaia_exoplanet_candidates": {
+    "utc": "2026-12-12T12:59:29.807266+00:00",
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "adql": "SELECT source_id FROM gaiadr4.gaia_exoplanet_candidates WHERE source_id IN (180245178822473344,211963306146865792,236674348946904192,843829411442724864,969777128375386496,997092948579595008,1293857493467063168,1864682733293254016,1949386600828819968,1977099276019785984,1980105753132084480,2015354309202181760,2072289667014545792,2077494755035436416,2085303692775557120,2103564828559484544,2259369440143024128,2282249624284239232,2923950964174723584,2946055236704251520,3060709457389900160,3099085814815953792,3316078695157768448,3552871134222794880,4478420918484111360,4632931233072288896,4702006058222771072,4883510895115548928,5033362304072191872,5218112727494813952,5257513176953227648,5308601194447335296,5518145394599285248,6071009669625828224,6569742852554137088)",
+    "rows": [],
+    "sha256": "f6db5247aff1b01ec5aa88f24c7204a524a23efcdf81fb1bd13ca234533c090f"
+  },
+  "geometric": {
+    "utc": "2026-12-12T13:03:08.144233+00:00",
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "adql": "SELECT * FROM gaiadr4.vari_eclipsing_binary WHERE source_id IN (1980105753132084480,4702006058222771072,997092948579595008,4883510895115548928,4632931233072288896,1977099276019785984)",
+    "rows": [
+      {
+        "solution_id": "375733909536726933",
+        "source_id": "4883510895115548928",
+        "global_ranking": "0.5575213",
+        "reference_time": "2672.8027965240876",
+        "frequency": "0.7344905534752126",
+        "frequency_error": "4.377834E-6",
+        "geom_model_reference_level": "12.214138",
+        "geom_model_reference_level_error": "8.170194E-4",
+        "geom_model_gaussian1_phase": "0.37998804",
+        "geom_model_gaussian1_phase_error": "0.0029668594",
+        "geom_model_gaussian1_sigma": "0.022518078",
+        "geom_model_gaussian1_sigma_error": "0.004521253",
+        "geom_model_gaussian1_depth": "0.059666127",
+        "geom_model_gaussian1_depth_error": "0.010005211",
+        "geom_model_gaussian2_phase": "0.87736064",
+        "geom_model_gaussian2_phase_error": "0.0016282714",
+        "geom_model_gaussian2_sigma": "0.017937835",
+        "geom_model_gaussian2_sigma_error": "0.0013406702",
+        "geom_model_gaussian2_depth": "0.254004",
+        "geom_model_gaussian2_depth_error": "0.013483879",
+        "geom_model_cosine_half_period_amplitude": "",
+        "geom_model_cosine_half_period_amplitude_error": "",
+        "geom_model_cosine_half_period_phase": "",
+        "geom_model_cosine_half_period_phase_error": "",
+        "model_type": "TWOGAUSSIANS",
+        "num_model_parameters": "8",
+        "reduced_chi2": "55.62728",
+        "derived_primary_ecl_phase": "0.87736064",
+        "derived_primary_ecl_phase_error": "0.0016282714",
+        "derived_primary_ecl_duration": "0.10045187",
+        "derived_primary_ecl_duration_error": "0.0075077526",
+        "derived_primary_ecl_depth": "0.254004",
+        "derived_primary_ecl_depth_error": "0.013483879",
+        "derived_secondary_ecl_phase": "0.37998804",
+        "derived_secondary_ecl_phase_error": "0.0029668594",
+        "derived_secondary_ecl_duration": "0.12610124",
+        "derived_secondary_ecl_duration_error": "0.025319016",
+        "derived_secondary_ecl_depth": "0.059666127",
+        "derived_secondary_ecl_depth_error": "0.010005211",
+        "frequency_rv_consistency_flag": "0",
+        "sample_classification": "2G-A",
+        "bp_usable": "true",
+        "rp_usable": "true",
+        "delta_global_ranking_bp_min_g": "0.005377877",
+        "delta_global_ranking_rp_min_g": "0.015081135",
+        "g_skewness": "3.7456324",
+        "g_signal_to_noise": "45.989212",
+        "g_median": "12.21543",
+        "g_num_obs": "106",
+        "classification_score": "0.9991002"
+      },
+      {
+        "solution_id": "375733909536726933",
+        "source_id": "1977099276019785984",
+        "global_ranking": "0.48034284",
+        "reference_time": "2600.4848153241696",
+        "frequency": "0.9061910199618579",
+        "frequency_error": "3.5414982E-6",
+        "geom_model_reference_level": "12.347358",
+        "geom_model_reference_level_error": "9.523235E-4",
+        "geom_model_gaussian1_phase": "0.34266463",
+        "geom_model_gaussian1_phase_error": "0.0015153615",
+        "geom_model_gaussian1_sigma": "0.019552168",
+        "geom_model_gaussian1_sigma_error": "0.0014841526",
+        "geom_model_gaussian1_depth": "0.06973206",
+        "geom_model_gaussian1_depth_error": "0.004167188",
+        "geom_model_gaussian2_phase": "0.84439665",
+        "geom_model_gaussian2_phase_error": "0.0016142968",
+        "geom_model_gaussian2_sigma": "0.021905575",
+        "geom_model_gaussian2_sigma_error": "0.0011706897",
+        "geom_model_gaussian2_depth": "0.12549174",
+        "geom_model_gaussian2_depth_error": "0.007949579",
+        "geom_model_cosine_half_period_amplitude": "",
+        "geom_model_cosine_half_period_amplitude_error": "",
+        "geom_model_cosine_half_period_phase": "",
+        "geom_model_cosine_half_period_phase_error": "",
+        "model_type": "TWOGAUSSIANS",
+        "num_model_parameters": "8",
+        "reduced_chi2": "87.54773",
+        "derived_primary_ecl_phase": "0.84439665",
+        "derived_primary_ecl_phase_error": "0.0016142968",
+        "derived_primary_ecl_duration": "0.122671224",
+        "derived_primary_ecl_duration_error": "0.0065558623",
+        "derived_primary_ecl_depth": "0.12549174",
+        "derived_primary_ecl_depth_error": "0.007949579",
+        "derived_secondary_ecl_phase": "0.34266463",
+        "derived_secondary_ecl_phase_error": "0.0015153615",
+        "derived_secondary_ecl_duration": "0.10949214",
+        "derived_secondary_ecl_duration_error": "0.008311255",
+        "derived_secondary_ecl_depth": "0.06973206",
+        "derived_secondary_ecl_depth_error": "0.004167188",
+        "frequency_rv_consistency_flag": "0",
+        "sample_classification": "2G-A",
+        "bp_usable": "true",
+        "rp_usable": "true",
+        "delta_global_ranking_bp_min_g": "-0.010062148",
+        "delta_global_ranking_rp_min_g": "9.193175E-4",
+        "g_skewness": "2.6235473",
+        "g_signal_to_noise": "25.774515",
+        "g_median": "12.349873",
+        "g_num_obs": "119",
+        "classification_score": "0.9975309"
+      },
+      {
+        "solution_id": "375733909536726933",
+        "source_id": "1980105753132084480",
+        "global_ranking": "0.6901208",
+        "reference_time": "2665.908916171761",
+        "frequency": "1.1736898658935546",
+        "frequency_error": "7.253946E-7",
+        "geom_model_reference_level": "12.892333",
+        "geom_model_reference_level_error": "0.0012484578",
+        "geom_model_gaussian1_phase": "0.22920683",
+        "geom_model_gaussian1_phase_error": "5.225816E-4",
+        "geom_model_gaussian1_sigma": "0.032100745",
+        "geom_model_gaussian1_sigma_error": "0.0010102643",
+        "geom_model_gaussian1_depth": "0.5709079",
+        "geom_model_gaussian1_depth_error": "0.0131304525",
+        "geom_model_gaussian2_phase": "0.7298045",
+        "geom_model_gaussian2_phase_error": "4.6106777E-4",
+        "geom_model_gaussian2_sigma": "0.03220039",
+        "geom_model_gaussian2_sigma_error": "6.204516E-4",
+        "geom_model_gaussian2_depth": "0.56507945",
+        "geom_model_gaussian2_depth_error": "0.008515248",
+        "geom_model_cosine_half_period_amplitude": "0.023649754",
+        "geom_model_cosine_half_period_amplitude_error": "0.001824262",
+        "geom_model_cosine_half_period_phase": "0.22920683",
+        "geom_model_cosine_half_period_phase_error": "5.225816E-4",
+        "model_type": "TWOGAUSSIANS_WITH_ELLIPSOIDAL_ON_ECLIPSE1",
+        "num_model_parameters": "9",
+        "reduced_chi2": "21.731462",
+        "derived_primary_ecl_phase": "0.22920683",
+        "derived_primary_ecl_phase_error": "5.225816E-4",
+        "derived_primary_ecl_duration": "0.17976417",
+        "derived_primary_ecl_duration_error": "0.0056574796",
+        "derived_primary_ecl_depth": "0.6182073",
+        "derived_primary_ecl_depth_error": "0.014720256",
+        "derived_secondary_ecl_phase": "0.7298045",
+        "derived_secondary_ecl_phase_error": "4.6106777E-4",
+        "derived_secondary_ecl_duration": "0.18032217",
+        "derived_secondary_ecl_duration_error": "0.003474529",
+        "derived_secondary_ecl_depth": "0.6123782",
+        "derived_secondary_ecl_depth_error": "0.009745495",
+        "frequency_rv_consistency_flag": "0",
+        "sample_classification": "2GE-A",
+        "bp_usable": "true",
+        "rp_usable": "true",
+        "delta_global_ranking_bp_min_g": "-0.031629153",
+        "delta_global_ranking_rp_min_g": "-0.018703464",
+        "g_skewness": "1.5560899",
+        "g_signal_to_noise": "136.34204",
+        "g_median": "12.891893",
+        "g_num_obs": "101",
+        "classification_score": "0.9999738"
+      },
+      {
+        "solution_id": "375733909536726933",
+        "source_id": "4632931233072288896",
+        "global_ranking": "0.5275756",
+        "reference_time": "2692.7289112908034",
+        "frequency": "1.6606843635237523",
+        "frequency_error": "3.2786263E-6",
+        "geom_model_reference_level": "11.33025",
+        "geom_model_reference_level_error": "0.005103696",
+        "geom_model_gaussian1_phase": "0.29243553",
+        "geom_model_gaussian1_phase_error": "0.0031707631",
+        "geom_model_gaussian1_sigma": "0.09429398",
+        "geom_model_gaussian1_sigma_error": "0.005233831",
+        "geom_model_gaussian1_depth": "0.19776508",
+        "geom_model_gaussian1_depth_error": "0.0065872506",
+        "geom_model_gaussian2_phase": "0.79337865",
+        "geom_model_gaussian2_phase_error": "0.0029158704",
+        "geom_model_gaussian2_sigma": "0.0824952",
+        "geom_model_gaussian2_sigma_error": "0.0049010143",
+        "geom_model_gaussian2_depth": "0.15595503",
+        "geom_model_gaussian2_depth_error": "0.0055182194",
+        "geom_model_cosine_half_period_amplitude": "",
+        "geom_model_cosine_half_period_amplitude_error": "",
+        "geom_model_cosine_half_period_phase": "",
+        "geom_model_cosine_half_period_phase_error": "",
+        "model_type": "TWOGAUSSIANS",
+        "num_model_parameters": "8",
+        "reduced_chi2": "41.06269",
+        "derived_primary_ecl_phase": "0.29243553",
+        "derived_primary_ecl_phase_error": "0.0031707631",
+        "derived_primary_ecl_duration": "0.4",
+        "derived_primary_ecl_duration_error": "0.0",
+        "derived_primary_ecl_depth": "0.1913897",
+        "derived_primary_ecl_depth_error": "0.0066894456",
+        "derived_secondary_ecl_phase": "0.79337865",
+        "derived_secondary_ecl_phase_error": "0.0029158704",
+        "derived_secondary_ecl_duration": "0.4",
+        "derived_secondary_ecl_duration_error": "0.0",
+        "derived_secondary_ecl_depth": "0.14957996",
+        "derived_secondary_ecl_depth_error": "0.004717982",
+        "frequency_rv_consistency_flag": "0",
+        "sample_classification": "2G-B",
+        "bp_usable": "true",
+        "rp_usable": "true",
+        "delta_global_ranking_bp_min_g": "-0.0054745567",
+        "delta_global_ranking_rp_min_g": "0.0064017302",
+        "g_skewness": "0.42321008",
+        "g_signal_to_noise": "28.656986",
+        "g_median": "11.390811",
+        "g_num_obs": "92",
+        "classification_score": "0.9971229"
+      },
+      {
+        "solution_id": "375733909536726933",
+        "source_id": "4702006058222771072",
+        "global_ranking": "0.48874497",
+        "reference_time": "2685.975920639722",
+        "frequency": "3.6797670689439754",
+        "frequency_error": "8.998619E-6",
+        "geom_model_reference_level": "12.776553",
+        "geom_model_reference_level_error": "0.0054464918",
+        "geom_model_gaussian1_phase": "0.21643",
+        "geom_model_gaussian1_phase_error": "0.007096977",
+        "geom_model_gaussian1_sigma": "0.09025124",
+        "geom_model_gaussian1_sigma_error": "0.00980396",
+        "geom_model_gaussian1_depth": "0.13197891",
+        "geom_model_gaussian1_depth_error": "0.008807408",
+        "geom_model_gaussian2_phase": "0.7007906",
+        "geom_model_gaussian2_phase_error": "0.0046724845",
+        "geom_model_gaussian2_sigma": "0.08952651",
+        "geom_model_gaussian2_sigma_error": "0.007328284",
+        "geom_model_gaussian2_depth": "0.107934065",
+        "geom_model_gaussian2_depth_error": "0.0070948745",
+        "geom_model_cosine_half_period_amplitude": "",
+        "geom_model_cosine_half_period_amplitude_error": "",
+        "geom_model_cosine_half_period_phase": "",
+        "geom_model_cosine_half_period_phase_error": "",
+        "model_type": "TWOGAUSSIANS",
+        "num_model_parameters": "8",
+        "reduced_chi2": "163.11852",
+        "derived_primary_ecl_phase": "0.21643",
+        "derived_primary_ecl_phase_error": "0.007096977",
+        "derived_primary_ecl_duration": "0.4",
+        "derived_primary_ecl_duration_error": "0.0",
+        "derived_primary_ecl_depth": "0.12807617",
+        "derived_primary_ecl_depth_error": "0.0091511775",
+        "derived_secondary_ecl_phase": "0.7007906",
+        "derived_secondary_ecl_phase_error": "0.0046724845",
+        "derived_secondary_ecl_duration": "0.4",
+        "derived_secondary_ecl_duration_error": "0.0",
+        "derived_secondary_ecl_depth": "0.10403135",
+        "derived_secondary_ecl_depth_error": "0.0064871847",
+        "frequency_rv_consistency_flag": "0",
+        "sample_classification": "2G-B",
+        "bp_usable": "true",
+        "rp_usable": "true",
+        "delta_global_ranking_bp_min_g": "-0.009122115",
+        "delta_global_ranking_rp_min_g": "-0.026848176",
+        "g_skewness": "0.5483978",
+        "g_signal_to_noise": "37.69184",
+        "g_median": "12.814547",
+        "g_num_obs": "93",
+        "classification_score": "0.99645424"
+      },
+      {
+        "solution_id": "375733909536726933",
+        "source_id": "997092948579595008",
+        "global_ranking": "0.5096003",
+        "reference_time": "2702.225369756481",
+        "frequency": "3.443645987447899",
+        "frequency_error": "6.273387E-6",
+        "geom_model_reference_level": "10.950718",
+        "geom_model_reference_level_error": "0.0029140553",
+        "geom_model_gaussian1_phase": "0.25542322",
+        "geom_model_gaussian1_phase_error": "0.0041218726",
+        "geom_model_gaussian1_sigma": "0.10212153",
+        "geom_model_gaussian1_sigma_error": "0.0074959123",
+        "geom_model_gaussian1_depth": "0.053515155",
+        "geom_model_gaussian1_depth_error": "0.0030634238",
+        "geom_model_gaussian2_phase": "0.75951505",
+        "geom_model_gaussian2_phase_error": "0.0022237883",
+        "geom_model_gaussian2_sigma": "0.09068614",
+        "geom_model_gaussian2_sigma_error": "0.0056583392",
+        "geom_model_gaussian2_depth": "0.063001774",
+        "geom_model_gaussian2_depth_error": "0.0028158934",
+        "geom_model_cosine_half_period_amplitude": "",
+        "geom_model_cosine_half_period_amplitude_error": "",
+        "geom_model_cosine_half_period_phase": "",
+        "geom_model_cosine_half_period_phase_error": "",
+        "model_type": "TWOGAUSSIANS",
+        "num_model_parameters": "8",
+        "reduced_chi2": "7.5936394",
+        "derived_primary_ecl_phase": "0.75951505",
+        "derived_primary_ecl_phase_error": "0.0022237883",
+        "derived_primary_ecl_duration": "0.4",
+        "derived_primary_ecl_duration_error": "0.0",
+        "derived_primary_ecl_depth": "0.059226416",
+        "derived_primary_ecl_depth_error": "0.0022850223",
+        "derived_secondary_ecl_phase": "0.25542322",
+        "derived_secondary_ecl_phase_error": "0.0041218726",
+        "derived_secondary_ecl_duration": "0.4",
+        "derived_secondary_ecl_duration_error": "0.0",
+        "derived_secondary_ecl_depth": "0.04973915",
+        "derived_secondary_ecl_depth_error": "0.0021989462",
+        "frequency_rv_consistency_flag": "0",
+        "sample_classification": "2G-B",
+        "bp_usable": "true",
+        "rp_usable": "true",
+        "delta_global_ranking_bp_min_g": "-0.010102586",
+        "delta_global_ranking_rp_min_g": "0.0027388223",
+        "g_skewness": "0.1770271",
+        "g_signal_to_noise": "10.7289505",
+        "g_median": "10.97859",
+        "g_num_obs": "71",
+        "classification_score": "0.97847116"
+      }
+    ],
+    "sha256": "72720ada8509257de4a621eff77ff8fe358353f7ee01cadf31046d4a0c0dabd6"
+  },
+  "nb_1977099276019785984": {
+    "utc": "2026-12-12T13:02:46.678958+00:00",
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "adql": "SELECT source_id,ra,dec,phot_g_mean_mag FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',323.7858259815504,45.28288514009696,0.002778))",
+    "rows": [
+      {
+        "source_id": "1977099276006315392",
+        "ra": "323.78823196055725",
+        "dec": "45.28481571050736",
+        "phot_g_mean_mag": "20.443336"
+      },
+      {
+        "source_id": "1977099276019785984",
+        "ra": "323.7858259815504",
+        "dec": "45.28288514009696",
+        "phot_g_mean_mag": "12.347358"
+      },
+      {
+        "source_id": "1977099276019786112",
+        "ra": "323.78535962765073",
+        "dec": "45.282569866386325",
+        "phot_g_mean_mag": "17.942938"
+      },
+      {
+        "source_id": "1977099276019786496",
+        "ra": "323.7890351871311",
+        "dec": "45.283967439858586",
+        "phot_g_mean_mag": "17.704021"
+      },
+      {
+        "source_id": "1977099276005762816",
+        "ra": "323.7869776633148",
+        "dec": "45.28160421439911",
+        "phot_g_mean_mag": "18.979305"
+      }
+    ],
+    "sha256": "c2d25d0095d3098150bc4078cffa307a9dbb50726829a5105742737689dcd965"
+  },
+  "nb_1980105753132084480": {
+    "utc": "2026-12-12T13:02:46.835443+00:00",
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "adql": "SELECT source_id,ra,dec,phot_g_mean_mag FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',332.0363899080504,51.60315017980056,0.002778))",
+    "rows": [
+      {
+        "source_id": "1980105753120925952",
+        "ra": "332.0380272785621",
+        "dec": "51.601222224595574",
+        "phot_g_mean_mag": "21.211182"
+      },
+      {
+        "source_id": "1980105753132084864",
+        "ra": "332.0361996363748",
+        "dec": "51.60116468981201",
+        "phot_g_mean_mag": "17.618511"
+      },
+      {
+        "source_id": "1980105753132084480",
+        "ra": "332.0363899080504",
+        "dec": "51.60315017980056",
+        "phot_g_mean_mag": "12.89767"
+      }
+    ],
+    "sha256": "2dc1e8f1502c18b30470498098b70c82ec9f89417ef9c597ef4f7e810ad9b130"
+  },
+  "nb_4632931233072288896": {
+    "utc": "2026-12-12T13:02:46.954280+00:00",
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "adql": "SELECT source_id,ra,dec,phot_g_mean_mag FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',37.32360363908611,-77.75601976766897,0.002778))",
+    "rows": [
+      {
+        "source_id": "4632931233074027008",
+        "ra": "37.32538975130557",
+        "dec": "-77.75637915495791",
+        "phot_g_mean_mag": "19.72443"
+      },
+      {
+        "source_id": "4632931233072288896",
+        "ra": "37.32360363908611",
+        "dec": "-77.75601976766897",
+        "phot_g_mean_mag": "11.33025"
+      }
+    ],
+    "sha256": "f89f4972a1081ed687c706b476b1187a7a6389a6831fa33a1a7d80ec4239ef29"
+  },
+  "nb_4702006058222771072": {
+    "utc": "2026-12-12T13:02:47.901958+00:00",
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "adql": "SELECT source_id,ra,dec,phot_g_mean_mag FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',5.461781449289713,-70.77852329153215,0.002778))",
+    "rows": [
+      {
+        "source_id": "4702006058222771072",
+        "ra": "5.461781449289713",
+        "dec": "-70.77852329153215",
+        "phot_g_mean_mag": "12.776553"
+      }
+    ],
+    "sha256": "18e30c786c7669ff14e51607e0d6929faf85ca5790e16392716d201581cc261b"
+  },
+  "nb_4883510895115548928": {
+    "utc": "2026-12-12T13:02:47.903667+00:00",
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "adql": "SELECT source_id,ra,dec,phot_g_mean_mag FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',60.5900180996999,-32.001083702562575,0.002778))",
+    "rows": [
+      {
+        "source_id": "4883510895115548928",
+        "ra": "60.5900180996999",
+        "dec": "-32.001083702562575",
+        "phot_g_mean_mag": "12.214138"
+      }
+    ],
+    "sha256": "653ab776068ccffe0b0e9420bd6886f0c5fcfed2e38e3b0d6cada13dfaf58f3b"
+  },
+  "nb_997092948579595008": {
+    "utc": "2026-12-12T13:02:45.720571+00:00",
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "adql": "SELECT source_id,ra,dec,phot_g_mean_mag FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',92.80993249191062,55.288606705089165,0.002778))",
+    "rows": [
+      {
+        "source_id": "997092948579595008",
+        "ra": "92.80993249191062",
+        "dec": "55.288606705089165",
+        "phot_g_mean_mag": "10.950718"
+      }
+    ],
+    "sha256": "95f0ffeddcbdd61b8c63b666cb38c508740c67bb0ec620068f916747dddde7aa"
+  },
+  "nss_acceleration_astro": {
+    "utc": "2026-12-12T12:59:25.593780+00:00",
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "adql": "SELECT source_id FROM gaiadr4.nss_acceleration_astro WHERE source_id IN (180245178822473344,211963306146865792,236674348946904192,843829411442724864,969777128375386496,997092948579595008,1293857493467063168,1864682733293254016,1949386600828819968,1977099276019785984,1980105753132084480,2015354309202181760,2072289667014545792,2077494755035436416,2085303692775557120,2103564828559484544,2259369440143024128,2282249624284239232,2923950964174723584,2946055236704251520,3060709457389900160,3099085814815953792,3316078695157768448,3552871134222794880,4478420918484111360,4632931233072288896,4702006058222771072,4883510895115548928,5033362304072191872,5218112727494813952,5257513176953227648,5308601194447335296,5518145394599285248,6071009669625828224,6569742852554137088)",
+    "rows": [
+      {
+        "source_id": "236674348946904192"
+      },
+      {
+        "source_id": "969777128375386496"
+      },
+      {
+        "source_id": "4632931233072288896"
+      },
+      {
+        "source_id": "2085303692775557120"
+      }
+    ],
+    "sha256": "7608cca8f68ccb909b02e151f2f0768c98b4c6b1bb7ab669b4d216170356890e"
+  },
+  "nss_acceleration_astro_supp": {
+    "utc": "2026-12-12T12:59:26.730439+00:00",
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "adql": "SELECT source_id FROM gaiadr4.nss_acceleration_astro_supp WHERE source_id IN (180245178822473344,211963306146865792,236674348946904192,843829411442724864,969777128375386496,997092948579595008,1293857493467063168,1864682733293254016,1949386600828819968,1977099276019785984,1980105753132084480,2015354309202181760,2072289667014545792,2077494755035436416,2085303692775557120,2103564828559484544,2259369440143024128,2282249624284239232,2923950964174723584,2946055236704251520,3060709457389900160,3099085814815953792,3316078695157768448,3552871134222794880,4478420918484111360,4632931233072288896,4702006058222771072,4883510895115548928,5033362304072191872,5218112727494813952,5257513176953227648,5308601194447335296,5518145394599285248,6071009669625828224,6569742852554137088)",
+    "rows": [],
+    "sha256": "f6db5247aff1b01ec5aa88f24c7204a524a23efcdf81fb1bd13ca234533c090f"
+  },
+  "nss_multiple_orbits": {
+    "utc": "2026-12-12T12:59:24.476986+00:00",
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "adql": "SELECT source_id, solution_type,period,period_error FROM gaiadr4.nss_multiple_orbits WHERE source_id IN (180245178822473344,211963306146865792,236674348946904192,843829411442724864,969777128375386496,997092948579595008,1293857493467063168,1864682733293254016,1949386600828819968,1977099276019785984,1980105753132084480,2015354309202181760,2072289667014545792,2077494755035436416,2085303692775557120,2103564828559484544,2259369440143024128,2282249624284239232,2923950964174723584,2946055236704251520,3060709457389900160,3099085814815953792,3316078695157768448,3552871134222794880,4478420918484111360,4632931233072288896,4702006058222771072,4883510895115548928,5033362304072191872,5218112727494813952,5257513176953227648,5308601194447335296,5518145394599285248,6071009669625828224,6569742852554137088)",
+    "rows": [],
+    "sha256": "a05eea0b19dca18fc123b0ec9e24c4b096429bef7d9bf8d80636da1174d6d304"
+  },
+  "nss_multiple_orbits_supp": {
+    "utc": "2026-12-12T12:59:24.477583+00:00",
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "adql": "SELECT source_id, solution_type,period,period_error FROM gaiadr4.nss_multiple_orbits_supp WHERE source_id IN (180245178822473344,211963306146865792,236674348946904192,843829411442724864,969777128375386496,997092948579595008,1293857493467063168,1864682733293254016,1949386600828819968,1977099276019785984,1980105753132084480,2015354309202181760,2072289667014545792,2077494755035436416,2085303692775557120,2103564828559484544,2259369440143024128,2282249624284239232,2923950964174723584,2946055236704251520,3060709457389900160,3099085814815953792,3316078695157768448,3552871134222794880,4478420918484111360,4632931233072288896,4702006058222771072,4883510895115548928,5033362304072191872,5218112727494813952,5257513176953227648,5308601194447335296,5518145394599285248,6071009669625828224,6569742852554137088)",
+    "rows": [],
+    "sha256": "a05eea0b19dca18fc123b0ec9e24c4b096429bef7d9bf8d80636da1174d6d304"
+  },
+  "nss_multiplicity": {
+    "utc": "2026-12-12T12:59:27.770314+00:00",
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "adql": "SELECT source_id FROM gaiadr4.nss_multiplicity WHERE source_id IN (180245178822473344,211963306146865792,236674348946904192,843829411442724864,969777128375386496,997092948579595008,1293857493467063168,1864682733293254016,1949386600828819968,1977099276019785984,1980105753132084480,2015354309202181760,2072289667014545792,2077494755035436416,2085303692775557120,2103564828559484544,2259369440143024128,2282249624284239232,2923950964174723584,2946055236704251520,3060709457389900160,3099085814815953792,3316078695157768448,3552871134222794880,4478420918484111360,4632931233072288896,4702006058222771072,4883510895115548928,5033362304072191872,5218112727494813952,5257513176953227648,5308601194447335296,5518145394599285248,6071009669625828224,6569742852554137088)",
+    "rows": [
+      {
+        "source_id": "2077494755035436416"
+      },
+      {
+        "source_id": "1977099276019785984"
+      },
+      {
+        "source_id": "4632931233072288896"
+      }
+    ],
+    "sha256": "aca17449de8a6fd85278a2840ae3d13117c222751986a2c58507e877b512a70b"
+  },
+  "nss_non_linear_spectro": {
+    "utc": "2026-12-12T12:59:26.802142+00:00",
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "adql": "SELECT source_id FROM gaiadr4.nss_non_linear_spectro WHERE source_id IN (180245178822473344,211963306146865792,236674348946904192,843829411442724864,969777128375386496,997092948579595008,1293857493467063168,1864682733293254016,1949386600828819968,1977099276019785984,1980105753132084480,2015354309202181760,2072289667014545792,2077494755035436416,2085303692775557120,2103564828559484544,2259369440143024128,2282249624284239232,2923950964174723584,2946055236704251520,3060709457389900160,3099085814815953792,3316078695157768448,3552871134222794880,4478420918484111360,4632931233072288896,4702006058222771072,4883510895115548928,5033362304072191872,5218112727494813952,5257513176953227648,5308601194447335296,5518145394599285248,6071009669625828224,6569742852554137088)",
+    "rows": [],
+    "sha256": "f6db5247aff1b01ec5aa88f24c7204a524a23efcdf81fb1bd13ca234533c090f"
+  },
+  "nss_resolved_pair": {
+    "utc": "2026-12-12T12:59:27.708853+00:00",
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "adql": "SELECT source_id, source_id_secondary FROM gaiadr4.nss_resolved_pair WHERE source_id IN (180245178822473344,211963306146865792,236674348946904192,843829411442724864,969777128375386496,997092948579595008,1293857493467063168,1864682733293254016,1949386600828819968,1977099276019785984,1980105753132084480,2015354309202181760,2072289667014545792,2077494755035436416,2085303692775557120,2103564828559484544,2259369440143024128,2282249624284239232,2923950964174723584,2946055236704251520,3060709457389900160,3099085814815953792,3316078695157768448,3552871134222794880,4478420918484111360,4632931233072288896,4702006058222771072,4883510895115548928,5033362304072191872,5218112727494813952,5257513176953227648,5308601194447335296,5518145394599285248,6071009669625828224,6569742852554137088) OR source_id_secondary IN (180245178822473344,211963306146865792,236674348946904192,843829411442724864,969777128375386496,997092948579595008,1293857493467063168,1864682733293254016,1949386600828819968,1977099276019785984,1980105753132084480,2015354309202181760,2072289667014545792,2077494755035436416,2085303692775557120,2103564828559484544,2259369440143024128,2282249624284239232,2923950964174723584,2946055236704251520,3060709457389900160,3099085814815953792,3316078695157768448,3552871134222794880,4478420918484111360,4632931233072288896,4702006058222771072,4883510895115548928,5033362304072191872,5218112727494813952,5257513176953227648,5308601194447335296,5518145394599285248,6071009669625828224,6569742852554137088)",
+    "rows": [
+      {
+        "source_id": "2077494755035436416",
+        "source_id_secondary": "2077494755029839616"
+      }
+    ],
+    "sha256": "1126caba5e0e149a583e9d3e0f8de093ee563706882803b866186eb2dc99406a"
+  },
+  "nss_resolved_pair_supp": {
+    "utc": "2026-12-12T12:59:27.758231+00:00",
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "adql": "SELECT source_id, source_id_secondary FROM gaiadr4.nss_resolved_pair_supp WHERE source_id IN (180245178822473344,211963306146865792,236674348946904192,843829411442724864,969777128375386496,997092948579595008,1293857493467063168,1864682733293254016,1949386600828819968,1977099276019785984,1980105753132084480,2015354309202181760,2072289667014545792,2077494755035436416,2085303692775557120,2103564828559484544,2259369440143024128,2282249624284239232,2923950964174723584,2946055236704251520,3060709457389900160,3099085814815953792,3316078695157768448,3552871134222794880,4478420918484111360,4632931233072288896,4702006058222771072,4883510895115548928,5033362304072191872,5218112727494813952,5257513176953227648,5308601194447335296,5518145394599285248,6071009669625828224,6569742852554137088) OR source_id_secondary IN (180245178822473344,211963306146865792,236674348946904192,843829411442724864,969777128375386496,997092948579595008,1293857493467063168,1864682733293254016,1949386600828819968,1977099276019785984,1980105753132084480,2015354309202181760,2072289667014545792,2077494755035436416,2085303692775557120,2103564828559484544,2259369440143024128,2282249624284239232,2923950964174723584,2946055236704251520,3060709457389900160,3099085814815953792,3316078695157768448,3552871134222794880,4478420918484111360,4632931233072288896,4702006058222771072,4883510895115548928,5033362304072191872,5218112727494813952,5257513176953227648,5308601194447335296,5518145394599285248,6071009669625828224,6569742852554137088)",
+    "rows": [],
+    "sha256": "2e4cab22e72ab2d31c2e50625b5b662b3c0a6895ff15f892fedf9ab9d1542c97"
+  },
+  "nss_two_body_orbit": {
+    "utc": "2026-12-12T12:59:24.476044+00:00",
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "adql": "SELECT source_id, solution_type,period,period_error,eccentricity,eccentricity_error,t_periastron,semi_amplitude_primary,semi_amplitude_primary_error,mass_function,flags,conf_spectro_period,arg_periastron,arg_periastron_error FROM gaiadr4.nss_two_body_orbit WHERE source_id IN (180245178822473344,211963306146865792,236674348946904192,843829411442724864,969777128375386496,997092948579595008,1293857493467063168,1864682733293254016,1949386600828819968,1977099276019785984,1980105753132084480,2015354309202181760,2072289667014545792,2077494755035436416,2085303692775557120,2103564828559484544,2259369440143024128,2282249624284239232,2923950964174723584,2946055236704251520,3060709457389900160,3099085814815953792,3316078695157768448,3552871134222794880,4478420918484111360,4632931233072288896,4702006058222771072,4883510895115548928,5033362304072191872,5218112727494813952,5257513176953227648,5308601194447335296,5518145394599285248,6071009669625828224,6569742852554137088)",
+    "rows": [
+      {
+        "source_id": "1864682733293254016",
+        "solution_type": "SB1",
+        "period": "211.88529707324724",
+        "period_error": "1.1765648",
+        "eccentricity": "0.3609268570674103",
+        "eccentricity_error": "0.074454136",
+        "t_periastron": "-96.2501312865746",
+        "semi_amplitude_primary": "27.746033653688247",
+        "semi_amplitude_primary_error": "2.542796",
+        "mass_function": "(0.380255, NaN)",
+        "flags": "0",
+        "conf_spectro_period": "1.0",
+        "arg_periastron": "230.97449079756777",
+        "arg_periastron_error": "12.585616"
+      },
+      {
+        "source_id": "1980105753132084480",
+        "solution_type": "EclipsingBinary",
+        "period": "0.8520138318129543",
+        "period_error": "",
+        "eccentricity": "0.0",
+        "eccentricity_error": "",
+        "t_periastron": "0.2156906612529741",
+        "semi_amplitude_primary": "",
+        "semi_amplitude_primary_error": "",
+        "mass_function": "",
+        "flags": "0",
+        "conf_spectro_period": "",
+        "arg_periastron": "0.0",
+        "arg_periastron_error": ""
+      },
+      {
+        "source_id": "2085303692775557120",
+        "solution_type": "SB1",
+        "period": "38.05913522316363",
+        "period_error": "0.0028107127",
+        "eccentricity": "0.22340070363019202",
+        "eccentricity_error": "0.0069402964",
+        "t_periastron": "-15.973559482588861",
+        "semi_amplitude_primary": "41.46844884706038",
+        "semi_amplitude_primary_error": "0.42274326",
+        "mass_function": "(0.260348, NaN)",
+        "flags": "0",
+        "conf_spectro_period": "1.0",
+        "arg_periastron": "19.46203006011192",
+        "arg_periastron_error": "2.2045927"
+      },
+      {
+        "source_id": "1977099276019785984",
+        "solution_type": "Orbital",
+        "period": "265.91357766367247",
+        "period_error": "0.8225615",
+        "eccentricity": "0.40124253819051137",
+        "eccentricity_error": "0.06820239",
+        "t_periastron": "34.46445934147761",
+        "semi_amplitude_primary": "",
+        "semi_amplitude_primary_error": "",
+        "mass_function": "",
+        "flags": "54606145481867265",
+        "conf_spectro_period": "",
+        "arg_periastron": "266.6510638534274",
+        "arg_periastron_error": "11.918245"
+      },
+      {
+        "source_id": "1293857493467063168",
+        "solution_type": "SB1",
+        "period": "187.70136400675952",
+        "period_error": "0.11279171",
+        "eccentricity": "0.47118037958573195",
+        "eccentricity_error": "0.011756863",
+        "t_periastron": "53.48913543939626",
+        "semi_amplitude_primary": "32.78171226789254",
+        "semi_amplitude_primary_error": "0.5827181",
+        "mass_function": "(0.47001955, NaN)",
+        "flags": "0",
+        "conf_spectro_period": "1.0",
+        "arg_periastron": "118.15795828414795",
+        "arg_periastron_error": "2.1744618"
+      },
+      {
+        "source_id": "6071009669625828224",
+        "solution_type": "SB1",
+        "period": "50.226335215304275",
+        "period_error": "0.04854759",
+        "eccentricity": "0.18611353030085032",
+        "eccentricity_error": "0.071003996",
+        "t_periastron": "-15.547552474251622",
+        "semi_amplitude_primary": "42.659498581251356",
+        "semi_amplitude_primary_error": "3.0643866",
+        "mass_function": "(0.38309565, NaN)",
+        "flags": "0",
+        "conf_spectro_period": "0.9999998",
+        "arg_periastron": "245.31667829920988",
+        "arg_periastron_error": "21.819866"
+      },
+      {
+        "source_id": "180245178822473344",
+        "solution_type": "SB1",
+        "period": "133.01066624394804",
+        "period_error": "0.4470118",
+        "eccentricity": "0.4762372354931008",
+        "eccentricity_error": "0.043481696",
+        "t_periastron": "32.8969048003961",
+        "semi_amplitude_primary": "34.1270551877026",
+        "semi_amplitude_primary_error": "4.0519185",
+        "mass_function": "(0.37231663, NaN)",
+        "flags": "0",
+        "conf_spectro_period": "0.99999505",
+        "arg_periastron": "170.12915878620498",
+        "arg_periastron_error": "8.417454"
+      },
+      {
+        "source_id": "1977099276019785984",
+        "solution_type": "SB1",
+        "period": "268.88528298507714",
+        "period_error": "3.2386014",
+        "eccentricity": "0.4084170785178454",
+        "eccentricity_error": "0.11433031",
+        "t_periastron": "16.46706053255817",
+        "semi_amplitude_primary": "27.43638464647882",
+        "semi_amplitude_primary_error": "3.5726082",
+        "mass_function": "(0.43748322, NaN)",
+        "flags": "54606145481867264",
+        "conf_spectro_period": "0.99261206",
+        "arg_periastron": "266.211202767628",
+        "arg_periastron_error": "19.364645"
+      },
+      {
+        "source_id": "5308601194447335296",
+        "solution_type": "Orbital",
+        "period": "887.8778302165765",
+        "period_error": "1.4034072",
+        "eccentricity": "0.2294696566954215",
+        "eccentricity_error": "0.011164456",
+        "t_periastron": "119.01809538388557",
+        "semi_amplitude_primary": "",
+        "semi_amplitude_primary_error": "",
+        "mass_function": "",
+        "flags": "54606145481867265",
+        "conf_spectro_period": "",
+        "arg_periastron": "281.0287076451039",
+        "arg_periastron_error": "2.7015204"
+      },
+      {
+        "source_id": "4478420918484111360",
+        "solution_type": "SB1",
+        "period": "385.06975467064075",
+        "period_error": "0.06348942",
+        "eccentricity": "0.3096635733072096",
+        "eccentricity_error": "0.0017396689",
+        "t_periastron": "149.1541283821169",
+        "semi_amplitude_primary": "24.71740554119526",
+        "semi_amplitude_primary_error": "0.067497455",
+        "mass_function": "(0.51781213, NaN)",
+        "flags": "0",
+        "conf_spectro_period": "1.0",
+        "arg_periastron": "146.775444628856",
+        "arg_periastron_error": "0.3407946"
+      },
+      {
+        "source_id": "5033362304072191872",
+        "solution_type": "SB1",
+        "period": "335.89225613133243",
+        "period_error": "6.6514077",
+        "eccentricity": "0.7566444298260215",
+        "eccentricity_error": "0.05767505",
+        "t_periastron": "132.52397194064983",
+        "semi_amplitude_primary": "32.77405272406643",
+        "semi_amplitude_primary_error": "4.165257",
+        "mass_function": "(0.34235096, NaN)",
+        "flags": "0",
+        "conf_spectro_period": "0.986268",
+        "arg_periastron": "34.525976486757195",
+        "arg_periastron_error": "10.355785"
+      },
+      {
+        "source_id": "6569742852554137088",
+        "solution_type": "SB1",
+        "period": "66.47427435576371",
+        "period_error": "0.032692958",
+        "eccentricity": "0.16021127974690233",
+        "eccentricity_error": "0.026591824",
+        "t_periastron": "9.206129875427749",
+        "semi_amplitude_primary": "36.75505472236234",
+        "semi_amplitude_primary_error": "1.0090849",
+        "mass_function": "(0.3288205, NaN)",
+        "flags": "0",
+        "conf_spectro_period": "1.0",
+        "arg_periastron": "121.68061546161927",
+        "arg_periastron_error": "9.167687"
+      },
+      {
+        "source_id": "969777128375386496",
+        "solution_type": "SB1",
+        "period": "128.18768619377286",
+        "period_error": "0.060777277",
+        "eccentricity": "0.20269553553585318",
+        "eccentricity_error": "0.02032609",
+        "t_periastron": "47.09073948740119",
+        "semi_amplitude_primary": "28.01183577275897",
+        "semi_amplitude_primary_error": "0.411921",
+        "mass_function": "(0.2740528, NaN)",
+        "flags": "54606145481867264",
+        "conf_spectro_period": "1.0",
+        "arg_periastron": "95.97239192229935",
+        "arg_periastron_error": "3.83463"
+      },
+      {
+        "source_id": "2282249624284239232",
+        "solution_type": "SB1",
+        "period": "428.2476743977485",
+        "period_error": "3.9370956",
+        "eccentricity": "0.3140150684501468",
+        "eccentricity_error": "0.09558889",
+        "t_periastron": "-41.737263115154036",
+        "semi_amplitude_primary": "18.946231448566362",
+        "semi_amplitude_primary_error": "2.3650763",
+        "mass_function": "(0.258184, NaN)",
+        "flags": "0",
+        "conf_spectro_period": "0.99981827",
+        "arg_periastron": "39.407075908835296",
+        "arg_periastron_error": "19.87215"
+      },
+      {
+        "source_id": "3060709457389900160",
+        "solution_type": "SB1",
+        "period": "278.56146935558144",
+        "period_error": "0.80213386",
+        "eccentricity": "0.6180731045350195",
+        "eccentricity_error": "0.09956202",
+        "t_periastron": "41.1807217718322",
+        "semi_amplitude_primary": "52.56705680237719",
+        "semi_amplitude_primary_error": "9.37586",
+        "mass_function": "(2.036212, NaN)",
+        "flags": "0",
+        "conf_spectro_period": "0.9881723",
+        "arg_periastron": "237.36914065065955",
+        "arg_periastron_error": "13.581726"
+      },
+      {
+        "source_id": "211963306146865792",
+        "solution_type": "SB1",
+        "period": "56.51671613243362",
+        "period_error": "0.21749036",
+        "eccentricity": "0.053777604418937565",
+        "eccentricity_error": "0.12656407",
+        "t_periastron": "19.639438731902743",
+        "semi_amplitude_primary": "47.50929678952291",
+        "semi_amplitude_primary_error": "5.209756",
+        "mass_function": "(0.6250566, NaN)",
+        "flags": "0",
+        "conf_spectro_period": "0.99494916",
+        "arg_periastron": "32.36017681684281",
+        "arg_periastron_error": "143.27719"
+      },
+      {
+        "source_id": "236674348946904192",
+        "solution_type": "SB1",
+        "period": "342.45665280343485",
+        "period_error": "0.7520642",
+        "eccentricity": "0.30659817908298936",
+        "eccentricity_error": "0.018663058",
+        "t_periastron": "61.09273186604577",
+        "semi_amplitude_primary": "23.95148408975116",
+        "semi_amplitude_primary_error": "0.3848051",
+        "mass_function": "(0.42032653, NaN)",
+        "flags": "0",
+        "conf_spectro_period": "1.0",
+        "arg_periastron": "272.1549079520589",
+        "arg_periastron_error": "2.8499315"
+      },
+      {
+        "source_id": "843829411442724864",
+        "solution_type": "SB1",
+        "period": "32.14386637516376",
+        "period_error": "0.0012177399",
+        "eccentricity": "0.02085393755861789",
+        "eccentricity_error": "0.0031362409",
+        "t_periastron": "4.466899165809136",
+        "semi_amplitude_primary": "49.46731574525147",
+        "semi_amplitude_primary_error": "0.14278817",
+        "mass_function": "(0.4027756, NaN)",
+        "flags": "0",
+        "conf_spectro_period": "1.0",
+        "arg_periastron": "156.5241666051576",
+        "arg_periastron_error": "10.832275"
+      },
+      {
+        "source_id": "997092948579595008",
+        "solution_type": "SB1",
+        "period": "1737.0500864353999",
+        "period_error": "58.376328",
+        "eccentricity": "0.6562781629112955",
+        "eccentricity_error": "0.028643016",
+        "t_periastron": "681.2561551207373",
+        "semi_amplitude_primary": "17.1170197496255",
+        "semi_amplitude_primary_error": "1.4721425",
+        "mass_function": "(0.38761517, NaN)",
+        "flags": "0",
+        "conf_spectro_period": "0.99972504",
+        "arg_periastron": "22.39057018805047",
+        "arg_periastron_error": "5.4981837"
+      },
+      {
+        "source_id": "1980105753132084480",
+        "solution_type": "SB1",
+        "period": "5.711232973618889",
+        "period_error": "4.7641323E-4",
+        "eccentricity": "0.2509050228883988",
+        "eccentricity_error": "0.05800657",
+        "t_periastron": "1.4919626141462226",
+        "semi_amplitude_primary": "110.61743154031939",
+        "semi_amplitude_primary_error": "9.365789",
+        "mass_function": "(0.726333, NaN)",
+        "flags": "0",
+        "conf_spectro_period": "0.9931368",
+        "arg_periastron": "23.600440190973295",
+        "arg_periastron_error": "14.300556"
+      },
+      {
+        "source_id": "3316078695157768448",
+        "solution_type": "SB1",
+        "period": "1404.256425186159",
+        "period_error": "1.137552",
+        "eccentricity": "0.2933252161507787",
+        "eccentricity_error": "0.0026998993",
+        "t_periastron": "530.2685454602777",
+        "semi_amplitude_primary": "25.335047089372484",
+        "semi_amplitude_primary_error": "0.078981996",
+        "mass_function": "(2.066788, NaN)",
+        "flags": "0",
+        "conf_spectro_period": "0.99996406",
+        "arg_periastron": "84.1367256350287",
+        "arg_periastron_error": "0.5390345"
+      },
+      {
+        "source_id": "2946055236704251520",
+        "solution_type": "SB1",
+        "period": "737.4178749408351",
+        "period_error": "0.20046866",
+        "eccentricity": "0.20323677133267828",
+        "eccentricity_error": "0.0017256871",
+        "t_periastron": "-39.04453758504194",
+        "semi_amplitude_primary": "19.419010878510694",
+        "semi_amplitude_primary_error": "0.040418945",
+        "mass_function": "(0.52506, NaN)",
+        "flags": "0",
+        "conf_spectro_period": "1.0",
+        "arg_periastron": "355.7727192444326",
+        "arg_periastron_error": "0.41114533"
+      },
+      {
+        "source_id": "3552871134222794880",
+        "solution_type": "SB1",
+        "period": "311.128127184218",
+        "period_error": "2.205091",
+        "eccentricity": "0.790512909367282",
+        "eccentricity_error": "0.053478334",
+        "t_periastron": "27.515005350111966",
+        "semi_amplitude_primary": "37.16169926439654",
+        "semi_amplitude_primary_error": "4.6193357",
+        "mass_function": "(0.3799456, NaN)",
+        "flags": "0",
+        "conf_spectro_period": "0.9937527",
+        "arg_periastron": "15.937399263294271",
+        "arg_periastron_error": "7.735329"
+      },
+      {
+        "source_id": "4702006058222771072",
+        "solution_type": "SB1",
+        "period": "1699.458293640888",
+        "period_error": "176.1682",
+        "eccentricity": "0.2717712595274689",
+        "eccentricity_error": "0.12347787",
+        "t_periastron": "-223.33879570267212",
+        "semi_amplitude_primary": "14.065285851619722",
+        "semi_amplitude_primary_error": "1.6082234",
+        "mass_function": "(0.43658096, NaN)",
+        "flags": "0",
+        "conf_spectro_period": "0.99997693",
+        "arg_periastron": "206.90424476778227",
+        "arg_periastron_error": "25.586102"
+      },
+      {
+        "source_id": "1949386600828819968",
+        "solution_type": "SB1",
+        "period": "348.79000285619173",
+        "period_error": "4.744286",
+        "eccentricity": "0.2968431740237504",
+        "eccentricity_error": "0.12299834",
+        "t_periastron": "36.504945421336835",
+        "semi_amplitude_primary": "22.58595256222755",
+        "semi_amplitude_primary_error": "2.785737",
+        "mass_function": "(0.36247838, NaN)",
+        "flags": "0",
+        "conf_spectro_period": "0.99999934",
+        "arg_periastron": "116.31012949956812",
+        "arg_periastron_error": "23.468533"
+      },
+      {
+        "source_id": "2259369440143024128",
+        "solution_type": "SB1",
+        "period": "52.643546598311495",
+        "period_error": "0.08954586",
+        "eccentricity": "0.6639068264115263",
+        "eccentricity_error": "0.08767215",
+        "t_periastron": "3.1037854979092305",
+        "semi_amplitude_primary": "52.69664570575962",
+        "semi_amplitude_primary_error": "7.3700113",
+        "mass_function": "(0.33371097, NaN)",
+        "flags": "54606145481867264",
+        "conf_spectro_period": "0.99990225",
+        "arg_periastron": "92.03943883823605",
+        "arg_periastron_error": "9.540082"
+      },
+      {
+        "source_id": "5308601194447335296",
+        "solution_type": "SB1",
+        "period": "899.2458158395995",
+        "period_error": "13.4749155",
+        "eccentricity": "0.3098924061982263",
+        "eccentricity_error": "0.04761135",
+        "t_periastron": "112.18719434536504",
+        "semi_amplitude_primary": "17.73897580711096",
+        "semi_amplitude_primary_error": "0.8884724",
+        "mass_function": "(0.446875, NaN)",
+        "flags": "54606145481867264",
+        "conf_spectro_period": "1.0",
+        "arg_periastron": "277.6309122032615",
+        "arg_periastron_error": "10.980312"
+      },
+      {
+        "source_id": "4632931233072288896",
+        "solution_type": "SB1",
+        "period": "1728.7811900582522",
+        "period_error": "78.75525",
+        "eccentricity": "0.4042100237343255",
+        "eccentricity_error": "0.056347553",
+        "t_periastron": "-358.0262169121088",
+        "semi_amplitude_primary": "16.006447925191743",
+        "semi_amplitude_primary_error": "1.0828462",
+        "mass_function": "(0.561961, NaN)",
+        "flags": "0",
+        "conf_spectro_period": "1.0",
+        "arg_periastron": "70.6445903205669",
+        "arg_periastron_error": "11.423739"
+      },
+      {
+        "source_id": "3099085814815953792",
+        "solution_type": "SB1",
+        "period": "270.2484394270707",
+        "period_error": "1.3320986",
+        "eccentricity": "0.12079515690769975",
+        "eccentricity_error": "0.09306558",
+        "t_periastron": "113.1183933364797",
+        "semi_amplitude_primary": "24.56187350631874",
+        "semi_amplitude_primary_error": "2.6575115",
+        "mass_function": "(0.40575653, NaN)",
+        "flags": "0",
+        "conf_spectro_period": "1.0",
+        "arg_periastron": "230.5209852058838",
+        "arg_periastron_error": "43.662037"
+      },
+      {
+        "source_id": "2923950964174723584",
+        "solution_type": "SB1",
+        "period": "140.79044151404705",
+        "period_error": "0.009029485",
+        "eccentricity": "0.005251691050423725",
+        "eccentricity_error": "0.0014823262",
+        "t_periastron": "63.82231313751524",
+        "semi_amplitude_primary": "27.375842987274602",
+        "semi_amplitude_primary_error": "0.034421466",
+        "mass_function": "(0.29919276, NaN)",
+        "flags": "0",
+        "conf_spectro_period": "1.0",
+        "arg_periastron": "351.5733444704301",
+        "arg_periastron_error": "13.189994"
+      },
+      {
+        "source_id": "4883510895115548928",
+        "solution_type": "SB1",
+        "period": "1689.8229237858395",
+        "period_error": "133.65492",
+        "eccentricity": "0.3766864211404702",
+        "eccentricity_error": "0.096436135",
+        "t_periastron": "213.79797823868347",
+        "semi_amplitude_primary": "16.89139542026592",
+        "semi_amplitude_primary_error": "1.5466424",
+        "mass_function": "(0.6705692, NaN)",
+        "flags": "0",
+        "conf_spectro_period": "1.0",
+        "arg_periastron": "256.3926641320767",
+        "arg_periastron_error": "15.943019"
+      },
+      {
+        "source_id": "5257513176953227648",
+        "solution_type": "SB1",
+        "period": "1170.4500382054484",
+        "period_error": "0.278576",
+        "eccentricity": "0.678883318827151",
+        "eccentricity_error": "0.0013279833",
+        "t_periastron": "-375.4535724756879",
+        "semi_amplitude_primary": "18.799032321408315",
+        "semi_amplitude_primary_error": "0.04556011",
+        "mass_function": "(0.31884366, NaN)",
+        "flags": "67108864",
+        "conf_spectro_period": "0.99066925",
+        "arg_periastron": "260.44115534878296",
+        "arg_periastron_error": "0.2361921"
+      },
+      {
+        "source_id": "5518145394599285248",
+        "solution_type": "SB1",
+        "period": "54.14416074852951",
+        "period_error": "0.0069311",
+        "eccentricity": "0.00834685299045056",
+        "eccentricity_error": "0.008487993",
+        "t_periastron": "-15.01067067367586",
+        "semi_amplitude_primary": "49.63414101101568",
+        "semi_amplitude_primary_error": "0.40545204",
+        "mass_function": "(0.685711, NaN)",
+        "flags": "268435456",
+        "conf_spectro_period": "1.0",
+        "arg_periastron": "188.90342099400706",
+        "arg_periastron_error": "46.51734"
+      },
+      {
+        "source_id": "2072289667014545792",
+        "solution_type": "SB1",
+        "period": "2.086178153958155",
+        "period_error": "5.0897517E-5",
+        "eccentricity": "0.3434492466206625",
+        "eccentricity_error": "0.05313144",
+        "t_periastron": "0.46880824347472766",
+        "semi_amplitude_primary": "171.03772597235854",
+        "semi_amplitude_primary_error": "16.456022",
+        "mass_function": "(0.89568406, NaN)",
+        "flags": "0",
+        "conf_spectro_period": "0.98901826",
+        "arg_periastron": "216.22325868487997",
+        "arg_periastron_error": "10.55258"
+      },
+      {
+        "source_id": "5218112727494813952",
+        "solution_type": "SB1",
+        "period": "139.9406163906771",
+        "period_error": "0.17589985",
+        "eccentricity": "0.2540290817152651",
+        "eccentricity_error": "0.030603983",
+        "t_periastron": "48.61909869713617",
+        "semi_amplitude_primary": "31.05330512952682",
+        "semi_amplitude_primary_error": "1.0418633",
+        "mass_function": "(0.39273977, NaN)",
+        "flags": "0",
+        "conf_spectro_period": "1.0",
+        "arg_periastron": "197.02842255327587",
+        "arg_periastron_error": "9.803428"
+      }
+    ],
+    "sha256": "93518a9c8c29d796666a06b08027d0fd60d2f7bc862dcb855bb843df2babccb0"
+  },
+  "nss_two_body_orbit_supp": {
+    "utc": "2026-12-12T12:59:25.573002+00:00",
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "adql": "SELECT source_id, solution_type,period,period_error FROM gaiadr4.nss_two_body_orbit_supp WHERE source_id IN (180245178822473344,211963306146865792,236674348946904192,843829411442724864,969777128375386496,997092948579595008,1293857493467063168,1864682733293254016,1949386600828819968,1977099276019785984,1980105753132084480,2015354309202181760,2072289667014545792,2077494755035436416,2085303692775557120,2103564828559484544,2259369440143024128,2282249624284239232,2923950964174723584,2946055236704251520,3060709457389900160,3099085814815953792,3316078695157768448,3552871134222794880,4478420918484111360,4632931233072288896,4702006058222771072,4883510895115548928,5033362304072191872,5218112727494813952,5257513176953227648,5308601194447335296,5518145394599285248,6071009669625828224,6569742852554137088)",
+    "rows": [
+      {
+        "source_id": "2946055236704251520",
+        "solution_type": "AstroSpectroSB1",
+        "period": "737.3281137573374",
+        "period_error": "0.24904482"
+      },
+      {
+        "source_id": "5257513176953227648",
+        "solution_type": "OrbitalAlternative",
+        "period": "1170.8773379573859",
+        "period_error": "1.0672914"
+      },
+      {
+        "source_id": "3316078695157768448",
+        "solution_type": "AstroSpectroSB1",
+        "period": "1403.4791124822666",
+        "period_error": "0.94204336"
+      },
+      {
+        "source_id": "4478420918484111360",
+        "solution_type": "AstroSpectroSB1",
+        "period": "385.08554858937106",
+        "period_error": "0.072929434"
+      },
+      {
+        "source_id": "5257513176953227648",
+        "solution_type": "AstroSpectroSB1",
+        "period": "1170.4764970350177",
+        "period_error": "0.2875319"
+      }
+    ],
+    "sha256": "e8117d97b6dfe80bfa54e59be1c7074041225dac862d6ad8c39e2acf8dbe5dc6"
+  },
+  "nss_vim_fl": {
+    "utc": "2026-12-12T12:59:26.824446+00:00",
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "adql": "SELECT source_id FROM gaiadr4.nss_vim_fl WHERE source_id IN (180245178822473344,211963306146865792,236674348946904192,843829411442724864,969777128375386496,997092948579595008,1293857493467063168,1864682733293254016,1949386600828819968,1977099276019785984,1980105753132084480,2015354309202181760,2072289667014545792,2077494755035436416,2085303692775557120,2103564828559484544,2259369440143024128,2282249624284239232,2923950964174723584,2946055236704251520,3060709457389900160,3099085814815953792,3316078695157768448,3552871134222794880,4478420918484111360,4632931233072288896,4702006058222771072,4883510895115548928,5033362304072191872,5218112727494813952,5257513176953227648,5308601194447335296,5518145394599285248,6071009669625828224,6569742852554137088)",
+    "rows": [],
+    "sha256": "f6db5247aff1b01ec5aa88f24c7204a524a23efcdf81fb1bd13ca234533c090f"
+  },
+  "retry_2015354309202181760": {
+    "utc": "2026-12-12T12:59:43.558210+00:00",
+    "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+    "adql": "SELECT main_id,ra,dec,otype,sp_type FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',349.8017025693084,63.1920527946174,0.001389))",
+    "rows": [],
+    "sha256": "099838c5b8071396857979dc1a342a2ab81cfcbf2a800765fd7f866b31f528dd"
+  },
+  "retry_2077494755035436416": {
+    "utc": "2026-12-12T12:59:43.558779+00:00",
+    "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+    "adql": "SELECT main_id,ra,dec,otype,sp_type FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',294.84438459030713,42.09522200689712,0.001389))",
+    "rows": [
+      {
+        "main_id": "TYC 3143-2169-1",
+        "ra": "294.84434098279",
+        "dec": "42.09515344268999",
+        "otype": "*",
+        "sp_type": ""
+      }
+    ],
+    "sha256": "24733a8187722bfb91a4551f764c9589732cebc3f1d67c1028814ccf5c6df49e"
+  },
+  "retry_2103564828559484544": {
+    "utc": "2026-12-12T12:59:43.559123+00:00",
+    "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+    "adql": "SELECT main_id,ra,dec,otype,sp_type FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',282.86556547773836,40.40258690580788,0.001389))",
+    "rows": [
+      {
+        "main_id": "HD 174983",
+        "ra": "282.86557774217",
+        "dec": "40.402577051120005",
+        "otype": "*",
+        "sp_type": "A0"
+      }
+    ],
+    "sha256": "2da5854cbb39b2c89ad3d98397590a17b89e34a8ead1dcf620c1a4b467a12095"
+  },
+  "retry_6071009669625828224": {
+    "utc": "2026-12-12T12:59:43.635770+00:00",
+    "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+    "adql": "SELECT main_id,ra,dec,otype,sp_type FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',183.0672578298236,-59.20840180017089,0.001389))",
+    "rows": [],
+    "sha256": "099838c5b8071396857979dc1a342a2ab81cfcbf2a800765fd7f866b31f528dd"
+  },
+  "rvs_two_body_orbit": {
+    "utc": "2026-12-12T12:59:28.792784+00:00",
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "adql": "SELECT source_id FROM gaiadr4.rvs_two_body_orbit WHERE source_id IN (180245178822473344,211963306146865792,236674348946904192,843829411442724864,969777128375386496,997092948579595008,1293857493467063168,1864682733293254016,1949386600828819968,1977099276019785984,1980105753132084480,2015354309202181760,2072289667014545792,2077494755035436416,2085303692775557120,2103564828559484544,2259369440143024128,2282249624284239232,2923950964174723584,2946055236704251520,3060709457389900160,3099085814815953792,3316078695157768448,3552871134222794880,4478420918484111360,4632931233072288896,4702006058222771072,4883510895115548928,5033362304072191872,5218112727494813952,5257513176953227648,5308601194447335296,5518145394599285248,6071009669625828224,6569742852554137088)",
+    "rows": [
+      {
+        "source_id": "2946055236704251520"
+      },
+      {
+        "source_id": "843829411442724864"
+      },
+      {
+        "source_id": "3552871134222794880"
+      },
+      {
+        "source_id": "1949386600828819968"
+      },
+      {
+        "source_id": "5257513176953227648"
+      },
+      {
+        "source_id": "1293857493467063168"
+      }
+    ],
+    "sha256": "cd8acd9ce652806dc8d58251cb45293ea32580c4c1111e214038568068089597"
+  },
+  "simbad_2015354309202181760": {
+    "utc": "2026-12-12T12:59:32.115079+00:00",
+    "endpoint": "https://simbad.cds.unistra.fr/simbad/sim-tap/sync",
+    "adql": "SELECT main_id,ra,dec,otype,sp_type FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',349.8017025693084,63.1920527946174,0.001389))",
+    "error": "simbad_2015354309202181760 failed with HTTP 404: Not Found"
+  },
+  "simbad_2077494755035436416": {
+    "utc": "2026-12-12T12:59:33.279086+00:00",
+    "endpoint": "https://simbad.cds.unistra.fr/simbad/sim-tap/sync",
+    "adql": "SELECT main_id,ra,dec,otype,sp_type FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',294.84438459030713,42.09522200689712,0.001389))",
+    "error": "simbad_2077494755035436416 failed with HTTP 404: Not Found"
+  },
+  "simbad_2103564828559484544": {
+    "utc": "2026-12-12T12:59:33.506939+00:00",
+    "endpoint": "https://simbad.cds.unistra.fr/simbad/sim-tap/sync",
+    "adql": "SELECT main_id,ra,dec,otype,sp_type FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',282.86556547773836,40.40258690580788,0.001389))",
+    "error": "simbad_2103564828559484544 failed with HTTP 404: Not Found"
+  },
+  "simbad_6071009669625828224": {
+    "utc": "2026-12-12T12:59:33.790049+00:00",
+    "endpoint": "https://simbad.cds.unistra.fr/simbad/sim-tap/sync",
+    "adql": "SELECT main_id,ra,dec,otype,sp_type FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',183.0672578298236,-59.20840180017089,0.001389))",
+    "error": "simbad_6071009669625828224 failed with HTTP 404: Not Found"
+  },
+  "simeb_1977099276019785984": {
+    "utc": "2026-12-12T13:02:44.567244+00:00",
+    "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+    "adql": "SELECT b.main_id,b.ra,b.dec,b.otype,i.id FROM basic AS b JOIN ident AS i ON b.oid=i.oidref WHERE 1=CONTAINS(POINT('ICRS',b.ra,b.dec),CIRCLE('ICRS',323.7858259815504,45.28288514009696,0.001389))",
+    "rows": [
+      {
+        "main_id": "Gaia DR3 1977099276019785984",
+        "ra": "323.78582137101165",
+        "dec": "45.282904543642495",
+        "otype": "EB*",
+        "id": "Gaia DR3 1977099276019785984"
+      }
+    ],
+    "sha256": "3230953358d1070c3c910e8dc6805e01926938d189a2ebd78d52b6ea5127c1fa"
+  },
+  "simeb_1980105753132084480": {
+    "utc": "2026-12-12T13:02:44.567627+00:00",
+    "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+    "adql": "SELECT b.main_id,b.ra,b.dec,b.otype,i.id FROM basic AS b JOIN ident AS i ON b.oid=i.oidref WHERE 1=CONTAINS(POINT('ICRS',b.ra,b.dec),CIRCLE('ICRS',332.0363899080504,51.60315017980056,0.001389))",
+    "rows": [
+      {
+        "main_id": "V* IP Lac",
+        "ra": "332.03644447512",
+        "dec": "51.60317745396",
+        "otype": "EB*",
+        "id": "TIC 326490800"
+      },
+      {
+        "main_id": "V* IP Lac",
+        "ra": "332.03644447512",
+        "dec": "51.60317745396",
+        "otype": "EB*",
+        "id": "ZTF J220808.72+513611.3"
+      },
+      {
+        "main_id": "V* IP Lac",
+        "ra": "332.03644447512",
+        "dec": "51.60317745396",
+        "otype": "EB*",
+        "id": "Gaia DR3 1980105753132084480"
+      },
+      {
+        "main_id": "V* IP Lac",
+        "ra": "332.03644447512",
+        "dec": "51.60317745396",
+        "otype": "EB*",
+        "id": "SV* VV   324"
+      },
+      {
+        "main_id": "V* IP Lac",
+        "ra": "332.03644447512",
+        "dec": "51.60317745396",
+        "otype": "EB*",
+        "id": "V* IP Lac"
+      },
+      {
+        "main_id": "V* IP Lac",
+        "ra": "332.03644447512",
+        "dec": "51.60317745396",
+        "otype": "EB*",
+        "id": "2MASS J22080874+5136113"
+      },
+      {
+        "main_id": "V* IP Lac",
+        "ra": "332.03644447512",
+        "dec": "51.60317745396",
+        "otype": "EB*",
+        "id": "Gaia DR2 1980105753132084480"
+      },
+      {
+        "main_id": "V* IP Lac",
+        "ra": "332.03644447512",
+        "dec": "51.60317745396",
+        "otype": "EB*",
+        "id": "ATO J332.0364+51.6031"
+      }
+    ],
+    "sha256": "c915b50c879b2953f803d27845fe4a50bb2ef0e1fb8077e0cd906f401531f958"
+  },
+  "simeb_4632931233072288896": {
+    "utc": "2026-12-12T13:02:44.666271+00:00",
+    "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+    "adql": "SELECT b.main_id,b.ra,b.dec,b.otype,i.id FROM basic AS b JOIN ident AS i ON b.oid=i.oidref WHERE 1=CONTAINS(POINT('ICRS',b.ra,b.dec),CIRCLE('ICRS',37.32360363908611,-77.75601976766897,0.001389))",
+    "rows": [
+      {
+        "main_id": "TYC 9353-516-1",
+        "ra": "37.32327457678",
+        "dec": "-77.75601172839",
+        "otype": "EB*",
+        "id": "TIC 50492743"
+      },
+      {
+        "main_id": "TYC 9353-516-1",
+        "ra": "37.32327457678",
+        "dec": "-77.75601172839",
+        "otype": "EB*",
+        "id": "Gaia DR3 4632931233072288896"
+      },
+      {
+        "main_id": "TYC 9353-516-1",
+        "ra": "37.32327457678",
+        "dec": "-77.75601172839",
+        "otype": "EB*",
+        "id": "TYC 9353-516-1"
+      },
+      {
+        "main_id": "TYC 9353-516-1",
+        "ra": "37.32327457678",
+        "dec": "-77.75601172839",
+        "otype": "EB*",
+        "id": "RAVE J022917.6-774522"
+      },
+      {
+        "main_id": "TYC 9353-516-1",
+        "ra": "37.32327457678",
+        "dec": "-77.75601172839",
+        "otype": "EB*",
+        "id": "2MASS J02291758-7745215"
+      },
+      {
+        "main_id": "TYC 9353-516-1",
+        "ra": "37.32327457678",
+        "dec": "-77.75601172839",
+        "otype": "EB*",
+        "id": "Gaia DR1 4632931228775971456"
+      },
+      {
+        "main_id": "TYC 9353-516-1",
+        "ra": "37.32327457678",
+        "dec": "-77.75601172839",
+        "otype": "EB*",
+        "id": "Gaia DR2 4632931233072288896"
+      }
+    ],
+    "sha256": "17b93a388502c351c954a6d65611a46d5f949e0dbc450c593762d0935cf1beff"
+  },
+  "simeb_4702006058222771072": {
+    "utc": "2026-12-12T13:02:44.668112+00:00",
+    "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+    "adql": "SELECT b.main_id,b.ra,b.dec,b.otype,i.id FROM basic AS b JOIN ident AS i ON b.oid=i.oidref WHERE 1=CONTAINS(POINT('ICRS',b.ra,b.dec),CIRCLE('ICRS',5.461781449289713,-70.77852329153215,0.001389))",
+    "rows": [
+      {
+        "main_id": "ASASSN-V J002150.83-704642.5",
+        "ra": "5.4616175272991665",
+        "dec": "-70.7784833116275",
+        "otype": "EB*",
+        "id": "Gaia DR2 4702006058222771072"
+      },
+      {
+        "main_id": "ASASSN-V J002150.83-704642.5",
+        "ra": "5.4616175272991665",
+        "dec": "-70.7784833116275",
+        "otype": "EB*",
+        "id": "UCAC4 097-000312"
+      },
+      {
+        "main_id": "ASASSN-V J002150.83-704642.5",
+        "ra": "5.4616175272991665",
+        "dec": "-70.7784833116275",
+        "otype": "EB*",
+        "id": "2MASS J00215078-7046425"
+      },
+      {
+        "main_id": "ASASSN-V J002150.83-704642.5",
+        "ra": "5.4616175272991665",
+        "dec": "-70.7784833116275",
+        "otype": "EB*",
+        "id": "Gaia DR3 4702006058222771072"
+      },
+      {
+        "main_id": "ASASSN-V J002150.83-704642.5",
+        "ra": "5.4616175272991665",
+        "dec": "-70.7784833116275",
+        "otype": "EB*",
+        "id": "ASASSN-V J002150.83-704642.5"
+      },
+      {
+        "main_id": "ASASSN-V J002150.83-704642.5",
+        "ra": "5.4616175272991665",
+        "dec": "-70.7784833116275",
+        "otype": "EB*",
+        "id": "4XMM J002150.5-704640"
+      }
+    ],
+    "sha256": "67eff0816e724d7eb343516763207871b64cc66301fea0223033adb1e66290ed"
+  },
+  "simeb_4883510895115548928": {
+    "utc": "2026-12-12T13:02:44.682588+00:00",
+    "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+    "adql": "SELECT b.main_id,b.ra,b.dec,b.otype,i.id FROM basic AS b JOIN ident AS i ON b.oid=i.oidref WHERE 1=CONTAINS(POINT('ICRS',b.ra,b.dec),CIRCLE('ICRS',60.5900180996999,-32.001083702562575,0.001389))",
+    "rows": [
+      {
+        "main_id": "Gaia DR3 4883510895115548928",
+        "ra": "60.59014565253625",
+        "dec": "-32.001039102306386",
+        "otype": "EB*",
+        "id": "Gaia DR3 4883510895115548928"
+      }
+    ],
+    "sha256": "541c04dfe30722e5b70364a8424b4887826e89e76a0ec65ce7b8d7044f5a4e9d"
+  },
+  "simeb_997092948579595008": {
+    "utc": "2026-12-12T13:02:44.566546+00:00",
+    "endpoint": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+    "adql": "SELECT b.main_id,b.ra,b.dec,b.otype,i.id FROM basic AS b JOIN ident AS i ON b.oid=i.oidref WHERE 1=CONTAINS(POINT('ICRS',b.ra,b.dec),CIRCLE('ICRS',92.80993249191062,55.288606705089165,0.001389))",
+    "rows": [
+      {
+        "main_id": "TYC 3755-669-1",
+        "ra": "92.80996213997",
+        "dec": "55.288706199909996",
+        "otype": "*",
+        "id": "TIC 322547568"
+      },
+      {
+        "main_id": "TYC 3755-669-1",
+        "ra": "92.80996213997",
+        "dec": "55.288706199909996",
+        "otype": "*",
+        "id": "Gaia DR3 997092948579595008"
+      },
+      {
+        "main_id": "TYC 3755-669-1",
+        "ra": "92.80996213997",
+        "dec": "55.288706199909996",
+        "otype": "*",
+        "id": "2MASS J06111438+5517194"
+      },
+      {
+        "main_id": "TYC 3755-669-1",
+        "ra": "92.80996213997",
+        "dec": "55.288706199909996",
+        "otype": "*",
+        "id": "GSC 03755-00669"
+      },
+      {
+        "main_id": "TYC 3755-669-1",
+        "ra": "92.80996213997",
+        "dec": "55.288706199909996",
+        "otype": "*",
+        "id": "TYC 3755-669-1"
+      },
+      {
+        "main_id": "TYC 3755-669-1",
+        "ra": "92.80996213997",
+        "dec": "55.288706199909996",
+        "otype": "*",
+        "id": "Gaia DR1 997092944282998016"
+      },
+      {
+        "main_id": "TYC 3755-669-1",
+        "ra": "92.80996213997",
+        "dec": "55.288706199909996",
+        "otype": "*",
+        "id": "Gaia DR2 997092944282998016"
+      }
+    ],
+    "sha256": "e8e4a0f412c5d1ee0b85955aa358f36f5add1c1d4515888e06b2c695ecac2178"
+  },
+  "vari_eclipsing_binary": {
+    "utc": "2026-12-12T12:59:30.085837+00:00",
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "adql": "SELECT source_id FROM gaiadr4.vari_eclipsing_binary WHERE source_id IN (180245178822473344,211963306146865792,236674348946904192,843829411442724864,969777128375386496,997092948579595008,1293857493467063168,1864682733293254016,1949386600828819968,1977099276019785984,1980105753132084480,2015354309202181760,2072289667014545792,2077494755035436416,2085303692775557120,2103564828559484544,2259369440143024128,2282249624284239232,2923950964174723584,2946055236704251520,3060709457389900160,3099085814815953792,3316078695157768448,3552871134222794880,4478420918484111360,4632931233072288896,4702006058222771072,4883510895115548928,5033362304072191872,5218112727494813952,5257513176953227648,5308601194447335296,5518145394599285248,6071009669625828224,6569742852554137088)",
+    "rows": [
+      {
+        "source_id": "1980105753132084480"
+      },
+      {
+        "source_id": "4702006058222771072"
+      },
+      {
+        "source_id": "4883510895115548928"
+      },
+      {
+        "source_id": "997092948579595008"
+      },
+      {
+        "source_id": "4632931233072288896"
+      },
+      {
+        "source_id": "1977099276019785984"
+      }
+    ],
+    "sha256": "72b146d9af08bf6c9a980586122130abda178f5e28d5e74f446a8951d263f2a7"
+  },
+  "vari_planetary_transit": {
+    "utc": "2026-12-12T12:59:29.887952+00:00",
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "adql": "SELECT source_id FROM gaiadr4.vari_planetary_transit WHERE source_id IN (180245178822473344,211963306146865792,236674348946904192,843829411442724864,969777128375386496,997092948579595008,1293857493467063168,1864682733293254016,1949386600828819968,1977099276019785984,1980105753132084480,2015354309202181760,2072289667014545792,2077494755035436416,2085303692775557120,2103564828559484544,2259369440143024128,2282249624284239232,2923950964174723584,2946055236704251520,3060709457389900160,3099085814815953792,3316078695157768448,3552871134222794880,4478420918484111360,4632931233072288896,4702006058222771072,4883510895115548928,5033362304072191872,5218112727494813952,5257513176953227648,5308601194447335296,5518145394599285248,6071009669625828224,6569742852554137088)",
+    "rows": [],
+    "sha256": "f6db5247aff1b01ec5aa88f24c7204a524a23efcdf81fb1bd13ca234533c090f"
+  },
+  "wide": {
+    "utc": "2026-12-12T13:01:33.348369+00:00",
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "adql": "SELECT source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag,bp_rp,ruwe FROM gaiadr4.gaia_source WHERE source_id IN (2077494755035436416,2077494755029839616)",
+    "rows": [
+      {
+        "source_id": "2077494755029839616",
+        "ra": "294.84377395067565",
+        "dec": "42.09433663797639",
+        "parallax": "3.0002106385786265",
+        "parallax_error": "0.19826664",
+        "pmra": "4.751046867336089",
+        "pmdec": "14.966388649138633",
+        "phot_g_mean_mag": "17.843124",
+        "bp_rp": "1.1484976",
+        "ruwe": "1.4399998"
+      },
+      {
+        "source_id": "2077494755035436416",
+        "ra": "294.84438459030713",
+        "dec": "42.09522200689712",
+        "parallax": "3.4715953328927025",
+        "parallax_error": "0.06479906",
+        "pmra": "5.569641916633582",
+        "pmdec": "14.222339545213918",
+        "phot_g_mean_mag": "10.142827",
+        "bp_rp": "0.6274147",
+        "ruwe": "5.8549805"
+      }
+    ],
+    "sha256": "7e08648aab27af779d1f92cc8d71fbd3e84df664444097fe7e65a580700bf5ff"
+  }
+}

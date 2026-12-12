@@ -1,0 +1,22 @@
+{
+  "source_id": "4883510895115548928",
+  "filename": "4883510895115548928.epoch_astrometry.csv",
+  "epoch_sha256": "bfeaae7a0c2b14b54b34654240f98e6e2c32549aeb8a619ee7ff87a0ba61de9b",
+  "points_sha256": "b0d234dd608a9fc8e15669921515d0a6b42ffe8973b308c05321f838b488cdbb",
+  "original_fit": {
+    "period": 1775.7778507875187,
+    "period_error": 24.807050042055913,
+    "eccentricity": 0.4024334483384754,
+    "eccentricity_error": 0.013207130929157483,
+    "t_periastron": 189.34012614774224,
+    "arg_periastron": 254.68594402050968,
+    "inclination": 104.1786152552782,
+    "semi_major_axis": 2.0409672946491733,
+    "parallax": 2.181358743005648,
+    "jitter": 0.022335091237655195,
+    "max_phase_gap": 0.05467561476417523,
+    "n_cycles": 1.0657471024028,
+    "n_transits": 89,
+    "dbic_vs_jerk": 456.09933472196235
+  }
+}

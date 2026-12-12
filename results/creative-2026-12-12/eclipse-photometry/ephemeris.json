@@ -1,0 +1,21 @@
+{
+  "reference_time": 2672.8027965240876,
+  "frequency": 0.7344905534752126,
+  "frequency_error": 4.377834e-06,
+  "geom_model_gaussian1_phase": 0.37998804,
+  "geom_model_gaussian1_phase_error": 0.0029668594,
+  "geom_model_gaussian1_sigma": 0.022518078,
+  "geom_model_gaussian1_sigma_error": 0.004521253,
+  "geom_model_gaussian1_depth": 0.059666127,
+  "geom_model_gaussian1_depth_error": 0.010005211,
+  "geom_model_gaussian2_phase": 0.87736064,
+  "geom_model_gaussian2_phase_error": 0.0016282714,
+  "geom_model_gaussian2_sigma": 0.017937835,
+  "geom_model_gaussian2_sigma_error": 0.0013406702,
+  "geom_model_gaussian2_depth": 0.254004,
+  "geom_model_gaussian2_depth_error": 0.013483879,
+  "source_id": "4883510895115548928",
+  "ra": 60.5900180996999,
+  "dec": -32.001083702562575,
+  "measurement_sha256": "ded39f00aa0746300a98b7d158e99e07c0dae6d7b15aa2c337ea2bfbea0c673e"
+}

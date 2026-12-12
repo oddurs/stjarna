@@ -1,0 +1,643 @@
+{
+  "source_id": "4883510895115548928",
+  "nominal": {
+    "offset": 0.0,
+    "slope": 2.69654465658279,
+    "n_eclipse": 22,
+    "rms_mas": {
+      "orbit_only": 0.23342895264052496,
+      "eclipse": 0.04200986257205039,
+      "static": 0.22386659810102671,
+      "drifting": 0.09829425498432182,
+      "static_plus_orbit": 0.03766581349059103,
+      "drifting_plus_orbit": 0.034652066039013364
+    },
+    "blocks": [
+      {
+        "block": 1,
+        "train_slope": 2.6571897688770427,
+        "n": 21,
+        "eclipsed": 5,
+        "held_out_rms_mas": {
+          "orbit_only": 0.23828561759308445,
+          "eclipse": 0.05911884896377082,
+          "static": 0.2642662702143726,
+          "drifting": 0.4585097088687466,
+          "static_plus_orbit": 0.052565579036879556,
+          "drifting_plus_orbit": 0.11681463840892314
+        }
+      },
+      {
+        "block": 2,
+        "train_slope": 2.724259231458542,
+        "n": 21,
+        "eclipsed": 4,
+        "held_out_rms_mas": {
+          "orbit_only": 0.15654733156854145,
+          "eclipse": 0.03220334442153946,
+          "static": 0.13945457736822817,
+          "drifting": 0.09215948326209357,
+          "static_plus_orbit": 0.032811824836068385,
+          "drifting_plus_orbit": 0.04196894569385637
+        }
+      },
+      {
+        "block": 3,
+        "train_slope": 2.842808656385564,
+        "n": 20,
+        "eclipsed": 5,
+        "held_out_rms_mas": {
+          "orbit_only": 0.28480779260604067,
+          "eclipse": 0.07596344639033821,
+          "static": 0.49090524446118367,
+          "drifting": 0.20550910130633612,
+          "static_plus_orbit": 0.05950781107009049,
+          "drifting_plus_orbit": 0.07137375869595437
+        }
+      },
+      {
+        "block": 4,
+        "train_slope": 2.6804088278034754,
+        "n": 20,
+        "eclipsed": 4,
+        "held_out_rms_mas": {
+          "orbit_only": 0.10094435464339664,
+          "eclipse": 0.06499446549072299,
+          "static": 0.09040588522132259,
+          "drifting": 0.097170600251839,
+          "static_plus_orbit": 0.06901998297308948,
+          "drifting_plus_orbit": 0.06630271282825867
+        }
+      },
+      {
+        "block": 5,
+        "train_slope": 2.5988358430851792,
+        "n": 20,
+        "eclipsed": 4,
+        "held_out_rms_mas": {
+          "orbit_only": 0.33792813946238787,
+          "eclipse": 0.07613093055052114,
+          "static": 0.475688922655335,
+          "drifting": 0.48567413728393,
+          "static_plus_orbit": 0.06669135478013834,
+          "drifting_plus_orbit": 0.12028657664323897
+        }
+      }
+    ],
+    "held_out_rms_mas": {
+      "orbit_only": 0.2388091889902835,
+      "eclipse": 0.0634766325661455,
+      "static": 0.3340745446392502,
+      "drifting": 0.31845713645012563,
+      "static_plus_orbit": 0.05736778179013103,
+      "drifting_plus_orbit": 0.08871249932495535
+    },
+    "leave_one_out_slope_range": [
+      2.6238467039418074,
+      2.7619655846595514
+    ],
+    "max_phase_gap": 0.03335257329391084,
+    "out_of_eclipse_rms_mas": 0.027470582571210485,
+    "large_residuals": 15,
+    "large_in_eclipse": 15,
+    "axis_mas": 2.035568242135891,
+    "inc_deg": 104.34740800854172,
+    "plx_mas": 2.1821300530268934,
+    "primary": {
+      "n": 15,
+      "slope": 2.687054610831056,
+      "positive": 9,
+      "negative": 6,
+      "matching_sign": 14
+    },
+    "secondary": {
+      "n": 7,
+      "slope": 3.016946029124627,
+      "positive": 0,
+      "negative": 7,
+      "matching_sign": 5
+    }
+  },
+  "conditional_mass_light": [
+    {
+      "k_kms": 15.34475302026592,
+      "axis_ratio": 0.4093207285651154,
+      "mass_fraction": 0.5901686536902677,
+      "light_fraction": 0.348600390385474,
+      "eb_solar": 1.5877644527662276,
+      "other_solar": 1.1025926897863112,
+      "predicted_slope_if_rv_source_eclipses_and_axis_reverses": 3.4430719731823167
+    },
+    {
+      "k_kms": 16.89139542026592,
+      "axis_ratio": 0.3718417176103336,
+      "mass_fraction": 0.6131786517510897,
+      "light_fraction": 0.3851732486819759,
+      "eb_solar": 1.9619194715589763,
+      "other_solar": 1.237669206155438,
+      "predicted_slope_if_rv_source_eclipses_and_axis_reverses": 3.6893163210049935
+    },
+    {
+      "k_kms": 18.43803782026592,
+      "axis_ratio": 0.3406504285940562,
+      "mass_fraction": 0.633742210636703,
+      "light_fraction": 0.4178576549651655,
+      "eb_solar": 2.388787288109205,
+      "other_solar": 1.3805486469380401,
+      "predicted_slope_if_rv_source_eclipses_and_axis_reverses": 3.93556066882767
+    }
+  ],
+  "sb1_timing": {
+    "offset": 0.0,
+    "slope": 2.74723630474318,
+    "n_eclipse": 22,
+    "rms_mas": {
+      "orbit_only": 0.2364454868727634,
+      "eclipse": 0.05271114741000109,
+      "static": 0.226155147833768,
+      "drifting": 0.10381517291377344,
+      "static_plus_orbit": 0.045128458791448466,
+      "drifting_plus_orbit": 0.04275306390495044
+    },
+    "blocks": [
+      {
+        "block": 1,
+        "train_slope": 2.720279554753735,
+        "n": 21,
+        "eclipsed": 5,
+        "held_out_rms_mas": {
+          "orbit_only": 0.267770338398982,
+          "eclipse": 0.09381341386565796,
+          "static": 0.2965249846325,
+          "drifting": 0.5031989628549021,
+          "static_plus_orbit": 0.08315519942283363,
+          "drifting_plus_orbit": 0.17506595595481672
+        }
+      },
+      {
+        "block": 2,
+        "train_slope": 2.7809908050509002,
+        "n": 21,
+        "eclipsed": 4,
+        "held_out_rms_mas": {
+          "orbit_only": 0.15843131724657555,
+          "eclipse": 0.03675607508285467,
+          "static": 0.14080125384103348,
+          "drifting": 0.09781433072260473,
+          "static_plus_orbit": 0.038599355924804686,
+          "drifting_plus_orbit": 0.04786902079594043
+        }
+      },
+      {
+        "block": 3,
+        "train_slope": 3.005959016991583,
+        "n": 20,
+        "eclipsed": 5,
+        "held_out_rms_mas": {
+          "orbit_only": 0.29365658455260346,
+          "eclipse": 0.09381783936979757,
+          "static": 0.5017460414997377,
+          "drifting": 0.2294820655895179,
+          "static_plus_orbit": 0.06566583366250021,
+          "drifting_plus_orbit": 0.07040870717527188
+        }
+      },
+      {
+        "block": 4,
+        "train_slope": 2.703728873263693,
+        "n": 20,
+        "eclipsed": 4,
+        "held_out_rms_mas": {
+          "orbit_only": 0.10716414549889726,
+          "eclipse": 0.08483821146211937,
+          "static": 0.09445798670493495,
+          "drifting": 0.1132292012735603,
+          "static_plus_orbit": 0.0882464438554312,
+          "drifting_plus_orbit": 0.08791837050619306
+        }
+      },
+      {
+        "block": 5,
+        "train_slope": 2.5606309248264747,
+        "n": 20,
+        "eclipsed": 4,
+        "held_out_rms_mas": {
+          "orbit_only": 0.38772878546267875,
+          "eclipse": 0.1837825840263471,
+          "static": 0.519642957921041,
+          "drifting": 0.547837443048983,
+          "static_plus_orbit": 0.16576175266377585,
+          "drifting_plus_orbit": 0.21281271595420498
+        }
+      }
+    ],
+    "held_out_rms_mas": {
+      "orbit_only": 0.2618536722942434,
+      "eclipse": 0.10885762536447996,
+      "static": 0.3553070662322149,
+      "drifting": 0.3546675924938167,
+      "static_plus_orbit": 0.09741897342295645,
+      "drifting_plus_orbit": 0.13472032517732938
+    },
+    "leave_one_out_slope_range": [
+      2.6275337703172346,
+      2.8294453508124273
+    ],
+    "max_phase_gap": 0.03335257329391084,
+    "out_of_eclipse_rms_mas": 0.036874902999024406,
+    "large_residuals": 16,
+    "large_in_eclipse": 14,
+    "axis_mas": 1.9770151651746188,
+    "inc_deg": 104.74356512536062,
+    "plx_mas": 2.1779378969653846,
+    "primary": {
+      "n": 15,
+      "slope": 2.7342119772408213,
+      "positive": 9,
+      "negative": 6,
+      "matching_sign": 14
+    },
+    "secondary": {
+      "n": 7,
+      "slope": 3.229817226749103,
+      "positive": 0,
+      "negative": 7,
+      "matching_sign": 4
+    }
+  },
+  "masks": {
+    "0.001": {
+      "offset": 0.0,
+      "slope": 2.702464777600237,
+      "n_eclipse": 27,
+      "rms_mas": {
+        "orbit_only": 0.2338338528090964,
+        "eclipse": 0.04245113341474912,
+        "static": 0.22438517620025117,
+        "drifting": 0.09861686511982061,
+        "static_plus_orbit": 0.037853715864500245,
+        "drifting_plus_orbit": 0.03470033885388495
+      },
+      "blocks": [
+        {
+          "block": 1,
+          "train_slope": 2.664672934174329,
+          "n": 21,
+          "eclipsed": 5,
+          "held_out_rms_mas": {
+            "orbit_only": 0.2364521078851161,
+            "eclipse": 0.06006241198198184,
+            "static": 0.2620425143984415,
+            "drifting": 0.45865959069526574,
+            "static_plus_orbit": 0.05450343129283112,
+            "drifting_plus_orbit": 0.11337982349033111
+          }
+        },
+        {
+          "block": 2,
+          "train_slope": 2.7338331738084674,
+          "n": 21,
+          "eclipsed": 5,
+          "held_out_rms_mas": {
+            "orbit_only": 0.15651300551721242,
+            "eclipse": 0.032724315009079206,
+            "static": 0.13964654803618082,
+            "drifting": 0.09213758409917219,
+            "static_plus_orbit": 0.032814606382965766,
+            "drifting_plus_orbit": 0.0418309267471964
+          }
+        },
+        {
+          "block": 3,
+          "train_slope": 2.851311176064882,
+          "n": 20,
+          "eclipsed": 7,
+          "held_out_rms_mas": {
+            "orbit_only": 0.2847889896629557,
+            "eclipse": 0.07686854135967319,
+            "static": 0.4917572969800055,
+            "drifting": 0.20540097420263298,
+            "static_plus_orbit": 0.058936240388924165,
+            "drifting_plus_orbit": 0.0714406901392016
+          }
+        },
+        {
+          "block": 4,
+          "train_slope": 2.6871755922218767,
+          "n": 20,
+          "eclipsed": 4,
+          "held_out_rms_mas": {
+            "orbit_only": 0.10089296852572716,
+            "eclipse": 0.06405335354695672,
+            "static": 0.09062299707476781,
+            "drifting": 0.0966260178614011,
+            "static_plus_orbit": 0.0683736308544124,
+            "drifting_plus_orbit": 0.06539621509596195
+          }
+        },
+        {
+          "block": 5,
+          "train_slope": 2.5979348535551687,
+          "n": 20,
+          "eclipsed": 6,
+          "held_out_rms_mas": {
+            "orbit_only": 0.3377700058568946,
+            "eclipse": 0.07608091592548952,
+            "static": 0.47556653076358846,
+            "drifting": 0.4848747812776344,
+            "static_plus_orbit": 0.06696686286700812,
+            "drifting_plus_orbit": 0.11963946011003114
+          }
+        }
+      ],
+      "held_out_rms_mas": {
+        "orbit_only": 0.23837643357088079,
+        "eclipse": 0.06372767329393546,
+        "static": 0.3339534726109995,
+        "drifting": 0.31821516746906936,
+        "static_plus_orbit": 0.05753564638491786,
+        "drifting_plus_orbit": 0.08748006934854274
+      },
+      "leave_one_out_slope_range": [
+        2.623916245586722,
+        2.7683364730452453
+      ],
+      "max_phase_gap": 0.03335257329391084,
+      "out_of_eclipse_rms_mas": 0.0274184393528116,
+      "large_residuals": 15,
+      "large_in_eclipse": 15,
+      "axis_mas": 2.0351937291744076,
+      "inc_deg": 104.24680977399846,
+      "plx_mas": 2.1806872707324314,
+      "primary": {
+        "n": 17,
+        "slope": 2.691108467150638,
+        "positive": 9,
+        "negative": 8,
+        "matching_sign": 15
+      },
+      "secondary": {
+        "n": 10,
+        "slope": 3.096188815489387,
+        "positive": 2,
+        "negative": 8,
+        "matching_sign": 8
+      }
+    },
+    "0.01": {
+      "offset": 0.0,
+      "slope": 2.6944805299497707,
+      "n_eclipse": 19,
+      "rms_mas": {
+        "orbit_only": 0.23331571380071853,
+        "eclipse": 0.042175585942461666,
+        "static": 0.2238693065931742,
+        "drifting": 0.09828223069312855,
+        "static_plus_orbit": 0.03773681825973375,
+        "drifting_plus_orbit": 0.03469774151432393
+      },
+      "blocks": [
+        {
+          "block": 1,
+          "train_slope": 2.651768215737544,
+          "n": 21,
+          "eclipsed": 5,
+          "held_out_rms_mas": {
+            "orbit_only": 0.23785307413567994,
+            "eclipse": 0.058177969191386104,
+            "static": 0.2640470774299691,
+            "drifting": 0.45894392747119234,
+            "static_plus_orbit": 0.05118162152149107,
+            "drifting_plus_orbit": 0.11772857807219056
+          }
+        },
+        {
+          "block": 2,
+          "train_slope": 2.721627669784947,
+          "n": 21,
+          "eclipsed": 4,
+          "held_out_rms_mas": {
+            "orbit_only": 0.15532737753313372,
+            "eclipse": 0.032076470125893417,
+            "static": 0.13900681682690727,
+            "drifting": 0.09226291396567529,
+            "static_plus_orbit": 0.03250696464597361,
+            "drifting_plus_orbit": 0.041761552498362386
+          }
+        },
+        {
+          "block": 3,
+          "train_slope": 2.848395247910856,
+          "n": 20,
+          "eclipsed": 4,
+          "held_out_rms_mas": {
+            "orbit_only": 0.2851071162026153,
+            "eclipse": 0.07593084153835801,
+            "static": 0.4914619275202978,
+            "drifting": 0.20597342189544599,
+            "static_plus_orbit": 0.059375726164665826,
+            "drifting_plus_orbit": 0.07138190259310048
+          }
+        },
+        {
+          "block": 4,
+          "train_slope": 2.680247989474854,
+          "n": 20,
+          "eclipsed": 4,
+          "held_out_rms_mas": {
+            "orbit_only": 0.09839734049613029,
+            "eclipse": 0.06078819597278038,
+            "static": 0.08838566314277456,
+            "drifting": 0.09438777679320941,
+            "static_plus_orbit": 0.06516566182056378,
+            "drifting_plus_orbit": 0.06246100707177966
+          }
+        },
+        {
+          "block": 5,
+          "train_slope": 2.5903185803819238,
+          "n": 20,
+          "eclipsed": 2,
+          "held_out_rms_mas": {
+            "orbit_only": 0.3368405598208361,
+            "eclipse": 0.07414681995964927,
+            "static": 0.4740088835705743,
+            "drifting": 0.4835162334480503,
+            "static_plus_orbit": 0.06388052528954888,
+            "drifting_plus_orbit": 0.11849882965562775
+          }
+        }
+      ],
+      "held_out_rms_mas": {
+        "orbit_only": 0.23811571585852334,
+        "eclipse": 0.06198150137251863,
+        "static": 0.33358633985110697,
+        "drifting": 0.31784233466345185,
+        "static_plus_orbit": 0.05550629011878564,
+        "drifting_plus_orbit": 0.0879203892144426
+      },
+      "leave_one_out_slope_range": [
+        2.6198391405822066,
+        2.759910226666424
+      ],
+      "max_phase_gap": 0.03335257329391084,
+      "out_of_eclipse_rms_mas": 0.027445831570972985,
+      "large_residuals": 15,
+      "large_in_eclipse": 15,
+      "axis_mas": 2.0359552104182366,
+      "inc_deg": 104.32044366465918,
+      "plx_mas": 2.181164461464659,
+      "primary": {
+        "n": 12,
+        "slope": 2.6850843952056906,
+        "positive": 7,
+        "negative": 5,
+        "matching_sign": 12
+      },
+      "secondary": {
+        "n": 7,
+        "slope": 3.030421716805719,
+        "positive": 0,
+        "negative": 7,
+        "matching_sign": 5
+      }
+    },
+    "0.02": {
+      "offset": 0.0,
+      "slope": 2.6970972817410006,
+      "n_eclipse": 17,
+      "rms_mas": {
+        "orbit_only": 0.23339651180017937,
+        "eclipse": 0.04207344974211367,
+        "static": 0.22394167454144326,
+        "drifting": 0.09855515467688228,
+        "static_plus_orbit": 0.03764910969502117,
+        "drifting_plus_orbit": 0.03463966576494694
+      },
+      "blocks": [
+        {
+          "block": 1,
+          "train_slope": 2.651768215737544,
+          "n": 21,
+          "eclipsed": 3,
+          "held_out_rms_mas": {
+            "orbit_only": 0.23785307413567994,
+            "eclipse": 0.058177969191386104,
+            "static": 0.2640470774299691,
+            "drifting": 0.45894392747119234,
+            "static_plus_orbit": 0.05118162152149107,
+            "drifting_plus_orbit": 0.11772857807219056
+          }
+        },
+        {
+          "block": 2,
+          "train_slope": 2.724240791183357,
+          "n": 21,
+          "eclipsed": 4,
+          "held_out_rms_mas": {
+            "orbit_only": 0.15540500904720742,
+            "eclipse": 0.03180052593776648,
+            "static": 0.1390429112785234,
+            "drifting": 0.09211786555101494,
+            "static_plus_orbit": 0.03221112210337419,
+            "drifting_plus_orbit": 0.04147376357106226
+          }
+        },
+        {
+          "block": 3,
+          "train_slope": 2.8525418999520906,
+          "n": 20,
+          "eclipsed": 4,
+          "held_out_rms_mas": {
+            "orbit_only": 0.28555975644456383,
+            "eclipse": 0.07527154849614424,
+            "static": 0.491669465224705,
+            "drifting": 0.20678956578632962,
+            "static_plus_orbit": 0.05907211360725988,
+            "drifting_plus_orbit": 0.07165920227371397
+          }
+        },
+        {
+          "block": 4,
+          "train_slope": 2.681809849212654,
+          "n": 20,
+          "eclipsed": 4,
+          "held_out_rms_mas": {
+            "orbit_only": 0.09709525969070897,
+            "eclipse": 0.05851010496333984,
+            "static": 0.08730855330072208,
+            "drifting": 0.0921382450931029,
+            "static_plus_orbit": 0.06297496345297991,
+            "drifting_plus_orbit": 0.05995108014081067
+          }
+        },
+        {
+          "block": 5,
+          "train_slope": 2.5961658870810074,
+          "n": 20,
+          "eclipsed": 2,
+          "held_out_rms_mas": {
+            "orbit_only": 0.3350570742176135,
+            "eclipse": 0.07009898513917992,
+            "static": 0.47249390266529023,
+            "drifting": 0.48348277290253916,
+            "static_plus_orbit": 0.05995411569002535,
+            "drifting_plus_orbit": 0.11379364712464815
+          }
+        }
+      ],
+      "held_out_rms_mas": {
+        "orbit_only": 0.23763382142623649,
+        "eclipse": 0.06042148225294894,
+        "static": 0.3331721024852372,
+        "drifting": 0.31779817359716533,
+        "static_plus_orbit": 0.054033081956698,
+        "drifting_plus_orbit": 0.08636137381423066
+      },
+      "leave_one_out_slope_range": [
+        2.6230743503111644,
+        2.7626227696958017
+      ],
+      "max_phase_gap": 0.03335257329391084,
+      "out_of_eclipse_rms_mas": 0.02749182999786777,
+      "large_residuals": 15,
+      "large_in_eclipse": 15,
+      "axis_mas": 2.0349701650141157,
+      "inc_deg": 104.30966775092077,
+      "plx_mas": 2.181605883047035,
+      "primary": {
+        "n": 11,
+        "slope": 2.6883125443298117,
+        "positive": 6,
+        "negative": 5,
+        "matching_sign": 11
+      },
+      "secondary": {
+        "n": 6,
+        "slope": 3.1050519243037624,
+        "positive": 0,
+        "negative": 6,
+        "matching_sign": 5
+      }
+    }
+  },
+  "harmonic_checks": {
+    "0.5": {
+      "orbit_only": 0.23624448694791103,
+      "eclipse": 0.1784678556716871,
+      "static": 0.2551806243144197,
+      "drifting": 0.3880186963696838,
+      "static_plus_orbit": 0.23171279389980914,
+      "drifting_plus_orbit": 0.17077349431566838
+    },
+    "2.0": {
+      "orbit_only": 0.23832390896819633,
+      "eclipse": 0.14895586477900918,
+      "static": 0.35172139324704355,
+      "drifting": 0.4133840473353842,
+      "static_plus_orbit": 0.2423061289057307,
+      "drifting_plus_orbit": 0.14345281555555697
+    }
+  },
+  "better_or_equal_nonzero_offsets": 0
+}
