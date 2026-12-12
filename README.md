@@ -40,7 +40,16 @@ git config core.hooksPath .githooks
 
 Run `./scripts/task check` to execute `lint`, the full test suite (including integration tests when `data/raw/` is populated), and `web:build`.
 
+## Research strategy
+
+The [comparative research review](docs/research-2026-12-12/README.md) compares
+orbitize!, orvara, The Joker, PHOEBE, ellc and Gaia validation efforts. It sets
+an implementation order and measurable release criteria for evidence states,
+posterior inference, eclipse motion and discovery calibration.
+
 ## Discovery search records
+
+The [deep eclipse-motion run](results/deep-2026-12-12/README.md) tests independent optical and infrared eclipse timing and competing motion models. The [creative search](results/creative-2026-12-12/README.md) examines rejected-fit residuals and multi-band signals. The resulting physical interpretations remain unconfirmed.
 
 The [12 December run](results/run-2026-12-12/README.md) produced no new fits because epoch downloads failed. It preserves a 33-target retry queue, six new metadata selections, broader prior-catalog checks and a ten-check reassessment of the earlier candidates.
 
